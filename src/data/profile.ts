@@ -1,0 +1,43 @@
+export const profile = {
+  name: 'Rohit Kumar',
+  location: 'Toronto, Canada',
+  title: 'Multidisciplinary designer who codes',
+  tagline: 'Design, compiled.',
+  experienceYears: '8 years',
+  email: 'rohit.socialenza@gmail.com',
+  socials: [
+    { label: 'GitHub', handle: '@irk15', url: 'https://github.com/irk15' },
+    { label: 'LinkedIn', handle: '/in/irk215', url: 'https://www.linkedin.com/in/irk215/' },
+    { label: 'Behance', handle: '/rk215', url: 'https://www.behance.net/rk215' },
+    { label: 'Instagram', handle: '@irk215', url: 'https://www.instagram.com/irk215' },
+  ],
+  story: [
+    'I design it, animate it, then write the code that ships it. Eight years across design, UX research, motion, and real-time 3D web — starting in graphic design and packaging, then moving through UX research at Tata Consultancy Services, into freelance brand and web work, and now into AI-assisted video, WebXR and Three.js builds.',
+    'By day I design for Leon\'s Furniture. On my own time I run a one-person studio covering AI video ads, brand identity, websites, and social content — I build 3D worlds and small tools because I like seeing an idea run, end to end, under my own hands.',
+  ],
+  disciplines: [
+    { area: 'Brand Identity & Packaging', scope: 'Visual systems, packaging, 3D mockups, typography' },
+    { area: 'Web & UX Systems', scope: 'User research, prototypes, responsive production code' },
+    { area: 'Advertising & Motion', scope: 'Explainer reels, campaign ads, AI-assisted video spots' },
+    { area: 'Interactive 3D & WebXR', scope: 'Three.js, WebGL shaders, GSAP choreography, Quest 3' },
+  ],
+  tools: [
+    'TypeScript / JavaScript',
+    'Three.js / WebGL / WebXR',
+    'GSAP / ScrollTrigger / Lenis',
+    'React / Astro / Webflow / Framer',
+    'Figma / Adobe XD / Miro',
+    'Illustrator / Photoshop / InDesign',
+    'After Effects / Premiere Pro',
+    'Cinema 4D / Adobe Dimension',
+  ],
+  timeline: [
+    { year: '2015–2019', role: 'Bachelor of Design, Visual Communication', org: 'Unitedworld Institute of Design, Ahmedabad' },
+    { year: '2018', role: 'Visual Designer', org: 'Therefore Design, Pune' },
+    { year: '2019–2022', role: 'Visual & UX Designer', org: 'Tata Consultancy Services, Kerala — U.S. Bank & Walgreens IC+ enterprise work' },
+    { year: '2022–2024', role: 'Postgraduate, UX & Digital Marketing', org: 'St. Lawrence College, Kingston' },
+    { year: '2023–2024', role: 'UX Researcher', org: 'Teach@SLC & City of Kingston (Ontario)' },
+    { year: '2024–present', role: 'Freelance — UX & Web', org: 'One-person studio, Ontario' },
+    { year: '2026–present', role: 'Multimedia Designer', org: "Leon's Furniture" },
+  ],
+} as const;
