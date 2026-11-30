@@ -37,8 +37,8 @@ export default function SelectedWork() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[12px] uppercase tracking-[0.3em] text-foreground/45">Selected work</p>
-            <h2 className="mt-3 font-serif text-4xl sm:text-5xl">Eighteen projects, one hand on every layer.</h2>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-primary">Selected work</p>
+            <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-6xl">Eighteen projects, one hand on every layer.</h2>
           </div>
           <p className="max-w-xs text-sm text-foreground/60">
             Branding, UX research, web development, AI-assisted advertising, and real-time 3D — spanning agency, freelance, and
@@ -57,7 +57,7 @@ export default function SelectedWork() {
           <button
             type="button"
             onClick={() => setShowAll((v) => !v)}
-            className="rounded-full border border-foreground/15 px-6 py-3 font-mono text-[12px] uppercase tracking-[0.14em] text-foreground/70 transition-colors hover:border-[var(--mood-accent)] hover:text-[var(--mood-accent)]"
+            className="rounded-full bg-secondary px-6 py-3 text-[13px] font-medium text-foreground/70 transition-colors hover:bg-primary hover:text-primary-foreground"
           >
             {showAll ? 'Show less' : `View all ${projects.length} projects`}
           </button>

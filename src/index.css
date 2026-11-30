@@ -2,23 +2,14 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
-@import "@fontsource/fraunces/400.css";
-@import "@fontsource/fraunces/500.css";
-@import "@fontsource/fraunces/600.css";
-@import "@fontsource/fraunces/400-italic.css";
+@import "@fontsource-variable/bricolage-grotesque";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: var(--font-display);
-    --font-display: 'Fraunces', serif;
+    --font-display: 'Bricolage Grotesque Variable', sans-serif;
     --font-sans: 'Geist Variable', sans-serif;
-    --font-mono: 'Geist Mono Variable', monospace;
-    --color-mood-bg-top: var(--mood-bg-top);
-    --color-mood-bg-bottom: var(--mood-bg-bottom);
-    --color-mood-accent: var(--mood-accent);
-    --color-mood-accent-soft: var(--mood-accent-soft);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -60,74 +51,68 @@
 }
 
 :root {
-    /* Dawn-to-Night base (dark is home base; site is dark-mode-native) */
-    --background: #0a0b11;
-    --foreground: #f2ede1;
-    --card: #12141d;
-    --card-foreground: #f2ede1;
-    --popover: #12141d;
-    --popover-foreground: #f2ede1;
-    --primary: #e8a94b;
-    --primary-foreground: #14110a;
-    --secondary: #1a1d29;
-    --secondary-foreground: #f2ede1;
-    --muted: #171a24;
-    --muted-foreground: #8c90a3;
-    --accent: #4c6fef;
-    --accent-foreground: #f2ede1;
+    /* Sunday Lawn — soft grainy sage green, warm cream cards, ink text, coral accent */
+    --background: #c9da9c;
+    --foreground: #222a19;
+    --card: #fbfbf1;
+    --card-foreground: #222a19;
+    --popover: #fbfbf1;
+    --popover-foreground: #222a19;
+    --primary: #e2654b;
+    --primary-foreground: #fbfbf1;
+    --secondary: #eef2dd;
+    --secondary-foreground: #222a19;
+    --muted: #dde6bd;
+    --muted-foreground: #576248;
+    --accent: #f0b94a;
+    --accent-foreground: #222a19;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: rgba(242, 237, 225, 0.1);
-    --input: rgba(242, 237, 225, 0.12);
-    --ring: #e8a94b;
-    --chart-1: #e8a94b;
-    --chart-2: #4c6fef;
-    --chart-3: #d9765a;
-    --chart-4: #8c90a3;
-    --chart-5: #f2ede1;
-    --radius: 0.5rem;
-    --sidebar: #0a0b11;
-    --sidebar-foreground: #f2ede1;
-    --sidebar-primary: #e8a94b;
-    --sidebar-primary-foreground: #14110a;
-    --sidebar-accent: #171a24;
-    --sidebar-accent-foreground: #f2ede1;
-    --sidebar-border: rgba(242, 237, 225, 0.1);
-    --sidebar-ring: #e8a94b;
-
-    /* Day/night mood system — overwritten at runtime by the hero scrubber */
-    --mood-bg-top: #0a0b11;
-    --mood-bg-bottom: #171a2b;
-    --mood-accent: #e8a94b;
-    --mood-accent-soft: rgba(232, 169, 75, 0.35);
+    --border: rgba(34, 42, 25, 0.14);
+    --input: rgba(34, 42, 25, 0.16);
+    --ring: #e2654b;
+    --chart-1: #e2654b;
+    --chart-2: #f0b94a;
+    --chart-3: #576248;
+    --chart-4: #8ea06a;
+    --chart-5: #222a19;
+    --radius: 1.1rem;
+    --sidebar: #fbfbf1;
+    --sidebar-foreground: #222a19;
+    --sidebar-primary: #e2654b;
+    --sidebar-primary-foreground: #fbfbf1;
+    --sidebar-accent: #eef2dd;
+    --sidebar-accent-foreground: #222a19;
+    --sidebar-border: rgba(34, 42, 25, 0.12);
+    --sidebar-ring: #e2654b;
 }
 
 .dark {
-    --background: #0a0b11;
-    --foreground: #f2ede1;
-    --card: #12141d;
-    --card-foreground: #f2ede1;
-    --popover: #12141d;
-    --popover-foreground: #f2ede1;
-    --primary: #e8a94b;
-    --primary-foreground: #14110a;
-    --secondary: #1a1d29;
-    --secondary-foreground: #f2ede1;
-    --muted: #171a24;
-    --muted-foreground: #8c90a3;
-    --accent: #4c6fef;
-    --accent-foreground: #f2ede1;
+    --background: #c9da9c;
+    --foreground: #222a19;
+    --card: #fbfbf1;
+    --card-foreground: #222a19;
+    --popover: #fbfbf1;
+    --popover-foreground: #222a19;
+    --primary: #e2654b;
+    --primary-foreground: #fbfbf1;
+    --secondary: #eef2dd;
+    --secondary-foreground: #222a19;
+    --muted: #dde6bd;
+    --muted-foreground: #576248;
+    --accent: #f0b94a;
+    --accent-foreground: #222a19;
     --destructive: oklch(0.704 0.191 22.216);
-    --border: rgba(242, 237, 225, 0.1);
-    --input: rgba(242, 237, 225, 0.12);
-    --ring: #e8a94b;
-    --sidebar: #0a0b11;
-    --sidebar-foreground: #f2ede1;
-    --sidebar-primary: #e8a94b;
-    --sidebar-primary-foreground: #14110a;
-    --sidebar-accent: #171a24;
-    --sidebar-accent-foreground: #f2ede1;
-    --sidebar-border: rgba(242, 237, 225, 0.1);
-    --sidebar-ring: #e8a94b;
+    --border: rgba(34, 42, 25, 0.14);
+    --input: rgba(34, 42, 25, 0.16);
+    --ring: #e2654b;
+    --sidebar: #fbfbf1;
+    --sidebar-foreground: #222a19;
+    --sidebar-primary: #e2654b;
+    --sidebar-primary-foreground: #fbfbf1;
+    --sidebar-accent: #eef2dd;
+    --sidebar-accent-foreground: #222a19;
+    --sidebar-border: rgba(34, 42, 25, 0.12);
+    --sidebar-ring: #e2654b;
 }
 
 @layer base {
@@ -136,47 +121,29 @@
     }
   html {
     @apply font-sans scroll-smooth;
-    color-scheme: dark;
+    color-scheme: light;
     }
   body {
     @apply bg-background text-foreground;
-    background: linear-gradient(180deg, var(--mood-bg-top) 0%, var(--mood-bg-bottom) 100%);
-    transition: background 0.6s ease;
     }
   ::selection {
-    background: var(--mood-accent);
-    color: #14110a;
+    background: var(--primary);
+    color: var(--primary-foreground);
     }
 }
 
-.day-night-range {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 2px;
-  background: linear-gradient(90deg, #f2a65a, #eac054, #e8724f, #4c6fef);
-  border-radius: 999px;
-  cursor: pointer;
-}
-.day-night-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--mood-accent, #e8a94b);
-  box-shadow: 0 0 0 4px var(--mood-accent-soft, rgba(232, 169, 75, 0.35));
-  transition: box-shadow 0.2s ease;
-}
-.day-night-range::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border: none;
-  border-radius: 50%;
-  background: var(--mood-accent, #e8a94b);
-  box-shadow: 0 0 0 4px var(--mood-accent-soft, rgba(232, 169, 75, 0.35));
-}
-.day-night-range:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 6px var(--mood-accent-soft, rgba(232, 169, 75, 0.35));
+/* Paper-grain overlay — a fixed, animated noise layer that sits over everything
+   to give the flat color fields the same grainy, illustrated texture as the
+   reference. Cheap (no image), pure CSS fractal noise via SVG filter. */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
 }
 
 .custom-cursor {
@@ -188,10 +155,10 @@
   margin-left: -11px;
   margin-top: -11px;
   border-radius: 50%;
-  border: 1px solid var(--mood-accent, #e8a94b);
+  border: 1.5px solid var(--primary);
   pointer-events: none;
   z-index: 100;
-  mix-blend-mode: difference;
+  mix-blend-mode: normal;
   transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background 0.2s ease, opacity 0.2s ease;
   will-change: transform;
 }
@@ -200,7 +167,7 @@
   height: 48px;
   margin-left: -24px;
   margin-top: -24px;
-  background: var(--mood-accent-soft, rgba(232, 169, 75, 0.35));
+  background: rgba(226, 101, 75, 0.18);
 }
 @media (hover: none), (pointer: coarse) {
   .custom-cursor {

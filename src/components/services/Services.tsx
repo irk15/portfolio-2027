@@ -32,9 +32,9 @@ export default function Services() {
   return (
     <section id="services" ref={rootRef} className="relative px-4 py-24 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-7xl">
-        <p className="font-mono text-[12px] uppercase tracking-[0.3em] text-foreground/45">Services</p>
-        <h2 className="mt-3 max-w-2xl font-serif text-4xl sm:text-5xl">
-          One studio, the <span style={{ color: 'var(--mood-accent)' }}>whole pipeline</span> — sketch to shipped code.
+        <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-primary">Services</p>
+        <h2 className="mt-3 max-w-2xl font-display text-4xl font-extrabold tracking-tight sm:text-6xl">
+          One studio, the whole pipeline — sketch to shipped code.
         </h2>
 
         <div className="mt-14 divide-y divide-foreground/10 border-y border-foreground/10">
@@ -45,21 +45,21 @@ export default function Services() {
               onMouseEnter={() => setActiveIndex(i)}
               className="group grid cursor-default gap-4 py-7 transition-colors sm:grid-cols-[80px_1fr_auto] sm:items-center sm:py-8"
             >
-              <span
-                className="font-mono text-sm transition-colors duration-300"
-                style={{ color: activeIndex === i ? 'var(--mood-accent)' : undefined }}
-              >
+              <span className="font-display text-lg font-extrabold transition-colors duration-300" style={{ color: activeIndex === i ? 'var(--primary)' : undefined }}>
                 {service.index}
               </span>
               <div>
-                <h3 className="font-serif text-2xl transition-colors duration-300 sm:text-3xl" style={{ color: activeIndex === i ? 'var(--mood-accent)' : undefined }}>
+                <h3
+                  className="font-display text-2xl font-extrabold tracking-tight transition-colors duration-300 sm:text-4xl"
+                  style={{ color: activeIndex === i ? 'var(--primary)' : undefined }}
+                >
                   {service.title}
                 </h3>
                 <p className="mt-2 max-w-xl text-sm text-foreground/60">{service.description}</p>
               </div>
               <div className="flex flex-wrap gap-2 sm:max-w-xs sm:justify-end">
                 {service.tools.map((tool) => (
-                  <span key={tool} className="rounded-full border border-foreground/10 px-2.5 py-1 font-mono text-[10px] text-foreground/45">
+                  <span key={tool} className="rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-foreground/50">
                     {tool}
                   </span>
                 ))}
