@@ -102,6 +102,7 @@ const pal = $('.palette'), input = $('input', pal), list = $('ul', pal);
 const jump = id => () => document.getElementById(id).scrollIntoView();
 const actions = [
   ...[['Hello', 'about'], ['Skills', 'skills'], ['Work', 'work'], ['Project index', 'projects'], ['Words', 'words'], ['Contact', 'contact']].map(([t, id]) => [t, 'Section', jump(id)]),
+  ['Jazz on / off', 'Action', () => $('.music').click()],
   ['Switch theme', 'Action', () => $('.theme').click()],
   ['Copy email', 'Action', () => $('.dock .copy').click()],
   ['Open résumé', 'Action', () => window.open('../Rohit_Kumar_Resume.pdf', '_blank', 'noopener')],

@@ -56,7 +56,11 @@ function start() {
   const project = program(`uniform sampler2D prs,vel;
     void main(){vec2 g=vec2(texture2D(prs,r).x-texture2D(prs,l).x,texture2D(prs,t).x-texture2D(prs,b).x);gl_FragColor=vec4(texture2D(vel,uv).xy-.5*g,0.,1.);}`);
   const scale = program('uniform sampler2D src;uniform float k;void main(){gl_FragColor=k*texture2D(src,uv);}');
-  const show = program(`uniform sampler2D dye;uniform float light,time;
+  const show = program(`uniform sampler2D dye;uniform float light,time,aspect;
+    float dens(vec2 p){vec3 c=texture2D(dye,p).rgb;return max(c.r,max(c.g,c.b));}
+    float thick(vec2 p){vec2 k=vec2(.0035,.0035*aspect);
+      return .2*dens(p)+.125*(dens(p+vec2(k.x,0.))+dens(p-vec2(k.x,0.))+dens(p+vec2(0.,k.y))+dens(p-vec2(0.,k.y)))
+        +.075*(dens(p+k)+dens(p-k)+dens(p+vec2(k.x,-k.y))+dens(p+vec2(-k.x,k.y)));}
     float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
     void main(){
@@ -71,11 +75,19 @@ function start() {
       float lit=clamp(1.-dz*2.5,.75,1.3);
       float glow=1.-length((uv-vec2(.12,.92))*vec2(1.,1.2));
       float glow2=1.-length((uv-vec2(.92,.08))*vec2(1.,1.1));
-      vec3 base=mix(vec3(.039,.035,.078),vec3(.969,.965,.988),light);
-      base=mix(base,vec3(.42,.3,.95),max(glow,0.)*mix(.16,.10,light));
-      base=mix(base,vec3(.95,.3,.5),max(glow2,0.)*mix(.12,.08,light));
-      vec3 dark=base+hue*a*.62*lit+pow(a,4.)*.05;
-      vec3 pale=mix(base,hue*.9,min(a*.9,.58));
+      vec3 night=vec3(.039,.035,.078);
+      night=mix(night,vec3(.42,.3,.95),max(glow,0.)*.16);
+      night=mix(night,vec3(.95,.3,.5),max(glow2,0.)*.12);
+      vec3 dark=night+hue*a*.62*lit+pow(a,4.)*.05;
+      // white theme: colour is dropped; the density is shaded as a soft pearl volume
+      vec2 o=vec2(.006,.006*aspect);
+      float dx=thick(uv+vec2(o.x,0.))-thick(uv-vec2(o.x,0.));
+      float dy=thick(uv+vec2(0.,o.y))-thick(uv-vec2(0.,o.y));
+      float sun=clamp(dot(normalize(vec3(-dx*1.3,-dy*1.3,1.)),normalize(vec3(-.55,.7,.55))),0.,1.);
+      float body=1.-exp(-2.1*mix(m,thick(uv),.4));
+      vec3 tone=mix(vec3(.60,.62,.69),vec3(.93,.935,.95),smoothstep(.2,.92,sun));
+      vec3 paper=vec3(.972,.971,.965);
+      vec3 pale=mix(paper,tone,body*.82)+vec3(.05)*smoothstep(.75,1.,sun)*body;
       vec3 col=mix(dark,pale,light);
       col+=(h(gl_FragCoord.xy+time)-.5)/200.;
       gl_FragColor=vec4(col,1.);}`);
@@ -192,7 +204,7 @@ function start() {
     }
   }
 
-  const render = now => { use(show, {dye: dye.read}, {light: root.dataset.theme === 'light' ? 1 : 0, time: now / 1000 % 1000}); draw(show, null); };
+  const render = now => { use(show, {dye: dye.read}, {light: root.dataset.theme === 'light' ? 1 : 0, time: now / 1000 % 1000, aspect: width / height}); draw(show, null); };
   // opening burst so there is smoke before the first mouse move
   for (let i = 0; i < 7; i++) puff(.12 + i * .13, .3 + .35 * Math.sin(i * 2.2), Math.cos(i * 1.9) * 320, Math.sin(i * 2.7) * 320, tint(i * .6, .55), .006);
   for (let i = 0; i < 50; i++) step(.016);
