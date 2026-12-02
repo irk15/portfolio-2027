@@ -55,7 +55,7 @@
 @media (min-width:1001px){.marquee{margin-right:var(--side)}}
 .marquee div{display:inline-block;font:900 clamp(40px,6vw,96px)/1 L,sans-serif;text-transform:uppercase;will-change:transform}
 .marquee span{padding-right:.5em}
-.marquee span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--bone)}
+.marquee span:nth-of-type(even){color:transparent;-webkit-text-stroke:1.5px var(--bone)}
 .marquee em{padding-right:.5em}
 
 /* hover polish */
