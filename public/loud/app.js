@@ -1,3 +1,5 @@
+import {createMascot} from './mascot.js';
+
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const mod = (a, n) => ((a % n) + n) % n;
@@ -32,6 +34,38 @@ $('.fan').innerHTML = [
   ['gopi', 'Gopi Krishna', 'Associate Consultant, Tata Consultancy Services', 'Highly skilled UX designer, providing excellent design solutions and exceeding user expectations. I had always appreciated him for the commitment and dedication in delivering designs to stakeholders.', 'https://www.linkedin.com/in/gopikrishr', '#9db4ff', '3deg', '0px'],
   ['jessica', 'Jessica Bredschneider', 'Program Coordinator, St. Lawrence College', "Rohit's passion for effective design is undeniable. His creativity shines through in projects, and his dedication to improving his skills is admirable.", 'https://www.linkedin.com/in/jessicabredschneider', '#ffb08a', '8deg', '34px']
 ].map(([f, n, r, q, u, c, rot, drop]) => `<figure style="--c:${c};--rot:${rot};--drop:${drop}"><blockquote>&ldquo;${q}&rdquo;</blockquote><figcaption><img src="img/g-${f}.webp" alt=""><span><a href="${u}" target="_blank" rel="noopener"><b>${n}</b></a>${r}</span></figcaption></figure>`).join('');
+
+// the menu travels: top bar -> side panel, driven by scroll position
+const wide = matchMedia('(min-width:1001px)');
+const heroSide = $$('.face, .under .socials, .note');
+const fly = $('.fly'), flyers = $$('a', fly), from = $$('.bar nav a'), to = $$('.dock nav a');
+const mascot = createMascot($('.pixel'));
+let path = [];
+function measureMenu() {
+  if (!wide.matches) return;
+  $('.dock').style.translate = 'none';
+  path = from.map((a, i) => {
+    const s = a.getBoundingClientRect(), e = to[i].getBoundingClientRect();
+    return {x0: s.left, y0: s.top + scrollY, x1: e.left, y1: e.top, k: e.height / s.height};
+  });
+}
+const clamp = n => Math.max(0, Math.min(1, n));
+const smooth = n => n * n * (3 - 2 * n);
+function placeMenu(t, away) {
+  path.forEach((p, i) => {
+    // each item leaves a little after the one before it; the last one in the row goes first
+    const start = (path.length - 1 - i) * .1;
+    let k = smooth(clamp((t - start) / .6));
+    if (calm) k = t > .5 ? 1 : 0;
+    const x = p.x0 + (p.x1 - p.x0) * k;
+    const y = p.y0 + (p.y1 - p.y0) * (k * k * .6 + k * .4); // sweeps sideways first, then drops
+    const scale = 1 + (p.k - 1) * k;
+    const tilt = Math.sin(k * Math.PI) * 9;
+    flyers[i].style.transform = `translate3d(${x}px,${y}px,0) rotate(${tilt}deg) scale(${scale})`;
+  });
+  fly.style.opacity = 1 - away;
+  fly.style.visibility = away >= 1 ? 'hidden' : '';
+}
 
 // split headings into letters
 $$('[data-split]').forEach(el => {
@@ -91,8 +125,8 @@ function measure() {
   travel = Math.max(0, track.scrollWidth - pin.clientWidth);
   pin.style.height = `${travel + innerHeight}px`;
 }
-addEventListener('resize', measure);
-document.fonts.ready.then(measure); measure();
+addEventListener('resize', () => { measure(); measureMenu(); });
+document.fonts.ready.then(() => { measure(); measureMenu(); }); measure(); measureMenu();
 slides.forEach(a => a.addEventListener('focus', () => {
   if (!a.matches(':focus-visible')) return;
   $('.sticky').scrollLeft = 0;
@@ -105,8 +139,18 @@ requestAnimationFrame(function loop(now) {
   const dt = Math.min((now - then) / 1000, .05); then = now;
   const y = scrollY, vh = innerHeight;
 
-  const docked = y > hero.offsetHeight * .6 && contact.getBoundingClientRect().top > vh * .5;
-  if (dock.classList.contains('show') !== docked) { dock.classList.toggle('show', docked); dock.inert = !docked; }
+  // t: 0 at the top, 1 once the menu has landed. away: 1 when the contact screen takes over
+  const t = clamp(y / (hero.offsetHeight * .85));
+  const away = clamp((vh * .75 - contact.getBoundingClientRect().top) / (vh * .35));
+  // clear the hero's photo and links out of the menu's way
+  const clearing = wide.matches ? 1 - clamp(t / .3) : 1;
+  heroSide.forEach(el => { el.style.opacity = clearing; el.style.visibility = clearing ? '' : 'hidden'; });
+  const alpha = clamp((t - .55) / .45) * (1 - away);
+  dock.style.opacity = alpha;
+  dock.style.visibility = alpha > 0 ? 'visible' : 'hidden';
+  dock.style.translate = `0 ${(1 - clamp((t - .55) / .45)) * 30}px`;
+  dock.inert = alpha < .9;
+  placeMenu(t, away);
 
   // ribbon: a shallow inward-curving strip
   if (!calm && focused === null) spin += dt * .12;
@@ -140,6 +184,7 @@ requestAnimationFrame(function loop(now) {
   let current = '';
   for (const [id] of sections) if (document.getElementById(id).getBoundingClientRect().top < vh * .5) current = id;
   $$('nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + current));
+  mascot.section(current || 'start');
   const pct = Math.round(y / Math.max(1, document.documentElement.scrollHeight - vh) * 100);
   $('.hud').textContent = `X:${String(Math.round(mx)).padStart(4, '0')}  Y:${String(Math.round(my)).padStart(4, '0')}  P:${String(pct).padStart(3, '0')}%  S:${(current || 'start').toUpperCase()}`;
   requestAnimationFrame(loop);

@@ -25,7 +25,7 @@ nav{display:flex;gap:6px 26px;flex-wrap:wrap}
 nav a{font-size:21px}
 nav a i{font-style:normal;font-size:13px;color:var(--mute);margin-right:6px}
 nav a:hover,nav a.on,nav a.on i{color:var(--acid)}
-.dock{position:fixed;top:34px;right:30px;bottom:24px;width:calc(var(--side) - 50px);z-index:20;display:flex;flex-direction:column;gap:18px;opacity:0;transform:translateX(40px);pointer-events:none;transition:.5s var(--ease)}
+.dock{position:fixed;translate:0 0;top:34px;right:30px;bottom:24px;width:calc(var(--side) - 50px);z-index:20;display:flex;flex-direction:column;gap:18px;opacity:0;transform:translateX(40px);pointer-events:none;transition:.5s var(--ease)}
 .dock.show{opacity:1;transform:none;pointer-events:auto}
 .dockname{font-size:clamp(34px,3.4vw,54px);white-space:nowrap}
 .dock p{font-size:13px;line-height:1.5}
@@ -138,3 +138,51 @@ h3 i{font-style:normal;font-size:.4em;color:var(--acid);margin-right:.5em}
 }
 @media (max-height:700px) and (min-width:1001px){.dock{gap:10px}.dock figure{display:none}.dock .mail{margin-top:auto}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* menu that travels from the top bar into the side panel */
+@media (min-width:1001px){
+  .bar nav,.dock nav{visibility:hidden}
+  .fly{position:fixed;inset:0;z-index:25;pointer-events:none}
+  .fly a{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.2;pointer-events:auto;transform-origin:0 0;will-change:transform}
+  .fly a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--acid);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .fly a.on::after,.fly a:hover::after{transform:scaleX(1)}
+  .dock{transform:none;transition:none;visibility:hidden;pointer-events:auto}
+  .dock nav{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex-wrap:nowrap}
+  .dock nav a{line-height:1.2}
+  .dock figure{display:none}
+}
+@media (max-width:1000px){.fly{display:none}}
+@media (min-width:1001px) and (min-height:960px){.dock figure{display:block}}
+
+/* Pixel */
+.pixel{margin-top:auto;flex:0 1 250px;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;width:100%}
+.pixel svg{width:100%;flex:0 1 auto;min-height:0;overflow:visible}
+.say{align-self:center;color:var(--acid);font-size:21px;rotate:-3deg;min-height:1.2em;margin-bottom:4px;white-space:nowrap}
+.say.pop{animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;scale:.5;translate:0 10px}}
+.buddy{animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-3px)}}
+.head{transform-origin:130px 116px;animation:tilt 7s ease-in-out infinite}
+@keyframes tilt{20%,35%{rotate:-4deg}60%,75%{rotate:3deg}}
+.eyes{transition:transform .12s ease-out}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,92%,100%{scale:1 1}95%{scale:1 .1}}
+.arm.left{animation:tap .7s ease-in-out infinite}.arm.right{animation:tap .7s .35s ease-in-out infinite}
+@keyframes tap{50%{transform:translateY(-4px)}}
+.typing .arm{animation-duration:.18s}.typing .arm.right{animation-delay:.09s}
+.code{stroke-dasharray:44;animation:write 3s steps(10) infinite}.c2{animation-delay:.4s}.c3{animation-delay:.8s}
+@keyframes write{0%{stroke-dashoffset:44}45%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:44}}
+.typing .code{animation-duration:.9s}
+.bezier{stroke-dasharray:130;animation:draw 3.6s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:130}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-130}}
+.float{animation:bob 4s ease-in-out infinite}.f2{animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.steam{animation:steam 2.4s ease-in-out infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.sparks text{opacity:0}
+.hop svg{animation:hop .8s var(--ease)}
+@keyframes hop{35%{transform:translateY(-16px) scale(1.03)}70%{transform:translateY(2px)}}
+.hop .sparks text{animation:spark .9s ease-out}
+@keyframes spark{0%{opacity:0;transform:translateY(14px)}30%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+@media (max-height:600px) and (min-width:1001px){.pixel .say{display:none}.dock p{display:none}}
+@media (prefers-reduced-motion:reduce){.pixel *,.pixel{animation:none!important}}
