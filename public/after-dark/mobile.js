@@ -45,7 +45,7 @@ addEventListener('popstate', () => $$('dialog[open]').forEach(d => d.close()));
 
 const sheet = el(`<dialog class="sheet m-only" aria-label="Contact Rohit">
   <button type="button" class="grab" data-close aria-label="Close"></button>
-  <h2>Say hello</h2><p>${EMAIL}</p>
+  <h2 tabindex="-1" autofocus>Say hello</h2><p>${EMAIL}</p>
   <div class="big"><a href="mailto:${EMAIL}?subject=Project%20enquiry">Write email</a><button type="button" class="m-copy">Copy address</button></div>
   <ul>
     <li><a href="https://www.linkedin.com/in/irk215/" target="_blank" rel="noopener">LinkedIn <span>&#8599;</span></a></li>
@@ -84,7 +84,7 @@ grab.addEventListener('pointermove', e => { if (sy !== null) sheet.style.transla
 grab.addEventListener('pointerup', e => { const far = sy !== null && e.clientY - sy > 70; sy = null; sheet.style.translate = ''; if (far) sheet.close(); });
 
 /* image viewer */
-const viewer = el('<dialog class="viewer m-only" aria-label="Image viewer"><div class="strip"></div><button type="button" class="x" data-close aria-label="Close">&#10005;</button><p class="count"></p></dialog>');
+const viewer = el('<dialog class="viewer m-only" aria-label="Image viewer"><div class="strip" tabindex="-1" autofocus></div><button type="button" class="x" data-close aria-label="Close">&#10005;</button><p class="count"></p></dialog>');
 body.append(viewer);
 wire(viewer);
 const strip = $('.strip', viewer);
