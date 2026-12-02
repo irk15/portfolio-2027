@@ -2,106 +2,126 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#161718">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
 <script>try{if(localStorage.getItem('loud-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<title>Rohit Kumar, designer who codes, Toronto</title>
+<title>Rohit Kumar | Design, motion and code</title>
 <meta name="description" content="Rohit Kumar, a Toronto multidisciplinary designer who codes: brand, packaging, web, UX and motion.">
 <link rel="icon" href="../favicon.svg">
-<link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
-<script type="module" src="app.js?v=10"></script>
-<script type="module" src="smoke.js?v=10"></script>
-<script type="module" src="music.js?v=10"></script>
+<link rel="preload" href="fonts/loud.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="polish.css?v=11">
+<link rel="stylesheet" href="nova.css?v=11">
+<link rel="stylesheet" href="mono.css?v=11">
+<script type="module" src="app.js?v=11"></script>
+<script type="module" src="polish.js?v=11"></script>
+<script type="module" src="nova.js?v=11"></script>
+<script type="module" src="smoke.js?v=11"></script>
+<script type="module" src="music.js?v=11"></script>
 </head>
 <body>
 <canvas id="aurora" aria-hidden="true"></canvas>
 <a class="skip" href="#work">Skip to work</a>
+<div class="ruler top" aria-hidden="true"></div><div class="ruler left" aria-hidden="true"></div>
+<div class="hud" aria-hidden="true"></div>
 
 <header class="bar">
-  <a href="#hello" class="tag">Rohit Kumar</a>
+  <a href="#hello" class="tag"><b>Design / Motion / Code</b><small>Index, portfolio 2026 &middot; Toronto <span class="clock"></span></small></a>
+  <button class="theme pill" type="button"><i></i><span></span></button>
+  <button class="music pill" type="button"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Jazz</span></button>
+  <button class="cmd pill" type="button" aria-label="Open quick menu"><kbd>Ctrl K</kbd></button>
   <nav aria-label="Sections"></nav>
-  <div class="tools">
-    <button class="music pill" type="button"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Jazz</span></button>
-    <button class="theme pill" type="button"><i aria-hidden="true"></i><span></span></button>
-  </div>
 </header>
 
 <aside class="dock" inert>
-  <a href="#hello" class="dockname">Rohit Kumar</a>
-  <p>Designer who codes, in Toronto</p>
+  <a href="#hello" class="dockname">Rohit <em>Kumar</em></a>
+  <p>Multidisciplinary designer who codes<br><small>Brand, web, motion, Three.js. Toronto.</small></p>
+  <div class="socials"></div>
   <nav aria-label="Sections"></nav>
+  <figure><img src="img/portrait.webp" alt=""></figure>
   <button class="pixel" type="button" aria-label="Pixel, the animated designer-coder. Click to say hi"></button>
-  <div class="foot">
-    <button class="copy" type="button">Copy email</button>
-    <button class="music round" type="button"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i></button>
-    <button class="theme round" type="button"><i aria-hidden="true"></i></button>
-  </div>
+  <div class="foot"><button class="copy mail">rohit.socialenza@gmail.com</button><button class="music round" type="button"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i></button><button class="theme round" type="button"><i></i></button></div>
 </aside>
 <nav class="fly" aria-label="Sections"></nav>
 
 <main>
 <section id="hello" class="hero">
+  <p class="hand note">&#8601; I design it, then I make it move</p>
+  <h1 aria-label="Rohit Kumar"><span data-split>Rohit</span> <em data-split>Kumar</em></h1>
   <figure class="face"><img src="img/portrait.webp" alt="Portrait of Rohit Kumar"></figure>
-  <h1 aria-label="Rohit Kumar"><span data-split>Rohit Kumar</span></h1>
-  <div class="intro">
-    <p>I design brands, websites, product experiences and motion, then build them in code.</p>
-    <a class="button" href="#work">See my work</a>
-  </div>
+  <div class="under"><a class="hand" href="#about">&darr; go further</a><i class="stroke"></i><div class="socials"></div></div>
 </section>
 
-<section id="work" class="section">
-  <header class="work-head">
-    <h2>Work</h2>
+<section id="about" class="pad statement">
+  <h2><span data-split>Pretty is easy.</span><em data-split>Useful is the job.</em></h2>
+  <i class="stroke"></i>
+  <p class="caps">Eight years across packaging, UX research, brand, web and motion.</p>
+  <ul class="stats">
+    <li><b data-count="8">8</b><span>years<br>designing</span></li>
+    <li><b data-count="4">4</b><span>disciplines,<br>one person</span></li>
+    <li><b data-count="20">20</b><span>people tested the<br>Loblaws kiosk concept</span></li>
+  </ul>
+</section>
+
+<div class="marquee" aria-hidden="true"><div></div></div>
+
+<section id="skills" class="pad skills">
+  <article data-peek="img/chill-tub-1.webp"><h3><i>01</i><span data-split>Brand &amp; Packaging</span></h3><p>Identity &middot; Packaging &middot; Typography &middot; 3D mockups &middot; Illustrator &middot; Cinema 4D</p></article>
+  <article data-peek="img/cambreeze-1.webp"><h3><i>02</i><span data-split>Web &amp; UX</span></h3><p>Research &middot; Prototypes &middot; Figma &middot; Webflow &middot; Framer &middot; Responsive code</p></article>
+  <article data-peek="img/cheetos-fifa-1.webp"><h3><i>03</i><span data-split>Motion &amp; Ads</span></h3><p>After Effects &middot; Premiere Pro &middot; Explainers &middot; AI-assisted video spots</p></article>
+  <article data-peek="img/butterlicious-3.webp"><h3><i>04</i><span data-split>Interactive 3D</span></h3><p>Three.js &middot; WebGL &middot; GSAP &middot; WebXR on Quest 3</p><span class="hand aside">the fun part &rarr;</span></article>
+</section>
+
+<section id="work" class="works">
+  <h2 class="pad"><span data-split>Drawn. Built.</span> <em data-split>Shipped.</em></h2>
+  <div class="ribbon" aria-label="Project ribbon, drag to spin"></div>
+  <p class="big2 pad">From the label to <em>the last pixel</em></p>
+
+  <div class="pad feature">
+    <p class="caps">Featured / 2025 <span class="hand">brand to checkout</span></p>
+    <h2 class="huge"><span data-split>Butterlicious</span></h2>
+    <p>Identity, packaging, 3D product renders and a Webflow storefront for a natural handmade skincare line.</p>
+    <a class="circled hand" href="https://butterlicious-website.webflow.io/" target="_blank" rel="noopener">visit the store &#8599;</a>
+  </div>
+
+  <div class="pad explorer" id="projects">
+    <div class="exhead"><div><p class="caps">Project index</p><h2><span data-split>Pick a</span> <em data-split>lane.</em></h2></div>
+      <p class="caps">Choose a category, then open any project for the full story.</p></div>
     <div class="filters" role="group" aria-label="Filter projects by category"></div>
-  </header>
-  <p class="sr" role="status" id="result"></p>
-  <div class="grid"></div>
-  <button class="button more" type="button"></button>
-</section>
-
-<section id="about" class="section">
-  <h2>About</h2>
-  <p class="lead">Pretty is easy. Useful is the job. For eight years I have worked across packaging, UX research, brand, web and motion, usually taking an idea from first sketch to the finished thing.</p>
-
-  <h3>What I do</h3>
-  <dl class="rows">
-    <div><dt>Brand and packaging</dt><dd>Identity, packaging, typography, 3D mockups. Illustrator, Cinema 4D.</dd></div>
-    <div><dt>Web and UX</dt><dd>Research, prototypes, responsive builds. Figma, Webflow, Framer, code.</dd></div>
-    <div><dt>Motion and ads</dt><dd>Explainers and AI-assisted video spots. After Effects, Premiere Pro.</dd></div>
-    <div><dt>Interactive 3D</dt><dd>Real-time scenes for web and Quest 3. Three.js, WebGL, GSAP, WebXR.</dd></div>
-  </dl>
-
-  <h3>Experience</h3>
-  <dl class="rows">
-    <div><dt>Leon's Furniture</dt><dd>Multimedia Designer, 2026 to now</dd></div>
-    <div><dt>Freelance studio</dt><dd>UX, web, brand and video, 2024 to now</dd></div>
-    <div><dt>Tata Consultancy Services</dt><dd>Visual and UX Designer, 2019 to 2022</dd></div>
-    <div><dt>Therefore Design</dt><dd>Visual Designer, 2018</dd></div>
-  </dl>
-  <p><a class="link" href="https://www.linkedin.com/in/irk215/" target="_blank" rel="noopener">Full history on LinkedIn</a></p>
-</section>
-
-<section id="words" class="section">
-  <h2>Kind words</h2>
-  <figure class="quote" aria-live="polite"><blockquote></blockquote></figure>
-  <div class="who"></div>
-</section>
-
-<section id="contact" class="section contact">
-  <h2>Have a project in mind?</h2>
-  <p>I am open to freelance work. Send me a rough idea and we can take it from there.</p>
-  <a class="mail" href="mailto:rohit.socialenza@gmail.com">rohit.socialenza@gmail.com</a>
-  <div class="actions">
-    <button class="button copy" type="button">Copy email</button>
-    <a class="link" href="../Rohit_Kumar_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+    <p class="sr" role="status" id="result"></p>
+    <div class="grid"></div>
   </div>
-  <div class="socials"></div>
+
+  <div class="pad time">
+    <div><small>2026 &rarr; now</small><b>Leon's Furniture</b><span>Multimedia Designer</span></div>
+    <div><small>2024 &rarr; now</small><b>Freelance studio</b><span>UX, web, brand and video</span></div>
+    <div><small>2019 &rarr; 2022</small><b>Tata Consultancy</b><span>Visual and UX Designer</span></div>
+    <div><small>2018</small><b>Therefore Design</b><span>Visual Designer</span></div>
+    <a class="circled hand" href="https://www.linkedin.com/in/irk215/" target="_blank" rel="noopener">full experience &#8599;</a>
+  </div>
+</section>
+
+<section id="words" class="words">
+  <h2 class="pad"><span data-split>Don't take</span> <em data-split>my word.</em></h2>
+  <div class="fan"></div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="ask">
+    <h2><em>Throw me</em> a rough idea</h2>
+    <button class="copy mail">rohit.socialenza@gmail.com</button>
+    <p class="caps">Open to freelance projects</p>
+    <button class="theme pill" type="button"><i></i><span></span></button>
+    <p><a href="../Rohit_Kumar_Resume.pdf" target="_blank" rel="noopener">R&eacute;sum&eacute; (PDF) &#8599;</a></p>
+  </div>
+  <span class="hand drag">drag the wall &#8599;</span>
+  <a class="hand up" href="#hello">back to top</a>
 </section>
 </main>
-
+<button class="music fab" type="button"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Jazz</span></button>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog class="case" aria-label="Project details"></dialog>
-<dialog class="palette" aria-label="Quick menu"><input type="text" placeholder="Jump to a project or section" aria-label="Search" autocomplete="off"><ul></ul></dialog>
+<dialog class="palette" aria-label="Quick menu"><input type="text" placeholder="Jump to a project, section or action..." aria-label="Search" autocomplete="off"><ul></ul></dialog>
 </body>
 </html>

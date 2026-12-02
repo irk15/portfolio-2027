@@ -1,0 +1,43 @@
+/* Black and white, with one signal orange kept for the things that guide the eye:
+   your surname, where you are in the menu, the active control and the main link. */
+:root{--bg:#0b0b0c;--bone:#f2f2f0;--mute:#8f8f92;--acid:#f2f2f0;--hot:#ff5b2e;--line:#ffffff21;--card:#151517;--fade:#0e0e0ff0;
+  --grad:linear-gradient(var(--hot),var(--hot));
+  --m-accent:#ff5b2e;--m-shell:#f2f2f0;--m-dark:#111113;--m-card:#18181a;--m-lap:#303033;--m-body:#8b8b8f;--m-warm:#c4c4c6;--m-line:#ffffff40}
+:root[data-theme=light]{--bg:#f5f5f3;--bone:#0e0e0f;--mute:#68686c;--acid:#0e0e0f;--hot:#e2460f;--line:#0e0e0f21;--card:#ffffff;--fade:#fbfbfaf0;
+  --m-accent:#e2460f;--m-shell:#ffffff;--m-dark:#161618;--m-card:#ffffff;--m-lap:#3a3a3d;--m-body:#a2a2a6;--m-warm:#55555a;--m-line:#0e0e0f48}
+
+/* headings: white for the statement, grey for its second half */
+em{color:var(--mute)}
+.big2 em,.ask h2 em,.stats b,.count b{background:none;color:var(--mute)}
+.stats b{color:var(--bone)}
+.huge,h3 i,.skills article:hover h3,.aside,.feature .hand,.say{color:var(--bone)}
+.skills article:hover h3 i{color:var(--hot)}
+
+/* the places that earn colour */
+.hero h1 em{color:var(--hot)}
+.dockname em{background:none;color:var(--hot)}
+nav a.on i,nav a:hover i{color:var(--hot)}
+.fly a::after{background:var(--hot)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(--hot)}
+.feature .circled{border-color:var(--hot)}
+.circled:hover,#toast{background:var(--hot);border-color:var(--hot);color:#0b0b0c}
+.filters button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#0b0b0c}
+.filters button i{display:none}
+.chip{color:#0b0b0c}
+.music[aria-pressed=true],.music.fab[aria-pressed=true]{background:var(--hot);color:#0b0b0c}
+.cursor.label{background:var(--hot);border-color:var(--hot);color:#0b0b0c}
+.palette button[aria-selected=true],.palette button[aria-selected=true] span{background-color:var(--hot);background-image:none;color:#0b0b0c}
+
+/* decorative pictures go black and white and wake up on hover; project cards keep their colour */
+.ribbon img,.wall img,.peek,.fan figcaption img{filter:grayscale(1) contrast(1.05);transition:filter .45s,opacity .4s}
+.ribbon a:hover img,.wall img:hover{filter:none}
+
+.fan figure,:root[data-theme=light] .fan figure{background:var(--card);color:var(--bone);border:1px solid var(--line)}
+.fan figure:hover{border-color:var(--hot)}
+.fan figcaption a{color:inherit}
+.ask{background:radial-gradient(closest-side,var(--bg) 55%,transparent)}
+.ask .mail,:root[data-theme=light] .ask .mail{background:var(--card)}
+.tile:hover{box-shadow:0 26px 60px -30px #000c}
+.tile small::before{background:var(--mute)}
+.tile:hover small::before{background:var(--hot)}
+.tile::after{display:none}
