@@ -1,4 +1,4 @@
-import {createMascot} from './mascot.js?v=2';
+import {createMascot} from './mascot.js?v=3';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;

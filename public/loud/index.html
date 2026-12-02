@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114">
+<script>try{if(localStorage.getItem('loud-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <title>Rohit Kumar | Design, motion and code</title>
 <meta name="description" content="Rohit Kumar, a Toronto multidisciplinary designer who codes: brand, packaging, web, UX and motion.">
 <link rel="icon" href="../favicon.svg">
 <link rel="preload" href="fonts/loud.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
-<script type="module" src="app.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="polish.css?v=3">
+<script type="module" src="app.js?v=3"></script>
+<script type="module" src="polish.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
@@ -16,7 +20,8 @@
 <div class="hud" aria-hidden="true"></div>
 
 <header class="bar">
-  <a href="#hello" class="tag"><b>Design / Motion / Code</b><small>Index, portfolio 2026</small></a>
+  <a href="#hello" class="tag"><b>Design / Motion / Code</b><small>Index, portfolio 2026 &middot; Toronto <span class="clock"></span></small></a>
+  <button class="theme pill" type="button"><i></i><span></span></button>
   <nav aria-label="Sections"></nav>
 </header>
 
@@ -27,7 +32,7 @@
   <nav aria-label="Sections"></nav>
   <figure><img src="img/portrait.webp" alt=""></figure>
   <button class="pixel" type="button" aria-label="Pixel, the animated designer-coder. Click to say hi"></button>
-  <button class="copy mail">rohit.socialenza@gmail.com</button>
+  <div class="foot"><button class="copy mail">rohit.socialenza@gmail.com</button><button class="theme round" type="button"><i></i></button></div>
 </aside>
 <nav class="fly" aria-label="Sections"></nav>
 
@@ -50,11 +55,13 @@
   </ul>
 </section>
 
+<div class="marquee" aria-hidden="true"><div></div></div>
+
 <section id="skills" class="pad skills">
-  <article><h3><i>01</i><span data-split>Brand &amp; Packaging</span></h3><p>Identity &middot; Packaging &middot; Typography &middot; 3D mockups &middot; Illustrator &middot; Cinema 4D</p></article>
-  <article><h3><i>02</i><span data-split>Web &amp; UX</span></h3><p>Research &middot; Prototypes &middot; Figma &middot; Webflow &middot; Framer &middot; Responsive code</p></article>
-  <article><h3><i>03</i><span data-split>Motion &amp; Ads</span></h3><p>After Effects &middot; Premiere Pro &middot; Explainers &middot; AI-assisted video spots</p></article>
-  <article><h3><i>04</i><span data-split>Interactive 3D</span></h3><p>Three.js &middot; WebGL &middot; GSAP &middot; WebXR on Quest 3</p><span class="hand aside">the fun part &rarr;</span></article>
+  <article data-peek="img/chill-tub-1.webp"><h3><i>01</i><span data-split>Brand &amp; Packaging</span></h3><p>Identity &middot; Packaging &middot; Typography &middot; 3D mockups &middot; Illustrator &middot; Cinema 4D</p></article>
+  <article data-peek="img/cambreeze-1.webp"><h3><i>02</i><span data-split>Web &amp; UX</span></h3><p>Research &middot; Prototypes &middot; Figma &middot; Webflow &middot; Framer &middot; Responsive code</p></article>
+  <article data-peek="img/cheetos-fifa-1.webp"><h3><i>03</i><span data-split>Motion &amp; Ads</span></h3><p>After Effects &middot; Premiere Pro &middot; Explainers &middot; AI-assisted video spots</p></article>
+  <article data-peek="img/butterlicious-3.webp"><h3><i>04</i><span data-split>Interactive 3D</span></h3><p>Three.js &middot; WebGL &middot; GSAP &middot; WebXR on Quest 3</p><span class="hand aside">the fun part &rarr;</span></article>
 </section>
 
 <section id="work" class="works">
@@ -97,6 +104,7 @@
     <h2><em>Throw me</em> a rough idea</h2>
     <button class="copy mail">rohit.socialenza@gmail.com</button>
     <p class="caps">Open to freelance projects</p>
+    <button class="theme pill" type="button"><i></i><span></span></button>
     <p><a href="../Rohit_Kumar_Resume.pdf" target="_blank" rel="noopener">R&eacute;sum&eacute; (PDF) &#8599;</a></p>
   </div>
   <span class="hand drag">drag the wall &#8599;</span>
