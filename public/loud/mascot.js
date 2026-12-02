@@ -4,7 +4,7 @@ const svg = `
   <ellipse class="glow" cx="130" cy="192" rx="108" ry="13"/>
   <g class="float f1">
     <rect x="4" y="22" width="70" height="50" rx="6" style="fill:var(--m-card);stroke:var(--m-line);"/>
-    <circle cx="13" cy="31" r="2.5" style="fill:var(--m-warm);"/><circle cx="21" cy="31" r="2.5" fill="#ffd54f"/><circle cx="29" cy="31" r="2.5" style="fill:var(--m-accent);"/>
+    <circle cx="13" cy="31" r="2.5" style="fill:var(--m-warm);"/><circle cx="21" cy="31" r="2.5" style="fill:var(--m-body);"/><circle cx="29" cy="31" r="2.5" style="fill:var(--m-accent);"/>
     <g stroke-width="4" stroke-linecap="round" fill="none">
       <path class="code c1" d="M13 43h28" style="stroke:var(--m-accent);"/><path class="code c2" d="M21 52h40" style="stroke:var(--m-body);"/><path class="code c3" d="M21 61h24" style="stroke:var(--m-shell);"/>
     </g>
@@ -48,7 +48,7 @@ const lines = {
 const pokes = ['hehe, that tickles', 'ship it!', 'one more tweak...', 'is it centred?', 'coffee first'];
 
 export function createMascot(host) {
-  host.innerHTML = `<p class="say hand"></p>${svg}`;
+  host.innerHTML = `<p class="say"></p>${svg}`;
   const say = host.querySelector('.say'), art = host.querySelector('svg'), eyes = host.querySelector('.eyes');
   let section = '', poke = 0, busy, typing, hop;
   const speak = text => { say.textContent = text; say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop'); };

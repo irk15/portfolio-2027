@@ -75,10 +75,8 @@ function start() {
       float lit=clamp(1.-dz*2.5,.75,1.3);
       float glow=1.-length((uv-vec2(.12,.92))*vec2(1.,1.2));
       float glow2=1.-length((uv-vec2(.92,.08))*vec2(1.,1.1));
-      vec3 night=vec3(.039,.035,.078);
-      night=mix(night,vec3(.42,.3,.95),max(glow,0.)*.16);
-      night=mix(night,vec3(.95,.3,.5),max(glow2,0.)*.12);
-      vec3 dark=night+hue*a*.62*lit+pow(a,4.)*.05;
+      vec3 night=vec3(.0863,.0902,.0941);
+      vec3 dark=night+vec3(.60,.63,.67)*a*.27*lit;
       // white theme: colour is dropped; the density is shaded as a soft pearl volume
       vec2 o=vec2(.006,.006*aspect);
       float dx=thick(uv+vec2(o.x,0.))-thick(uv-vec2(o.x,0.));
@@ -86,8 +84,8 @@ function start() {
       float sun=clamp(dot(normalize(vec3(-dx*1.3,-dy*1.3,1.)),normalize(vec3(-.55,.7,.55))),0.,1.);
       float body=1.-exp(-2.1*mix(m,thick(uv),.4));
       vec3 tone=mix(vec3(.60,.62,.69),vec3(.93,.935,.95),smoothstep(.2,.92,sun));
-      vec3 paper=vec3(.972,.971,.965);
-      vec3 pale=mix(paper,tone,body*.82)+vec3(.05)*smoothstep(.75,1.,sun)*body;
+      vec3 paper=vec3(.957,.957,.953);
+      vec3 pale=mix(paper,tone,body*.68)+vec3(.05)*smoothstep(.75,1.,sun)*body;
       vec3 col=mix(dark,pale,light);
       col+=(h(gl_FragCoord.xy+time)-.5)/200.;
       gl_FragColor=vec4(col,1.);}`);
