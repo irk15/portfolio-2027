@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101114">
+<meta name="theme-color" content="#0a0914">
 <script>try{if(localStorage.getItem('loud-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <title>Rohit Kumar | Design, motion and code</title>
 <meta name="description" content="Rohit Kumar, a Toronto multidisciplinary designer who codes: brand, packaging, web, UX and motion.">
 <link rel="icon" href="../favicon.svg">
 <link rel="preload" href="fonts/loud.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="polish.css?v=4">
-<script type="module" src="app.js?v=3"></script>
-<script type="module" src="polish.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="polish.css?v=6">
+<link rel="stylesheet" href="nova.css?v=6">
+<script type="module" src="app.js?v=6"></script>
+<script type="module" src="polish.js?v=6"></script>
+<script type="module" src="nova.js?v=6"></script>
 </head>
 <body>
+<canvas id="aurora" aria-hidden="true"></canvas>
 <a class="skip" href="#work">Skip to work</a>
 <div class="ruler top" aria-hidden="true"></div><div class="ruler left" aria-hidden="true"></div>
 <div class="hud" aria-hidden="true"></div>
@@ -22,6 +25,7 @@
 <header class="bar">
   <a href="#hello" class="tag"><b>Design / Motion / Code</b><small>Index, portfolio 2026 &middot; Toronto <span class="clock"></span></small></a>
   <button class="theme pill" type="button"><i></i><span></span></button>
+  <button class="cmd pill" type="button" aria-label="Open quick menu"><kbd>Ctrl K</kbd></button>
   <nav aria-label="Sections"></nav>
 </header>
 
@@ -76,12 +80,12 @@
     <a class="circled hand" href="https://butterlicious-website.webflow.io/" target="_blank" rel="noopener">visit the store &#8599;</a>
   </div>
 
-  <div class="pin">
-    <div class="sticky">
-      <div class="pinhead"><div><p class="caps">Selected work</p><h2>Look <em>closer.</em></h2></div><p class="count"><b>01</b> / <span></span></p></div>
-      <div class="track"></div>
-      <span class="hand cue">scroll &rarr;</span>
-    </div>
+  <div class="pad explorer" id="projects">
+    <div class="exhead"><div><p class="caps">Project index</p><h2><span data-split>Pick a</span> <em data-split>lane.</em></h2></div>
+      <p class="caps">Choose a category, then open any project for the full story.</p></div>
+    <div class="filters" role="group" aria-label="Filter projects by category"></div>
+    <p class="sr" role="status" id="result"></p>
+    <div class="grid"></div>
   </div>
 
   <div class="pad time">
@@ -112,5 +116,7 @@
 </section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
+<dialog class="case" aria-label="Project details"></dialog>
+<dialog class="palette" aria-label="Quick menu"><input type="text" placeholder="Jump to a project, section or action..." aria-label="Search" autocomplete="off"><ul></ul></dialog>
 </body>
 </html>

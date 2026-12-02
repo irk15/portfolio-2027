@@ -9,7 +9,7 @@ const add = (tag, cls, html = '') => { const e = document.createElement(tag); e.
 function label() {
   const light = root.dataset.theme === 'light', next = light ? 'Dark' : 'White';
   $$('.theme').forEach(b => { b.setAttribute('aria-label', `Switch to ${next.toLowerCase()} theme`); b.title = `${next} theme`; const s = $('span', b); if (s) s.textContent = next; });
-  $('meta[name=theme-color]').content = light ? '#f6f5f1' : '#101114';
+  $('meta[name=theme-color]').content = light ? '#f7f6fc' : '#0a0914';
 }
 function flip() {
   const light = root.dataset.theme !== 'light';

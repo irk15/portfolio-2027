@@ -8,8 +8,6 @@
 :root[data-theme=light] .ask .mail{background:#fff}
 :root[data-theme=light] .wall img{opacity:.26}
 :root[data-theme=light] .fan figure{box-shadow:0 18px 40px -20px #12131755}
-:root[data-theme=light] .fan figure:nth-child(1){--c:#d9ff4a!important}
-:root[data-theme=light] .fan figure:nth-child(2){--c:#fff!important}
 :root[data-theme=light] :is(#toast){color:#fff}
 .ask{background:radial-gradient(closest-side,var(--fade) 60%,transparent)}
 .time div{border-color:var(--line)}

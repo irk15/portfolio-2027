@@ -23,16 +23,13 @@ $$('nav').forEach(n => n.innerHTML = sections.map(([id, t], i) => `<a href="#${i
 const socials = [['LinkedIn', 'https://www.linkedin.com/in/irk215/'], ['Behance', 'https://www.behance.net/rk215'], ['GitHub', 'https://github.com/irk15'], ['Instagram', 'https://www.instagram.com/irk215']];
 $$('.socials').forEach(n => n.innerHTML = socials.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} &#8599;</a>`).join(''));
 
-const ribbon = $('.ribbon'), track = $('.track');
+const ribbon = $('.ribbon');
 ribbon.innerHTML = work.map(([n, f, , u]) => `<a href="${u}" target="_blank" rel="noopener" draggable="false"><img src="${img(f)}" alt="${n}"><span>${n}</span></a>`).join('');
-track.innerHTML = work.map(([n, f, d, u]) => `<a href="${u}" target="_blank" rel="noopener"><figure><img src="${img(f)}" alt="${n}"><figcaption><b>${n}</b><span>${d} &#8599;</span></figcaption></figure></a>`).join('');
-$('.count span').textContent = String(work.length).padStart(2, '0');
-
 $('.fan').innerHTML = [
-  ['jayashree', 'Jayashree Dhamija', 'Senior Product Designer, Matter', "I've worked with Rohit, whose exceptional attention to detail and UX skills are outstanding. He's adept at problem-solving and understanding stakeholders, making him a valuable team member.", 'https://www.linkedin.com/in/jayashree-dhamija-aa5a88153', '#d6ff3d', '-8deg', '34px'],
-  ['lijo', 'Lijo Joseph', 'Associate Vice President Design, Air India', "Rohit is an outstanding designer, quick to learn and adapt to new tech. He excels in problem-solving and collaborates seamlessly. With a passion for innovation, he's a valuable asset to any project.", 'https://www.linkedin.com/in/lijostevejoseph', '#eeeae0', '-3deg', '0px'],
-  ['gopi', 'Gopi Krishna', 'Associate Consultant, Tata Consultancy Services', 'Highly skilled UX designer, providing excellent design solutions and exceeding user expectations. I had always appreciated him for the commitment and dedication in delivering designs to stakeholders.', 'https://www.linkedin.com/in/gopikrishr', '#9db4ff', '3deg', '0px'],
-  ['jessica', 'Jessica Bredschneider', 'Program Coordinator, St. Lawrence College', "Rohit's passion for effective design is undeniable. His creativity shines through in projects, and his dedication to improving his skills is admirable.", 'https://www.linkedin.com/in/jessicabredschneider', '#ffb08a', '8deg', '34px']
+  ['jayashree', 'Jayashree Dhamija', 'Senior Product Designer, Matter', "I've worked with Rohit, whose exceptional attention to detail and UX skills are outstanding. He's adept at problem-solving and understanding stakeholders, making him a valuable team member.", 'https://www.linkedin.com/in/jayashree-dhamija-aa5a88153', '#c9bcff', '-8deg', '34px'],
+  ['lijo', 'Lijo Joseph', 'Associate Vice President Design, Air India', "Rohit is an outstanding designer, quick to learn and adapt to new tech. He excels in problem-solving and collaborates seamlessly. With a passion for innovation, he's a valuable asset to any project.", 'https://www.linkedin.com/in/lijostevejoseph', '#ffffff', '-3deg', '0px'],
+  ['gopi', 'Gopi Krishna', 'Associate Consultant, Tata Consultancy Services', 'Highly skilled UX designer, providing excellent design solutions and exceeding user expectations. I had always appreciated him for the commitment and dedication in delivering designs to stakeholders.', 'https://www.linkedin.com/in/gopikrishr', '#a8e6ff', '3deg', '0px'],
+  ['jessica', 'Jessica Bredschneider', 'Program Coordinator, St. Lawrence College', "Rohit's passion for effective design is undeniable. His creativity shines through in projects, and his dedication to improving his skills is admirable.", 'https://www.linkedin.com/in/jessicabredschneider', '#ffc4ad', '8deg', '34px']
 ].map(([f, n, r, q, u, c, rot, drop]) => `<figure style="--c:${c};--rot:${rot};--drop:${drop}"><blockquote>&ldquo;${q}&rdquo;</blockquote><figcaption><img src="img/g-${f}.webp" alt=""><span><a href="${u}" target="_blank" rel="noopener"><b>${n}</b></a>${r}</span></figcaption></figure>`).join('');
 
 // the menu travels: top bar -> side panel, driven by scroll position
@@ -119,22 +116,13 @@ const walls = $$('img', wall);
 draggable($('.contact'), (dx, dy) => { pan.x += dx; pan.y += dy; });
 
 // scroll-driven parts
-const pin = $('.pin'), dock = $('.dock'), hero = $('.hero'), contact = $('.contact'), count = $('.count b'), slides = $$('a', track);
-let travel = 0, mx = 0, my = 0;
-function measure() {
-  travel = Math.max(0, track.scrollWidth - pin.clientWidth);
-  pin.style.height = `${travel + innerHeight}px`;
-}
-addEventListener('resize', () => { measure(); measureMenu(); });
-document.fonts.ready.then(() => { measure(); measureMenu(); }); measure(); measureMenu();
-slides.forEach(a => a.addEventListener('focus', () => {
-  if (!a.matches(':focus-visible')) return;
-  $('.sticky').scrollLeft = 0;
-  scrollTo({top: pin.offsetTop + $('#work').offsetTop + Math.min(travel, a.offsetLeft - slides[0].offsetLeft)});
-}));
+const dock = $('.dock'), hero = $('.hero'), contact = $('.contact');
+let mx = 0, my = 0;
+addEventListener('resize', measureMenu);
+document.fonts.ready.then(measureMenu); measureMenu();
 addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
 
-let then = performance.now(), active = -1;
+let then = performance.now();
 requestAnimationFrame(function loop(now) {
   const dt = Math.min((now - then) / 1000, .05); then = now;
   const y = scrollY, vh = innerHeight;
@@ -163,12 +151,6 @@ requestAnimationFrame(function loop(now) {
       c.style.visibility = Math.abs(k) > 3.4 ? 'hidden' : '';
     });
   }
-
-  // pinned gallery moves sideways as the page scrolls
-  const p = Math.max(0, Math.min(1, -pin.getBoundingClientRect().top / (travel || 1)));
-  track.style.transform = `translate3d(${-p * travel}px,0,0)`;
-  const now_ = Math.round(p * (slides.length - 1));
-  if (now_ !== active) { slides[active]?.classList.remove('on'); slides[active = now_].classList.add('on'); count.textContent = String(active + 1).padStart(2, '0'); }
 
   // endless wall
   const cr = contact.getBoundingClientRect();
