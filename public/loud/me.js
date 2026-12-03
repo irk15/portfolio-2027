@@ -1,29 +1,33 @@
 // Rohit in the side panel. Every frame is real footage (img/head/), nothing is warped or mirrored.
-// When the cursor comes to rest we walk, once, through frames that were filmed next to each other,
-// so the head moves the way it really moved. "Bridges" join two moments that look alike.
-import head from './head.js?v=19';
+// The poses form a small map. Each edge of the map is one unbroken stretch of the take, so gliding
+// along it is simply playing the footage, forwards or back, as fast as the cursor asks.
+import head from './head.js?v=20';
 
-const V = '?v=19';
+const V = '?v=20';
 const lines = {
   start: "hey, I'm Rohit", about: 'hi! scroll on', skills: 'design + code = me', work: 'have a look',
   words: 'kind words', contact: "let's talk"
 };
 const pokes = ['ship it!', 'one more tweak...', 'is it centred?', 'coffee first'];
-const N = head.pose.length;
-const links = Array.from({length: N}, (_, i) => [i - 1, i + 1].filter(j => j >= 0 && j < N).map(j => [j, 1]));
-for (const [a, b] of head.bridges) { links[a].push([b, 2]); links[b].push([a, 2]); }
 
-// shortest way from frame `from` to every other frame
-function routes(from) {
-  const dist = new Array(N).fill(1e9), prev = new Array(N).fill(-1), done = new Array(N).fill(false);
-  dist[from] = 0;
-  for (let k = 0; k < N; k++) {
-    let u = -1;
-    for (let i = 0; i < N; i++) if (!done[i] && (u < 0 || dist[i] < dist[u])) u = i;
-    done[u] = true;
-    for (const [v, w] of links[u]) if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; prev[v] = u; }
-  }
-  return {dist, prev};
+const LAG = .09;      // seconds the head trails the cursor
+const TOP = 55;       // fastest playback, frames per second (the take is 30)
+const BLEND = .14;    // seconds to dissolve where two stretches of footage meet
+
+// where each pose sits: x = how far to screen-left (0..1), y = up (-1) .. down (1)
+const pose = {F: [0, 0], L: [1, 0], UL: [1, -1], U: [0, -1], D: [0, 1], DL: [1, 1]};
+const legs = Object.entries(head.legs).map(([name, frames]) => {
+  const [a, b] = name.split('-');
+  return {a, b, frames, len: frames.length - 1};
+});
+
+// shortest distance (in frames) between poses, and the first leg to take
+const road = {};
+for (const p in pose) road[p] = {[p]: {d: 0}};
+for (const l of legs) { road[l.a][l.b] = {d: l.len, via: l}; road[l.b][l.a] = {d: l.len, via: l}; }
+for (const k in pose) for (const i in pose) for (const j in pose) {
+  const a = road[i][k], b = road[k][j];
+  if (a && b && (!road[i][j] || a.d + b.d < road[i][j].d)) road[i][j] = {d: a.d + b.d, via: a.via};
 }
 
 export function createMe(host) {
@@ -37,64 +41,105 @@ export function createMe(host) {
     clearTimeout(busy); busy = setTimeout(() => { busy = null; speak(lines[section] || lines.start); }, 2200);
   });
 
-  // He doesn't chase the cursor: once it rests for a moment, he turns there in one eased move.
-  const REST = 180;
-  const want = [0, 0];
-  let frames = [], at = 0, goal = 0, move = null, wait;
+  let frames = null, raf = 0, last = 0, speed = 0, fade = 0;
+  let here = {leg: legs[0], u: 0}, aim = {leg: legs[0], u: 0};
+  const want = [0, 0], soft = [0, 0];
+  const old = document.createElement('canvas'); old.width = 480; old.height = 641;
+
+  // nearest spot on the map to a wanted pose; leaning to the current leg stops it flip-flopping
+  function nearest([x, y]) {
+    let best, score = 1e9;
+    for (const l of legs) {
+      const [ax, ay] = pose[l.a], [bx, by] = pose[l.b], vx = bx - ax, vy = by - ay;
+      const k = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy)));
+      const s = Math.hypot(x - ax - vx * k, y - ay - vy * k) - (l === aim.leg ? .12 : 0);
+      if (s < score) { score = s; best = {leg: l, u: Math.round(k * l.len)}; }
+    }
+    return best;
+  }
+
+  // how far to the target, and which end of the current leg leads there
+  function route() {
+    if (here.leg === aim.leg) return {d: Math.abs(aim.u - here.u), to: aim.u};
+    let best = {d: 1e9};
+    for (const [end, at] of [[here.leg.a, 0], [here.leg.b, here.leg.len]])
+      for (const [entry, inU] of [[aim.leg.a, 0], [aim.leg.b, aim.leg.len]]) {
+        if (end !== entry && road[end][entry].via === here.leg) continue;   // that is just the other end
+        const d = Math.abs(at - here.u) + road[end][entry].d + Math.abs(aim.u - inU);
+        if (d < best.d) best = {d, to: at, end, entry};
+      }
+    return best;
+  }
+
+  function draw() {
+    const {leg, u} = here, i = Math.floor(u), t = u - i;
+    g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, 480, 641);
+    g.globalAlpha = 1 - t; g.drawImage(frames[leg.frames[i]], 0, 0);
+    g.globalCompositeOperation = 'lighter';     // adds, so a mix of two frames stays solid
+    if (t > 0) { g.globalAlpha = t; g.drawImage(frames[leg.frames[i + 1]], 0, 0); }
+    if (fade > 0) {                             // dissolve out of the previous stretch
+      g.globalCompositeOperation = 'destination-in'; g.globalAlpha = 1; g.fillStyle = `rgba(0,0,0,${1 - fade})`; g.fillRect(0, 0, 480, 641);
+      g.globalCompositeOperation = 'lighter'; g.globalAlpha = fade; g.drawImage(old, 0, 0);
+    }
+    g.globalAlpha = 1;
+  }
+
+  // step onto another leg at the pose where the two meet
+  function hop(leg, at) {
+    const c = old.getContext('2d'); c.clearRect(0, 0, 480, 641); c.drawImage(cv, 0, 0);
+    here = {leg, u: leg.a === at ? 0 : leg.len}; fade = 1;
+  }
+
+  function tick(now) {
+    raf = 0;
+    const dt = Math.min(.05, last ? (now - last) / 1000 : 1 / 60); last = now;
+    const f = 1 - Math.exp(-dt / LAG);
+    soft[0] += (want[0] - soft[0]) * f; soft[1] += (want[1] - soft[1]) * f;
+    aim = nearest(soft);
+
+    let r = route();
+    const wanted = Math.min(TOP, r.d * 6);                       // quick when far, easing in as it arrives
+    speed += (wanted - speed) * (1 - Math.exp(-dt / .1));        // and easing out from rest
+    let go = Math.max(speed, 6) * dt;
+    for (let n = 0; n < 4 && go > 0 && r.d > 1e-3; n++) {
+      const gap = r.to - here.u;
+      const move = Math.min(go, Math.abs(gap));
+      here.u += Math.sign(gap) * move; go -= move;
+      if (Math.abs(r.to - here.u) < 1e-3) {
+        here.u = r.to;
+        if (here.leg !== aim.leg) {                              // reached the end of this leg
+          const {end, entry} = r;
+          if (end === entry) hop(aim.leg, entry); else hop(road[end][entry].via, end);
+        }
+      }
+      r = route();
+    }
+    fade = Math.max(0, fade - dt / BLEND);
+    draw();
+    const settled = r.d <= 1e-3 && fade === 0 && Math.hypot(want[0] - soft[0], want[1] - soft[1]) < .004;
+    if (settled) { speed = 0; last = 0; } else raf = requestAnimationFrame(tick);
+  }
+  const wake = () => { if (frames && !raf) raf = requestAnimationFrame(tick); };
 
   addEventListener('pointermove', e => {
     const r = cv.getBoundingClientRect();
     if (!r.width || still) return;
     const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .24);
-    want[0] = dx < 0 ? Math.max(-1, dx / (innerWidth * .55)) : Math.min(1, Math.max(0, dx - 60) / 160);
-    want[1] = dy < 0 ? Math.max(-1, dy / (innerHeight * .4)) : Math.min(.6, dy / (innerHeight * .7));
-    clearTimeout(wait); wait = setTimeout(turn, REST);
+    want[0] = Math.max(0, Math.min(1, (-dx - 20) / (innerWidth * .5)));
+    want[1] = dy < 0 ? Math.max(-1, dy / (innerHeight * .35)) : Math.min(1, dy / (innerHeight * .5));
+    wake();
   }, {passive: true});
 
-  const gap = (i, y, p) => Math.hypot(head.pose[i][0] - y, (head.pose[i][1] - p) * .9);
-
-  function turn() {
-    if (frames.length < N) return;
-    const {dist, prev} = routes(at);
-    let best = at, score = 1e9;
-    for (let i = 0; i < N; i++) {
-      const s = gap(i, ...want) + dist[i] * .0015;   // closest pose, preferring a short way there
-      if (s < score) { score = s; best = i; }
-    }
-    // ignore nudges too small to be worth a movement
-    if (best === goal || gap(goal, ...want) - gap(best, ...want) < .1) return;
-    goal = best;
-    const path = [best];
-    while (path[0] !== at) path.unshift(prev[path[0]]);
-    const moving = !!move;
-    if (move) cancelAnimationFrame(move);
-    const time = Math.min(1000, Math.max(500, 300 + path.length * 24));
-    let run = 0, before = 0;
-    const ease = moving ? k => 1 - (1 - k) ** 3                       // already turning: carry on, then settle
-      : k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;         // from rest: soft start, soft stop
-    const step = now => {
-      // a hiccup on a busy page slows the turn a touch instead of making him jump
-      if (before) run += Math.min(40, now - before);
-      before = now;
-      const k = Math.min(1, run / time);
-      const i = path[Math.round(ease(k) * (path.length - 1))];
-      if (i !== at) { at = i; paint(i); }
-      move = k < 1 ? requestAnimationFrame(step) : null;
-    };
-    move = requestAnimationFrame(step);
-  }
-
-  const paint = i => { g.clearRect(0, 0, cv.width, cv.height); g.drawImage(frames[i], 0, 0); };
   // bitmaps stay decoded, so no frame has to be unpacked in the middle of a turn
   const load = i => fetch(`img/head/${String(i).padStart(3, '0')}.webp${V}`)
     .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(createImageBitmap);
 
   const wide = matchMedia('(min-width:1001px)');   // the panel is hidden on phones, so don't download there
   const begin = () => load(0).then(first => {
-    frames = [first]; paint(0);
+    g.drawImage(first, 0, 0);
     host.classList.add('ready');
-    return still ? null : Promise.all(Array.from({length: N - 1}, (_, i) => load(i + 1)))
-      .then(rest => { frames.push(...rest); turn(); });
+    return still ? null : Promise.all(Array.from({length: head.count - 1}, (_, i) => load(i + 1)))
+      .then(rest => { frames = [first, ...rest]; wake(); });
   }).catch(() => {});
   if (wide.matches) begin(); else wide.addEventListener('change', begin, {once: true});
 
