@@ -1,4 +1,4 @@
-import {createMe} from './me.js?v=18';
+import {createMe} from './me.js?v=19';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
