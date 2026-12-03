@@ -1,5 +1,6 @@
 // Rohit in the side panel: real head-turn video, cut into transparent frames. The cursor picks the
-// frame, so nothing is ever warped. img/turn/ holds the turn toward screen-right (00 = facing front).
+// frame, so nothing is ever warped. img/turn/ (00 = facing front) was filmed turning screen-right and
+// is mirrored here until a true left-turn clip replaces it.
 const lines = {
   start: "hey, I'm Rohit", about: 'hi! scroll on', skills: 'design + code = me', work: 'have a look',
   words: 'kind words', contact: "let's talk"
@@ -8,11 +9,11 @@ const pokes = ['ship it!', 'one more tweak...', 'is it centred?', 'coffee first'
 const vs = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 const fs = `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 m;uniform float colour,light;
 void main(){
-  vec2 u=v;
+  vec2 u=vec2(1.-v.x,v.y);   // mirrored: he sits at the far right, so he looks left
   vec4 c=texture2D(t,u);
   float grey=dot(c.rgb,vec3(.299,.587,.114));
   vec3 col=mix(vec3(grey)*1.04,c.rgb,colour);
-  float side=m.x>0.?1.:-1.;                                    // rim light from the cursor's side
+  float side=m.x>0.?-1.:1.;                                    // rim light from the cursor's side
   float edge=c.a*(1.-texture2D(t,u+vec2(.012*side,-.006)).a);
   col+=mix(vec3(1.,.36,.18),vec3(.55),light)*edge*(.25+.75*abs(m.x));
   float fade=smoothstep(1.,.78,v.y);
@@ -37,12 +38,12 @@ export function createMe(host) {
     if (!r.width) return;
     const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .33);
     goal[0] = Math.max(-1, Math.min(1, dx / (dx < 0 ? innerWidth * .6 : 160)));   // rim light side
-    // head: facing front until the cursor passes mid-screen, fully turned at the right edge
-    goal[1] = Math.max(0, Math.min(1, (e.clientX - innerWidth * .45) / (innerWidth * .5)));
+    // head: facing front when the cursor is beside him, turning further the farther left it goes
+    goal[1] = Math.max(0, Math.min(1, (-dx - r.width * .35) / (innerWidth * .65)));
     near = Math.abs(dx) < r.width / 2 && e.clientY > r.top && e.clientY < r.bottom ? 1 : 0;
   }, {passive: true});
 
-  const frames = Array.from({length: 35}, (_, i) => { const f = new Image(); f.src = `img/turn/${String(i).padStart(2, '0')}.webp?v=14`; return f; });
+  const frames = Array.from({length: 35}, (_, i) => { const f = new Image(); f.src = `img/turn/${String(i).padStart(2, '0')}.webp?v=15`; return f; });
   const img = frames[0];
   Promise.all(frames.map(f => f.decode())).then(() => {
     if (!gl) { cv.replaceWith(img); return; }
