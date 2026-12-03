@@ -75,3 +75,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(
 @media (min-height:880px) and (min-width:1001px){.dock nav{grid-template-columns:1fr;gap:6px!important}}
 @media (max-height:800px) and (min-width:1001px){.dock>p,.dock .socials{display:none}.pixel .say{font-size:15px}}
 @media (min-width:1001px){.tabs,.reach,.more,.me-home,.intro,.what{display:none!important}}
+
+/* he is never frozen: breathing and a slow shift of weight, on top of the footage, at screen frame rate */
+.pixel .figure img,.pixel .figure canvas{transform-origin:50% 100%;animation:breathe 4.6s ease-in-out infinite alternate,sway 7.9s ease-in-out infinite alternate,lean 11.3s ease-in-out infinite alternate}
+@keyframes breathe{from{scale:1}to{scale:1.006 1.01}}
+@keyframes sway{from{translate:-.35% 0}to{translate:.35% 0}}
+@keyframes lean{from{rotate:-.3deg}to{rotate:.3deg}}
+@media (prefers-reduced-motion:reduce){.pixel .figure img,.pixel .figure canvas{animation:none}}

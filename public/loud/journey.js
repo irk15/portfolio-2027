@@ -1,8 +1,8 @@
 // The route: one cloud of pixels that rearranges itself into each stop of Rohit's journey.
 // Facts come from his résumé. three.js and the map load only when the section is near.
-import {projects} from './projects.js?v=24';
+import {projects} from './projects.js?v=25';
 
-const V = '?v=24';
+const V = '?v=25';
 const stops = [
   {tab: 'India', when: '2015 – 2019', where: 'Ahmedabad and Pune, India', title: 'Where it started', big: '2015',
     text: 'A Bachelor of Design in Visual Communication at Unitedworld Institute of Design. In 2018 I designed packaging and campaigns at Therefore Design, for clients including Haldiram’s and Godrej.'},
