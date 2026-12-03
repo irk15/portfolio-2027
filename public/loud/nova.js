@@ -1,5 +1,5 @@
 // Colour, living background, category explorer, case studies, quick menu.
-import {projects} from './projects.js?v=13';
+import {projects} from './projects.js?v=14';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;

@@ -47,7 +47,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(
 .dock .pixel{flex:1 1 0;min-height:0;margin-top:0;justify-content:flex-end}
 .pixel .stage{position:relative;flex:1 1 0;min-height:0;width:100%;display:block;container-type:size}
 .pixel .stage::before{content:"";position:absolute;inset:0 0 8%;background:radial-gradient(closest-side,#ffffff2e,transparent);pointer-events:none}
-.pixel canvas,.pixel .stage img{position:absolute;bottom:0;left:50%;translate:-50% 0;width:min(100cqw,calc(100cqh * 1.064));aspect-ratio:760/714;opacity:0;transition:opacity .7s}
+.pixel canvas,.pixel .stage img{position:absolute;bottom:0;left:50%;translate:-50% 0;width:min(100cqw,calc(100cqh * 1.064));aspect-ratio:600/564;opacity:0;transition:opacity .7s}
 .pixel.ready canvas{opacity:1}
 .pixel .stage img{opacity:1;object-fit:cover;object-position:top}
 :root[data-theme=light] .pixel .stage::before{background:radial-gradient(closest-side,#0e0e0f14,transparent)}
