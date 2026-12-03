@@ -133,15 +133,6 @@ export const labExperiments: LabExperiment[] = [
     url: 'https://irk15.github.io/3D-/skyline-penthouse/',
   },
   {
-    id: 'bangalore-3d',
-    title: 'Bangalore 3D Simulation',
-    tag: 'Urban Traffic · WebXR',
-    stack: 'Single-file Three.js · Spatial Sound',
-    summary:
-      'Bengaluru landmarks with signalised left-hand traffic simulation, zebra crossings, monsoon weather, and WebXR.',
-    url: 'https://irk15.github.io/3D-/bangalore/',
-  },
-  {
     id: 'vice-city-3d',
     title: 'Vice City',
     tag: 'Neon Art Deco 3D',

@@ -1,5 +1,5 @@
 // Colour, living background, category explorer, case studies, quick menu.
-import {projects} from './projects.js?v=21';
+import {projects} from './projects.js?v=22';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -97,7 +97,7 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-case
 const pal = $('.palette'), input = $('input', pal), list = $('ul', pal);
 const jump = id => () => document.getElementById(id).scrollIntoView();
 const actions = [
-  ...[['Hello', 'about'], ['Skills', 'skills'], ['Work', 'work'], ['Project index', 'projects'], ['Words', 'words'], ['Contact', 'contact']].map(([t, id]) => [t, 'Section', jump(id)]),
+  ...[['About', 'about'], ['How I got here', 'journey'], ['Skills', 'skills'], ['Work', 'work'], ['Project index', 'projects'], ['Words', 'words'], ['Contact', 'contact']].map(([t, id]) => [t, 'Section', jump(id)]),
   ['Radio on / off', 'Action', () => $('.music').click()],
   ['Next radio station', 'Action', () => window.radioNext && window.radioNext()],
   ['Switch theme', 'Action', () => $('.theme').click()],

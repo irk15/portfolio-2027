@@ -411,36 +411,6 @@ export const projects = [
   ]
  },
  {
-  "slug": "bangalore",
-  "name": "Bengaluru",
-  "title": "Bengaluru — Traffic Simulation & WebXR City",
-  "year": "2026",
-  "cat": "3D & Code",
-  "role": "Creative Technologist",
-  "tools": [
-   "Three.js",
-   "WebXR",
-   "Spatial audio",
-   "Simulation"
-  ],
-  "summary": "Bengaluru landmarks with a signalled left-hand traffic simulation, monsoon weather, spatial sound and Quest WebXR, in a single HTML file.",
-  "problem": "Capture the feel of a famously busy city: lane discipline, junction turns, zebra crossings and crowds, all believable in real time.",
-  "process": "Built Vidhana Soudha, Cubbon Park, UB City, Namma Metro, Lalbagh and Ulsoor Lake, then wrote car-following and junction logic, roaming crowds, a time-of-day system and a place guide.",
-  "outcome": "A city simulation you can orbit, walk or ride, live on GitHub Pages.",
-  "cover": "img/work/gh-bangalore.webp",
-  "gallery": [],
-  "links": [
-   [
-    "Open the live build",
-    "https://irk15.github.io/3D-/bangalore/"
-   ],
-   [
-    "Inspect source on GitHub",
-    "https://github.com/irk15/3D-/tree/main/bangalore"
-   ]
-  ]
- },
- {
   "slug": "vice-city",
   "name": "Vice City",
   "title": "Vice City — Neon Strategy Game Dashboard",

@@ -1,4 +1,4 @@
-import {createMe} from './me.js?v=21';
+import {createMe} from './me.js?v=22';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -22,7 +22,7 @@ const work = [
 const img = n => `img/${n}.webp`;
 
 // shared bits
-const sections = [['about', 'Hello'], ['skills', 'Skills'], ['work', 'Work'], ['words', 'Words'], ['contact', 'Contact']];
+const sections = [['about', 'About'], ['skills', 'Skills'], ['work', 'Work'], ['words', 'Words'], ['contact', 'Contact']];
 $$('nav').forEach(n => n.innerHTML = sections.map(([id, t], i) => `<a href="#${id}"><i>0${i + 1}</i>${t}</a>`).join(''));
 const socials = [['LinkedIn', 'https://www.linkedin.com/in/irk215/'], ['Behance', 'https://www.behance.net/rk215'], ['GitHub', 'https://github.com/irk15'], ['Instagram', 'https://www.instagram.com/irk215']];
 $$('.socials').forEach(n => n.innerHTML = socials.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} &#8599;</a>`).join(''));
