@@ -1,4 +1,4 @@
-import {createMascot} from './mascot.js?v=11';
+import {createMe} from './me.js?v=12';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -36,7 +36,7 @@ $('.fan').innerHTML = [
 const wide = matchMedia('(min-width:1001px)');
 const heroSide = $$('.face, .under .socials, .note');
 const fly = $('.fly'), flyers = $$('a', fly), from = $$('.bar nav a'), to = $$('.dock nav a');
-const mascot = createMascot($('.pixel'));
+const mascot = createMe($('.pixel'));
 let path = [];
 function measureMenu() {
   if (!wide.matches) return;
