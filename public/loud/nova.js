@@ -1,11 +1,11 @@
 // Colour, living background, category explorer, case studies, quick menu.
-import {projects} from './projects.js?v=15';
+import {projects} from './projects.js?v=16';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const root = document.documentElement;
-const colors = Object.fromEntries(['Branding', 'Web', 'UX', 'Advertising', 'Motion', '3D & Code'].map(c => [c, 'var(--hot)']));
+const colors = Object.fromEntries(['Web', 'Branding', 'UX', 'Advertising', 'Motion', '3D & Code', 'Games', 'Apps & AI'].map(c => [c, 'var(--hot)']));
 
 /* hero letters lift toward the cursor */
 if (fine && !calm) {
@@ -91,6 +91,7 @@ box.addEventListener('click', e => {
 box.addEventListener('keydown', e => { const d = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (d) fill(index + d); });
 grid.addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) open(t.dataset.slug, t); });
 if (location.hash.startsWith('#case/')) open(location.hash.slice(6));
+document.addEventListener('click', e => { const a = e.target.closest('[data-case]'); if (a) { e.preventDefault(); open(a.dataset.case, a); } });
 
 /* quick menu: Ctrl or Cmd + K */
 const pal = $('.palette'), input = $('input', pal), list = $('ul', pal);

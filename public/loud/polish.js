@@ -44,7 +44,7 @@ add('div', 'grain');
 const progress = add('div', 'progress');
 
 const band = $('.marquee div');
-band.innerHTML = ('<span>Brand</span><em>&#10038;</em><span>Web &amp; UX</span><em>&#10038;</em><span>Motion</span><em>&#10038;</em><span>Code</span><em>&#10038;</em>').repeat(4);
+band.innerHTML = ('<span>Brand</span><em>&#10038;</em><span>Web &amp; UX</span><em>&#10038;</em><span>Shopify</span><em>&#10038;</em><span>Motion</span><em>&#10038;</em><span>AI video</span><em>&#10038;</em><span>Three.js</span><em>&#10038;</em><span>WebXR</span><em>&#10038;</em><span>Automation</span><em>&#10038;</em>').repeat(4);
 
 // pointer extras
 let mx = -100, my = -100, cx = -100, cy = -100, px = 0, py = 0;

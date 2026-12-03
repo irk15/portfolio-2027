@@ -43,7 +43,7 @@ export function createMe(host) {
     near = Math.abs(dx) < r.width / 2 && e.clientY > r.top && e.clientY < r.bottom ? 1 : 0;
   }, {passive: true});
 
-  const frames = Array.from({length: 35}, (_, i) => { const f = new Image(); f.src = `img/turn/${String(i).padStart(2, '0')}.webp?v=15`; return f; });
+  const frames = Array.from({length: 35}, (_, i) => { const f = new Image(); f.src = `img/turn/${String(i).padStart(2, '0')}.webp?v=16`; return f; });
   const img = frames[0];
   Promise.all(frames.map(f => f.decode())).then(() => {
     if (!gl) { cv.replaceWith(img); return; }

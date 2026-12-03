@@ -1,4 +1,4 @@
-import {createMe} from './me.js?v=15';
+import {createMe} from './me.js?v=16';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -6,6 +6,7 @@ const mod = (a, n) => ((a % n) + n) % n;
 document.body.classList.add('js');
 
 const work = [
+  ['SpikeShields', 'work/spikeshields-cover', 'Shopify store and AI creative, 2026', 'https://spikeshields.com/'],
   ['Butterlicious', 'butterlicious-1', 'Brand and packaging, 2025', 'https://butterlicious-website.webflow.io/'],
   ['Chill Tub', 'chill-tub-1', 'Ice cream packaging, 2020', 'https://www.behance.net/gallery/106462887/Chill-Tub-Ice-cream'],
   ['Grande', 'grande-1', 'Deodorant identity, 2023', 'https://www.behance.net/gallery/109816809/Grande-Deodrant'],
@@ -13,6 +14,9 @@ const work = [
   ['Loblaws Kiosk', 'loblaws-1', 'UX redesign concept, 2024', 'https://www.figma.com/proto/ZVCtgKW44uzJsIrFf22Jyu/Loblaws-Screens?node-id=7-2&starting-point-node-id=7%3A2'],
   ['Q-Bite', 'q-bite-1', 'Restaurant website, 2025', 'https://qbite.ca/'],
   ['Cheetos × FIFA', 'cheetos-fifa-1', 'Fan-made spec ad, 2026', 'https://www.instagram.com/p/DXmjrKYEcjA/'],
+  ['Iron Jungle', 'work/gh-iron-jungle', 'Co-op browser game, 2026', 'https://irk15.github.io/3D-/iron-jungle/'],
+  ['Rustic Bakery', 'work/gh-rustic-bakery', 'Website redesign, 2026', 'https://irk15.github.io/3D-/rustic-bakery/'],
+  ['Vice City', 'work/gh-vice-city', '3D strategy city, 2026', 'https://irk15.github.io/3D-/vice-city/'],
   ['36 Days of Type', '36-days-of-type-1', 'Type and illustration, 2020', 'https://www.behance.net/gallery/96332867/36-days-of-type']
 ];
 const img = n => `img/${n}.webp`;

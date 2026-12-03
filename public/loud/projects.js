@@ -1,6 +1,39 @@
 // Generated from src/data/projects.ts
 export const projects = [
  {
+  "slug": "spikeshields",
+  "name": "SpikeShields",
+  "title": "SpikeShields — Shopify Storefront & AI Creative for a Canadian Safety Product",
+  "year": "2026",
+  "cat": "Web",
+  "role": "Lead Designer, Shopify Developer & AI Content Producer",
+  "tools": [
+   "Shopify Liquid",
+   "HTML / CSS / JavaScript",
+   "GA4 + Search Console",
+   "GPT Image",
+   "Kling"
+  ],
+  "summary": "The full storefront and creative engine for a Canadian drink-spiking detection sticker: every section designed, coded in Liquid and shipped, plus the AI product imagery that sells it.",
+  "problem": "SpikeShields solves a frightening, sensitive problem with a tiny product. The site had to explain a colour-change test in seconds, feel trustworthy rather than alarming, convert on a phone in a dark bar, and look unmistakably Canadian.",
+  "process": "Designed and hand-coded the storefront section by section in Shopify Liquid, HTML, CSS and JavaScript: product hero with pack builder and subscribe option, a sticky-scroll How It Works, Why SpikeShields cards, a product details accordion, a looping Customer Love carousel, FAQ, Bulk Orders and contact pages. Built a pink-to-lavender design system with glassmorphism and scroll reveals, then locked a separate mobile type scale and tuned performance for phones (no backdrop-filter on mobile, videos lazy-loaded on scroll, animations off on touch). Wired up GA4 and Google Search Console. On the creative side, directed GPT Image lifestyle and bundle shots (Starter, Venue, Event) with Canadian cues and animated the sticker reacting with Kling.",
+  "outcome": "A live, conversion-focused Shopify store with a consistent brand system, fast mobile pages, analytics in place, and a reusable library of on-brand AI product imagery, built and maintained end to end by one person.",
+  "cover": "img/work/spikeshields-cover.webp",
+  "gallery": [
+   {
+    "src": "img/work/spikeshields-1.webp",
+    "alt": "SpikeShields How It Works mobile section and Customer Love cards",
+    "caption": "Design system recreated for this case study: mobile How It Works and the Customer Love section"
+   }
+  ],
+  "links": [
+   [
+    "Visit spikeshields.com",
+    "https://spikeshields.com/"
+   ]
+  ]
+ },
+ {
   "slug": "butterlicious",
   "name": "Butterlicious",
   "title": "Butterlicious — Brand Identity, Packaging & E-Commerce",
@@ -186,6 +219,644 @@ export const projects = [
   ]
  },
  {
+  "slug": "rustic-bakery",
+  "name": "Rustic Bakery",
+  "title": "Rustic Bakery — High-End Multi-Page Redesign Concept",
+  "year": "2026",
+  "cat": "Web",
+  "role": "Designer & Front-End Developer",
+  "tools": [
+   "HTML",
+   "CSS",
+   "JavaScript",
+   "Responsive design",
+   "GitHub Pages"
+  ],
+  "summary": "A seven-page, big-brand redesign of a 40-year North York Italian bakery, keeping every word of their content and lifting everything else.",
+  "problem": "A beloved local bakery with a dated site: hours, the hot table, cakes and catering were all there, but nothing about it felt as good as the food.",
+  "process": "Took a bento-grid reference, rejected its loud palette for a warm, refined one, and rebuilt the full site: breads, cakes, hot table, catering, pastries and gelato pages. Reviewed it page by page on phone and desktop and iterated on the details.",
+  "outcome": "A complete, responsive concept site live on GitHub Pages, used as a proof piece in website-redesign outreach.",
+  "cover": "img/work/gh-rustic-bakery.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Open the redesign",
+    "https://irk15.github.io/3D-/rustic-bakery/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/rustic-bakery"
+   ]
+  ]
+ },
+ {
+  "slug": "toronto-pho",
+  "name": "Toronto PHO",
+  "title": "Toronto PHO — Restaurant Website Redesign Concept",
+  "year": "2026",
+  "cat": "Web",
+  "role": "Designer & Front-End Developer",
+  "tools": [
+   "HTML",
+   "CSS",
+   "JavaScript",
+   "Illustration",
+   "GitHub Pages"
+  ],
+  "summary": "A warm, editorial redesign for a family-owned Vietnamese restaurant group with locations across Ontario.",
+  "problem": "Menu, locations, careers, blog and gift cards all had to stay, but the brand deserved a site with the appetite of the food.",
+  "process": "Kept every original detail and rebuilt the experience: a bold serif hero, an illustrated pho bowl, clear Order Online paths, and separate menu, locations, blog and careers pages.",
+  "outcome": "A multi-page concept live on GitHub Pages that shows how the same content can sell harder.",
+  "cover": "img/work/gh-toronto-pho.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Open the redesign",
+    "https://irk15.github.io/3D-/toronto-pho/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/toronto-pho"
+   ]
+  ]
+ },
+ {
+  "slug": "carusi",
+  "name": "Carusi Hair Salon",
+  "title": "Carusi Hair Salon — Luxury Salon Website Redesign Concept",
+  "year": "2026",
+  "cat": "Web",
+  "role": "Designer & Front-End Developer",
+  "tools": [
+   "HTML",
+   "CSS",
+   "JavaScript",
+   "GitHub Pages"
+  ],
+  "summary": "A dark, gold-accented redesign for a Caledon East salon running since 2002, built from their exact text and photos.",
+  "problem": "The salon offers cuts, colour, keratin and permanent jewellery, but its website looked nothing like the experience in the chair.",
+  "process": "Rebuilt services, a find-your-look guide, gallery, jewellery and visit pages with live open or closed status, one-tap calling and an appointment flow.",
+  "outcome": "A premium concept site live on GitHub Pages, ready to hand to the owner.",
+  "cover": "img/work/gh-carusi.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Open the redesign",
+    "https://irk15.github.io/3D-/carusi/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/carusi"
+   ]
+  ]
+ },
+ {
+  "slug": "iron-jungle",
+  "name": "Iron Jungle",
+  "title": "Iron Jungle — Co-op Run-and-Gun Browser Game",
+  "year": "2026",
+  "cat": "Games",
+  "role": "Game Designer & Developer",
+  "tools": [
+   "Three.js",
+   "JavaScript modules",
+   "Peer-to-peer co-op",
+   "Game design"
+  ],
+  "summary": "A classic-arcade-inspired run-and-gun shooter rebuilt in real-time 3D: three missions, three difficulties and online co-op for up to four friends.",
+  "problem": "Bring the feel of 8-bit side-scrolling shooters into a modern, good-looking browser game that runs on desktop and phones without an install.",
+  "process": "Built jungle storm, scorched canyon and frozen outpost levels, a helicopter boss, props, grenades, lives and difficulty tiers, plus co-op rooms with join codes, all split into clean modules (characters, levels, net, props).",
+  "outcome": "A playable game live on GitHub Pages: share a link, start a room, play together.",
+  "cover": "img/work/gh-iron-jungle.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Play Iron Jungle",
+    "https://irk15.github.io/3D-/iron-jungle/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/iron-jungle"
+   ]
+  ]
+ },
+ {
+  "slug": "arcade-multiplayer",
+  "name": "Bumper Brawl & Neon Alley",
+  "title": "Bumper Brawl & Neon Alley Air Hockey — Online Multiplayer Arcade",
+  "year": "2026",
+  "cat": "Games",
+  "role": "Game Designer & Developer",
+  "tools": [
+   "Three.js",
+   "Custom physics",
+   "Real-time networking",
+   "Web Audio"
+  ],
+  "summary": "Two neon arcade games with online rooms: knock friends off a floating arena in Bumper Brawl, or face off in a glowing air hockey table.",
+  "problem": "Make quick, social games that feel physical and fair over the internet, straight from a link.",
+  "process": "Wrote the physics and simulation, the networking layer with room codes, practice modes against bots, graphics quality settings and audio for both games.",
+  "outcome": "Two multiplayer games live on GitHub Pages, playable with friends in seconds.",
+  "cover": "img/work/gh-bumper-brawl.webp",
+  "gallery": [
+   {
+    "src": "img/work/gh-air-hockey.webp",
+    "alt": "Neon Alley Air Hockey lobby",
+    "caption": "Neon Alley Air Hockey: rooms, codes and practice vs computer"
+   }
+  ],
+  "links": [
+   [
+    "Play Bumper Brawl",
+    "https://irk15.github.io/3D-/bumper-brawl/"
+   ],
+   [
+    "Play Neon Alley",
+    "https://irk15.github.io/3D-/air-hockey/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/bumper-brawl"
+   ]
+  ]
+ },
+ {
+  "slug": "montreal-island",
+  "name": "Montréal Island",
+  "title": "Montréal Island — City-Scale 3D & Quest 3 WebXR",
+  "year": "2026",
+  "cat": "3D & Code",
+  "role": "Creative Technologist",
+  "tools": [
+   "Three.js",
+   "WebXR",
+   "Procedural generation",
+   "Traffic simulation"
+  ],
+  "summary": "The heart of Montréal in the browser: real street grid, about 64,000 buildings, 25+ landmarks, traffic, seasons and a Meta Quest 3 mode.",
+  "problem": "Model a whole city that still runs smoothly in a browser tab and in a VR headset, without flicker or popping.",
+  "process": "Rebuilt the real 55-degree street grid with district-styled buildings, Mount Royal, the Old Port, bridges and the REM, signalised traffic and pedestrians, seasons, weather and night lights. Added a Quest 3 mode with teleport, wrist menu and map tablet.",
+  "outcome": "A living, explorable city on GitHub Pages, on desktop and in VR.",
+  "cover": "img/work/gh-montreal.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Open the live build",
+    "https://irk15.github.io/3D-/montreal/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/montreal"
+   ]
+  ]
+ },
+ {
+  "slug": "bangalore",
+  "name": "Bengaluru",
+  "title": "Bengaluru — Traffic Simulation & WebXR City",
+  "year": "2026",
+  "cat": "3D & Code",
+  "role": "Creative Technologist",
+  "tools": [
+   "Three.js",
+   "WebXR",
+   "Spatial audio",
+   "Simulation"
+  ],
+  "summary": "Bengaluru landmarks with a signalled left-hand traffic simulation, monsoon weather, spatial sound and Quest WebXR, in a single HTML file.",
+  "problem": "Capture the feel of a famously busy city: lane discipline, junction turns, zebra crossings and crowds, all believable in real time.",
+  "process": "Built Vidhana Soudha, Cubbon Park, UB City, Namma Metro, Lalbagh and Ulsoor Lake, then wrote car-following and junction logic, roaming crowds, a time-of-day system and a place guide.",
+  "outcome": "A city simulation you can orbit, walk or ride, live on GitHub Pages.",
+  "cover": "img/work/gh-bangalore.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Open the live build",
+    "https://irk15.github.io/3D-/bangalore/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/bangalore"
+   ]
+  ]
+ },
+ {
+  "slug": "vice-city",
+  "name": "Vice City",
+  "title": "Vice City — Neon Strategy Game Dashboard",
+  "year": "2026",
+  "cat": "Games",
+  "role": "Game Designer & Developer",
+  "tools": [
+   "Three.js",
+   "Game UI",
+   "Data dashboard"
+  ],
+  "summary": "A 1986 Miami-style island with a neon Art Deco skyline, day and night cycle and a turf-war strategy dashboard.",
+  "problem": "Combine a cinematic 3D world with a dense, readable strategy interface.",
+  "process": "Built districts, income and influence systems, operations and objectives around a live 3D city, with a full HUD, minimap and radio.",
+  "outcome": "A playable strategy experience, and the base for later Quest 3 and dashboard work.",
+  "cover": "img/work/gh-vice-city.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Open the live build",
+    "https://irk15.github.io/3D-/vice-city/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/vice-city"
+   ]
+  ]
+ },
+ {
+  "slug": "las-vegas-live",
+  "name": "Las Vegas Live",
+  "title": "Las Vegas Live — Procedural Night City",
+  "year": "2026",
+  "cat": "3D & Code",
+  "role": "Creative Technologist",
+  "tools": [
+   "Three.js",
+   "Procedural textures",
+   "Solar maths",
+   "Video export"
+  ],
+  "summary": "A buildless Three.js city where every texture, sign, LED screen and sound is generated at runtime, with real solar timing and video export.",
+  "problem": "Build a high-end city scene with zero downloaded assets that still looks rich and runs fast.",
+  "process": "Wrote generated geometry, signage and LED content, camera modes, quality tiers, real sun position and in-browser video export.",
+  "outcome": "An asset-free city experience live on GitHub Pages.",
+  "cover": "img/work/gh-las-vegas-live.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Open the live build",
+    "https://irk15.github.io/3D-/las-vegas-live/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/las-vegas-live"
+   ]
+  ]
+ },
+ {
+  "slug": "skyline-penthouse",
+  "name": "Skyline Penthouse",
+  "title": "Skyline Penthouse — Real-Estate 3D & VR Tour",
+  "year": "2026",
+  "cat": "3D & Code",
+  "role": "Creative Technologist",
+  "tools": [
+   "Three.js",
+   "WebXR",
+   "Lighting design",
+   "Simulation"
+  ],
+  "summary": "A walkable 54th-floor luxury penthouse over a living Toronto skyline with 1,500 simulated cars, planes and boats, plus a Quest 3 version.",
+  "problem": "Show how real estate can be sold as an experience instead of a photo gallery.",
+  "process": "Designed the interior, lighting presets from sunrise to deep night, a guided tour mode and a skyline full of moving traffic, then built VR versions with room-by-room walking.",
+  "outcome": "A real-estate demo used to pitch high-end Toronto property websites.",
+  "cover": "img/work/gh-skyline-penthouse.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Open the live build",
+    "https://irk15.github.io/3D-/skyline-penthouse/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/skyline-penthouse"
+   ]
+  ]
+ },
+ {
+  "slug": "living-miniatures",
+  "name": "Living Miniatures",
+  "title": "Living Miniatures — Interactive 3D Dioramas",
+  "year": "2026",
+  "cat": "3D & Code",
+  "role": "3D Designer & Developer",
+  "tools": [
+   "Three.js",
+   "Lighting",
+   "Animation",
+   "Art direction"
+  ],
+  "summary": "A collection of tilt-shift worlds: a Mediterranean village, a harbour, a tiny city and an architectural residence study.",
+  "problem": "Bring illustration-level charm to real-time 3D, with characters, motion and light that reward a closer look.",
+  "process": "Built Cala Rosa with nineteen moving townsfolk and three lighting moods, Harbour Atelier with a working lighthouse, Tiny Town with trams and people, and a red-brick residence with opening doors and day-to-dusk light.",
+  "outcome": "Four interactive pieces live on GitHub Pages.",
+  "cover": "img/work/gh-cala-rosa.webp",
+  "gallery": [
+   {
+    "src": "img/work/gh-harbour.webp",
+    "alt": "Harbour Atelier diorama",
+    "caption": "Harbour Atelier"
+   },
+   {
+    "src": "img/work/gh-tiny-town.webp",
+    "alt": "Tiny Town miniature city",
+    "caption": "Tiny Town"
+   },
+   {
+    "src": "img/work/gh-house.webp",
+    "alt": "Terrace Residence architectural study",
+    "caption": "Terrace Residence study"
+   }
+  ],
+  "links": [
+   [
+    "Open Cala Rosa",
+    "https://irk15.github.io/3D-/cala-rosa/"
+   ],
+   [
+    "Open Harbour Atelier",
+    "https://irk15.github.io/3D-/harbour/"
+   ],
+   [
+    "Open Tiny Town",
+    "https://irk15.github.io/3D-/tiny-town/"
+   ],
+   [
+    "Open the residence",
+    "https://irk15.github.io/3D-/house/"
+   ]
+  ]
+ },
+ {
+  "slug": "poster-series",
+  "name": "3D Poster Series",
+  "title": "3D Poster Series — Flat Posters Rebuilt as Real Scenes",
+  "year": "2026",
+  "cat": "3D & Code",
+  "role": "3D Artist & Developer",
+  "tools": [
+   "Three.js",
+   "Lighting",
+   "Materials",
+   "Composition"
+  ],
+  "summary": "Flat illustrated posters recreated as realistic real-time 3D scenes: Dusk House, Moonlit Pool, Lantern Teahouse, Aurora Cabin and more.",
+  "problem": "Translate a 2D composition into 3D without losing its mood, framing or colour.",
+  "process": "Each poster is a single static page: modelled the architecture, water, skies and light to match the original, then locked the camera to the poster framing.",
+  "outcome": "A growing gallery of 3D posters live on GitHub Pages.",
+  "cover": "img/work/gh-poster-series.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Open the series",
+    "https://irk15.github.io/3D-/poster-series/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/poster-series"
+   ]
+  ]
+ },
+ {
+  "slug": "sofa-on-the-tracks",
+  "name": "Sofa On The Tracks",
+  "title": "Sofa On The Tracks — Pixel-Art Toronto Diorama",
+  "year": "2026",
+  "cat": "Motion",
+  "role": "Director & Developer",
+  "tools": [
+   "Three.js",
+   "Palette quantisation",
+   "Timeline animation"
+  ],
+  "summary": "A looping 36-second pixel-art story on King Street: two movers drop a red sofa on the streetcar tracks in the first snow.",
+  "problem": "Tell a small, funny Toronto story with a strict pixel-art look in real-time 3D.",
+  "process": "Snapped every frame to a 64-colour palette, locked the camera and built a deterministic timeline you can pause, scrub or freeze at any frame.",
+  "outcome": "A short animated piece that doubles as a frame-perfect render tool.",
+  "cover": "img/work/gh-sofa-on-the-tracks.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Watch it",
+    "https://irk15.github.io/3D-/sofa-on-the-tracks/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/sofa-on-the-tracks"
+   ]
+  ]
+ },
+ {
+  "slug": "uber-be-there",
+  "name": "Uber · Be There",
+  "title": "Uber · Be There — Code-Animated Spec Ad",
+  "year": "2026",
+  "cat": "Advertising",
+  "role": "Writer, Designer & Motion Developer",
+  "tools": [
+   "GSAP",
+   "HTML / CSS",
+   "Typography",
+   "Storyboarding"
+  ],
+  "summary": "A 33-second, five-scene fan-made spec ad written, designed and animated entirely in code with one GSAP master timeline.",
+  "problem": "Prove that cinematic ad pacing does not need a video editor.",
+  "process": "Wrote the script, built a 1920 by 1080 stage with letterbox framing and choreographed type, scenes and transitions on a single timeline.",
+  "outcome": "A browser-native ad film, live on GitHub Pages. Unofficial spec work.",
+  "cover": "img/work/gh-uber-ad.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Watch the spot",
+    "https://irk15.github.io/3D-/uber-ad/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/uber-ad"
+   ]
+  ]
+ },
+ {
+  "slug": "wealth-city",
+  "name": "Wealth City",
+  "title": "Wealth City — 3D Investment Dashboard for a Financial Advisor",
+  "year": "2026",
+  "cat": "Apps & AI",
+  "role": "Product Designer & Developer",
+  "tools": [
+   "Three.js",
+   "Financial modelling",
+   "Hindi / English",
+   "Lead capture"
+  ],
+  "summary": "A 3D app that turns a monthly SIP into a growing night city, built to help an Indian mutual-fund advisor explain investing and win clients.",
+  "problem": "Mutual funds are abstract. Clients needed to see what consistent investing builds over time.",
+  "process": "Built goal buildings, market events, time travel, Hindi and English, configurable advisor details and WhatsApp lead capture, with assumptions kept editable and disclaimers in place.",
+  "outcome": "A shareable, single-file sales tool for a real advisory business.",
+  "cover": "img/work/gh-wealth-city.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Open the live build",
+    "https://irk15.github.io/3D-/wealth-city/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/wealth-city"
+   ]
+  ]
+ },
+ {
+  "slug": "lightly",
+  "name": "Lightly",
+  "title": "Lightly — Mental Wellbeing PWA",
+  "year": "2026",
+  "cat": "Apps & AI",
+  "role": "Product Designer & Developer",
+  "tools": [
+   "PWA",
+   "Service worker",
+   "Web Audio",
+   "UX writing"
+  ],
+  "summary": "An installable phone app that checks your inner weather and gives one small, proven step for anxiety, low days, mood swings and heartbreak.",
+  "problem": "People in a hard moment drop off when an app asks too many questions.",
+  "process": "Designed short flows, calming voices and ambient sound, a 60-second reset, and a private, offline-first PWA with help always one tap away.",
+  "outcome": "A live, installable app on GitHub Pages.",
+  "cover": "img/work/gh-inner-weather.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Open Lightly",
+    "https://irk15.github.io/3D-/inner-weather/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/inner-weather"
+   ]
+  ]
+ },
+ {
+  "slug": "tef-oral-studio",
+  "name": "TEF Oral Studio",
+  "title": "TEF Oral Studio — French Speaking Practice App",
+  "year": "2026",
+  "cat": "Apps & AI",
+  "role": "Product Designer & Developer",
+  "tools": [
+   "PWA",
+   "Audio",
+   "Bilingual UX"
+  ],
+  "summary": "A phone app for TEF Canada oral practice: realistic dialogues with French captions, tap-for-English, and a phrase bank.",
+  "problem": "Exam practice material rarely sounds like the real test, and switching between apps to translate breaks focus.",
+  "process": "Built exercise sections A and B, captioned audio, tap-to-translate lines, saved phrases and settings in an installable, offline-friendly app.",
+  "outcome": "A daily study tool live on GitHub Pages.",
+  "cover": "img/work/gh-tef-oral.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Open the app",
+    "https://irk15.github.io/3D-/tef-oral/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/tef-oral"
+   ]
+  ]
+ },
+ {
+  "slug": "ai-prompt-automation",
+  "name": "Prompt Studios & Bridges",
+  "title": "NB 2.1 & Soul Studio — AI Image Prompt Automation",
+  "year": "2026",
+  "cat": "Apps & AI",
+  "role": "Tool Designer & Developer",
+  "tools": [
+   "JavaScript",
+   "Chrome extension",
+   "Prompt engineering",
+   "JSON"
+  ],
+  "summary": "Prompt generators plus Chrome extensions that feed prompts into AI image tools and press Generate on a timer, turning hours of clicking into a pipeline.",
+  "problem": "Producing large batches of on-brand AI imagery meant writing and pasting prompts by hand, one at a time.",
+  "process": "Built structured prompt studios with cinematic camera, lighting and framing controls, identity-lock rules, queues and endless mode, then extensions that bridge them into the generator tab.",
+  "outcome": "A working content pipeline used for AI influencer and campaign imagery.",
+  "cover": "img/work/gh-soul-studio.webp",
+  "gallery": [
+   {
+    "src": "img/work/gh-nb21-prompt-studio.webp",
+    "alt": "NB 2.1 Prompt Studio interface",
+    "caption": "NB 2.1 Prompt Studio"
+   }
+  ],
+  "links": [
+   [
+    "Open Soul Studio",
+    "https://irk15.github.io/3D-/soul-studio/"
+   ],
+   [
+    "Open NB 2.1 Studio",
+    "https://irk15.github.io/3D-/nb21-prompt-studio/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/soul-studio"
+   ]
+  ]
+ },
+ {
+  "slug": "ielts-channel",
+  "name": "Automated YouTube Channel",
+  "title": "IELTS Band 6 vs Band 8 — Fully Automated YouTube Channel",
+  "year": "2026",
+  "cat": "Apps & AI",
+  "role": "Creator & Automation Engineer",
+  "tools": [
+   "GitHub Actions",
+   "Headless Chrome",
+   "Text-to-speech",
+   "YouTube Data API"
+  ],
+  "summary": "A channel that publishes itself: every day a GitHub Action renders a code-drawn lesson video, voices it and uploads it to YouTube with captions and a thumbnail.",
+  "problem": "Daily educational video is a grind. The goal was a free pipeline with no AI video tools that still looks designed.",
+  "process": "Built an engine of episode files, frame-by-frame HTML rendering in headless Chrome, natural narration, an audio mix and an uploader with title, chapters, tags and captions, all scheduled in GitHub Actions with OAuth secrets.",
+  "outcome": "A reusable video engine, designed to run several channels from one codebase.",
+  "cover": "img/work/gh-ielts.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Inspect the pipeline on GitHub",
+    "https://github.com/irk15/3D-/tree/main/ielts-channel"
+   ]
+  ]
+ },
+ {
+  "slug": "routine",
+  "name": "Routine",
+  "title": "Routine — Personal Discipline PWA with Push Reminders",
+  "year": "2026",
+  "cat": "Apps & AI",
+  "role": "Product Designer & Developer",
+  "tools": [
+   "PWA",
+   "Web Push",
+   "Service worker"
+  ],
+  "summary": "An installable daily routine app with meal timing, French study blocks, streaks and web-push reminders that nudge before things slip.",
+  "problem": "Generic habit apps did not match a real day: shifts, meals and study time that move around.",
+  "process": "Designed a Today view with live overdue states, progress rings, a plan editor and stats, then added a service worker and web push.",
+  "outcome": "Used every day on his own phone, live on GitHub Pages.",
+  "cover": "img/work/gh-routine.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Open Routine",
+    "https://irk15.github.io/3D-/routine/"
+   ],
+   [
+    "Inspect source on GitHub",
+    "https://github.com/irk15/3D-/tree/main/routine"
+   ]
+  ]
+ },
+ {
   "slug": "cambreeze-india",
   "name": "Cambreeze India",
   "title": "Cambreeze India — Corporate Web Design & Development",
@@ -207,6 +878,14 @@ export const projects = [
    [
     "Visit live website",
     "https://www.cambreezeindia.com/"
+   ],
+   [
+    "Redesign concept 1",
+    "https://irk15.github.io/3D-/cambreeze/"
+   ],
+   [
+    "Redesign concept 2",
+    "https://irk15.github.io/3D-/cambreeze-air/"
    ]
   ]
  },

@@ -6,18 +6,19 @@
 <meta name="theme-color" content="#0b0b0c">
 <script>try{if(localStorage.getItem('loud-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <title>Rohit Kumar | Design, motion and code</title>
-<meta name="description" content="Rohit Kumar, a Toronto multidisciplinary designer who codes: brand, packaging, web, UX and motion.">
+<meta name="description" content="Rohit Kumar, a Toronto multidisciplinary designer who codes: brand, packaging, Shopify and web, UX, motion, AI video, real-time 3D, WebXR and automation.">
 <link rel="icon" href="../favicon.svg">
 <link rel="preload" href="fonts/loud.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=15">
-<link rel="stylesheet" href="polish.css?v=15">
-<link rel="stylesheet" href="nova.css?v=15">
-<link rel="stylesheet" href="mono.css?v=15">
-<script type="module" src="app.js?v=15"></script>
-<script type="module" src="polish.js?v=15"></script>
-<script type="module" src="nova.js?v=15"></script>
-<script type="module" src="smoke.js?v=15"></script>
-<script type="module" src="music.js?v=15"></script>
+<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="polish.css?v=16">
+<link rel="stylesheet" href="nova.css?v=16">
+<link rel="stylesheet" href="mono.css?v=16">
+<link rel="stylesheet" href="skills.css?v=16">
+<script type="module" src="app.js?v=16"></script>
+<script type="module" src="polish.js?v=16"></script>
+<script type="module" src="nova.js?v=16"></script>
+<script type="module" src="smoke.js?v=16"></script>
+<script type="module" src="music.js?v=16"></script>
 </head>
 <body>
 <canvas id="aurora" aria-hidden="true"></canvas>
@@ -55,10 +56,10 @@
 <section id="about" class="pad statement">
   <h2><span data-split>Pretty is easy.</span><em data-split>Useful is the job.</em></h2>
   <i class="stroke"></i>
-  <p class="caps">Eight years across packaging, UX research, brand, web and motion.</p>
+  <p class="caps">Eight years across packaging, UX research, brand, web, motion, AI video and real-time 3D.</p>
   <ul class="stats">
     <li><b data-count="8">8</b><span>years<br>designing</span></li>
-    <li><b data-count="4">4</b><span>disciplines,<br>one person</span></li>
+    <li><b data-count="40">40</b><span>live builds<br>on GitHub</span></li>
     <li><b data-count="20">20</b><span>people tested the<br>Loblaws kiosk concept</span></li>
   </ul>
 </section>
@@ -66,10 +67,38 @@
 <div class="marquee" aria-hidden="true"><div></div></div>
 
 <section id="skills" class="pad skills">
-  <article data-peek="img/chill-tub-1.webp"><h3><i>01</i><span data-split>Brand &amp; Packaging</span></h3><p>Identity &middot; Packaging &middot; Typography &middot; 3D mockups &middot; Illustrator &middot; Cinema 4D</p></article>
-  <article data-peek="img/cambreeze-1.webp"><h3><i>02</i><span data-split>Web &amp; UX</span></h3><p>Research &middot; Prototypes &middot; Figma &middot; Webflow &middot; Framer &middot; Responsive code</p></article>
-  <article data-peek="img/cheetos-fifa-1.webp"><h3><i>03</i><span data-split>Motion &amp; Ads</span></h3><p>After Effects &middot; Premiere Pro &middot; Explainers &middot; AI-assisted video spots</p></article>
-  <article data-peek="img/butterlicious-3.webp"><h3><i>04</i><span data-split>Interactive 3D</span></h3><p>Three.js &middot; WebGL &middot; GSAP &middot; WebXR on Quest 3</p><span class="hand aside">the fun part &rarr;</span></article>
+  <header class="skhead"><p class="caps">Capabilities / 08 disciplines</p><h2><span data-split>One person.</span> <em data-split>Whole pipeline.</em></h2>
+    <p>I take an idea from the first sketch to the shipped, measured product: the brand, the interface, the code, the motion, the 3D, and the automation that keeps it running.</p></header>
+  <article data-peek="img/chill-tub-1.webp"><h3><i>01</i><span data-split>Brand &amp; Packaging</span></h3>
+    <p>Identity systems &middot; Packaging architecture &middot; Typography &middot; 3D product renders &middot; Print &amp; flyers</p>
+    <small>Built complete brands like Butterlicious and Chill Tub, from logotype to shelf-ready packs and photoreal 3D mockups.</small></article>
+  <article data-peek="img/cambreeze-1.webp"><h3><i>02</i><span data-split>Web Design &amp; Front-End</span></h3>
+    <p>Figma to production &middot; HTML / CSS / JavaScript &middot; React + TypeScript &middot; GSAP &middot; Webflow &middot; Framer</p>
+    <small>Designs and codes responsive, award-style sites myself, then ships them on GitHub Pages with CI deploys.</small></article>
+  <article data-peek="img/work/spikeshields-cover.webp"><h3><i>03</i><span data-split>Shopify &amp; E-commerce</span></h3>
+    <p>Liquid sections &middot; Product pages that convert &middot; Mobile performance &middot; GA4 &middot; Search Console</p>
+    <small>Designed and coded the SpikeShields storefront end to end, from pack builder to reviews carousel.</small></article>
+  <article data-peek="img/loblaws-1.webp"><h3><i>04</i><span data-split>UX Research &amp; Product</span></h3>
+    <p>Usability testing &middot; Personas &amp; journeys &middot; Information architecture &middot; Accessibility &middot; Enterprise UX</p>
+    <small>Three years of enterprise UX at Tata Consultancy Services, plus kiosk research tested with 20 real shoppers.</small></article>
+  <article data-peek="img/cheetos-fifa-1.webp"><h3><i>05</i><span data-split>Motion &amp; Advertising</span></h3>
+    <p>After Effects &middot; ExtendScript automation &middot; Premiere Pro &middot; Kinetic type &middot; Code-animated ads</p>
+    <small>Explainers, campaign spots and spec ads, some cut in After Effects and some choreographed entirely in GSAP.</small></article>
+  <article data-peek="img/work/gh-soul-studio.webp"><h3><i>06</i><span data-split>AI Video &amp; Imagery</span></h3>
+    <p>Higgsfield &middot; GPT Image &middot; Kling &middot; Seedance &middot; ElevenLabs &middot; Face-consistent characters</p>
+    <small>Directs AI ad films and product imagery with real art direction, and runs a consistent AI influencer.</small></article>
+  <article data-peek="img/work/shot-apex.webp"><h3><i>07</i><span data-split>Real-Time 3D, Games &amp; XR</span></h3>
+    <p>Three.js &middot; WebGL &middot; GLSL shaders &middot; WebXR on Quest 3 &middot; Physics &amp; IK &middot; Multiplayer</p>
+    <small>Whole cities, driving games and co-op shooters that run in a browser tab and in a VR headset.</small></article>
+  <article data-peek="img/work/gh-ielts.webp"><h3><i>08</i><span data-split>Automation &amp; AI-Native Build</span></h3>
+    <p>AI coding agents &middot; GitHub Actions &middot; Google Apps Script &middot; Chrome extensions &middot; PWAs &amp; web push &middot; APIs</p>
+    <small>Ships products at studio speed by directing AI agents, and automates the boring parts: outreach, uploads, prompts.</small><span class="hand aside">the fun part &rarr;</span></article>
+  <div class="kit">
+    <div><h4>Design</h4><ul><li>Figma</li><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Adobe XD</li><li>Miro</li><li>Webflow</li><li>Framer</li></ul></div>
+    <div><h4>Code</h4><ul><li>JavaScript (ES modules)</li><li>TypeScript</li><li>React</li><li>Vite</li><li>Tailwind</li><li>Shopify Liquid</li><li>Python</li><li>Git &amp; GitHub</li></ul></div>
+    <div><h4>3D &amp; Motion</h4><ul><li>Three.js</li><li>WebGL / GLSL</li><li>WebXR</li><li>Blender</li><li>Cinema 4D</li><li>After Effects</li><li>Premiere Pro</li><li>GSAP</li></ul></div>
+    <div><h4>AI &amp; Automation</h4><ul><li>Claude Code</li><li>Higgsfield Soul</li><li>GPT Image</li><li>Kling / Seedance</li><li>ElevenLabs</li><li>GitHub Actions</li><li>Apps Script</li><li>YouTube &amp; Google APIs</li></ul></div>
+  </div>
 </section>
 
 <section id="work" class="works">
@@ -78,10 +107,10 @@
   <p class="big2 pad">From the label to <em>the last pixel</em></p>
 
   <div class="pad feature">
-    <p class="caps">Featured / 2025 <span class="hand">brand to checkout</span></p>
-    <h2 class="huge"><span data-split>Butterlicious</span></h2>
-    <p>Identity, packaging, 3D product renders and a Webflow storefront for a natural handmade skincare line.</p>
-    <a class="circled hand" href="https://butterlicious-website.webflow.io/" target="_blank" rel="noopener">visit the store &#8599;</a>
+    <p class="caps">Featured / 2026 <span class="hand">built in Canada</span></p>
+    <h2 class="huge"><span data-split>SpikeShields</span></h2>
+    <p>A Canadian drink-spiking detection sticker. I designed and coded its whole Shopify storefront, tuned it for phones, set up analytics, and produced the AI product imagery that sells it.</p>
+    <div class="fbtns"><a class="circled hand" href="#case/spikeshields" data-case="spikeshields">read the case &#8599;</a><a class="circled hand" href="https://spikeshields.com/" target="_blank" rel="noopener">visit the store &#8599;</a></div>
   </div>
 
   <div class="pad explorer" id="projects">
