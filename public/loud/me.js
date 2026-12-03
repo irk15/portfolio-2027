@@ -1,20 +1,15 @@
-// Rohit in the side panel. One cut-out photo, bent by a soft "depth map" in a shader so the head
-// leans toward the cursor. When head-turn video frames exist, they replace draw().
+// Rohit in the side panel: one cut-out photo, undistorted, with a rim light and lens glint that
+// follow the cursor. When head-turn video frames exist, they replace draw().
 const lines = {
   start: "hey, I'm Rohit", about: 'hi! scroll on', skills: 'design + code = me', work: 'have a look',
   words: 'kind words', contact: "let's talk"
 };
 const pokes = ['ship it!', 'one more tweak...', 'is it centred?', 'coffee first'];
 const vs = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
-const fs = `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 m;uniform float crop,time,colour,light;
+const fs = `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 m;uniform float crop,colour,light;
 float blob(vec2 u,vec2 c,vec2 r){vec2 d=(u-c)/r;return exp(-dot(d,d)*dot(d,d)*.7-dot(d,d)*.35);}
 void main(){
-  vec2 u=vec2(v.x,v.y*crop);
-  float head=blob(u,vec2(.504,.235),vec2(.23,.21)), nose=blob(u,vec2(.504,.27),vec2(.11,.12)), body=smoothstep(.34,.8,u.y);
-  float depth=head*.75+nose*.55+(1.-head)*body*.12;
-  u-=m*vec2(.048,.028)*depth;
-  u.y+=sin(time*1.5)*.0022*smoothstep(.75,.35,u.y);            // breathing
-  float tilt=-m.x*.04*head; vec2 q=u-vec2(.504,.42); u=vec2(q.x-q.y*tilt,q.y+q.x*tilt)+vec2(.504,.42);
+  vec2 u=vec2(v.x,v.y*crop);   // the face is never warped: turning waits for real video frames
   vec4 c=texture2D(t,u);
   float grey=dot(c.rgb,vec3(.299,.587,.114));
   vec3 col=mix(vec3(grey)*1.04,c.rgb,colour);
@@ -51,14 +46,16 @@ export function createMe(host) {
   }, {passive: true});
 
   const img = new Image();
-  img.src = 'img/me.webp?v=12';
+  img.src = 'img/me.webp?v=13';
   img.onload = () => {
     if (!gl) { cv.replaceWith(img); return; }
     const prog = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
       const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s);
     }
-    gl.linkProgram(prog); gl.useProgram(prog);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { cv.replaceWith(img); return; }
+    gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -67,9 +64,9 @@ export function createMe(host) {
     for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     const U = n => gl.getUniformLocation(prog, n);
-    const um = U('m'), uc = U('crop'), ut = U('time'), uk = U('colour'), ul = U('light');
+    const um = U('m'), uc = U('crop'), uk = U('colour'), ul = U('light');
     const CROP = .74; // how much of the photo shows: head down to mid-chest
-    (function draw(t = 0) {
+    (function draw() {
       requestAnimationFrame(draw);
       const w = cv.clientWidth, h = cv.clientHeight;
       if (!w || !h || document.hidden) return;
@@ -77,7 +74,7 @@ export function createMe(host) {
       if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); gl.viewport(0, 0, cv.width, cv.height); }
       for (let i = 0; i < 2; i++) now[i] += ((still ? 0 : goal[i]) - now[i]) * .09;
       colour += (near - colour) * .08;
-      gl.uniform2f(um, now[0], now[1]); gl.uniform1f(uc, CROP); gl.uniform1f(ut, still ? 0 : t / 1000);
+      gl.uniform2f(um, now[0], now[1]); gl.uniform1f(uc, CROP);
       gl.uniform1f(uk, colour); gl.uniform1f(ul, document.documentElement.dataset.theme === 'light' ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     })();
