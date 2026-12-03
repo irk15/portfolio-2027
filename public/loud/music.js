@@ -1,156 +1,171 @@
-// Optional jazz, played live in the browser (no audio files): brushes and ride,
-// walking bass, electric piano and a sparse vibraphone. Silent until asked.
-const TEMPO = 92, BEAT = 60 / TEMPO;
-const QUALITY = {m: [0, 3, 7, 10], d: [0, 4, 7, 10], M: [0, 4, 7, 11]};
-// [bass root, quality, rootless piano voicing]
-const C = {
-  Gm9: [43, 'm', [58, 62, 65, 69]], C13: [36, 'd', [58, 64, 69, 74]], Fmaj9: [41, 'M', [57, 60, 64, 67]], D7b9: [38, 'd', [60, 63, 66, 69]],
-  Cm9: [36, 'm', [63, 67, 70, 74]], F13: [41, 'd', [63, 69, 74]], Bbmaj9: [34, 'M', [62, 65, 69, 72]], Bbm6: [34, 'm', [61, 65, 67, 72]],
-  Am7: [45, 'm', [60, 64, 67, 71]], D7: [38, 'd', [60, 66, 71]]
-};
-const FORM = 'Gm9 C13 Fmaj9 D7b9 Gm9 C13 Fmaj9 D7b9 Cm9 F13 Bbmaj9 Bbm6 Am7 D7 Gm9 C13'.split(' ').map(n => C[n]);
-const hz = m => 440 * 2 ** ((m - 69) / 12);
-const pick = a => a[Math.floor(Math.random() * a.length)];
-
-export function createBand(ctx) {
-  const master = ctx.createGain(), squash = ctx.createDynamicsCompressor(), warm = ctx.createBiquadFilter();
-  master.gain.value = 0;
-  warm.type = 'lowpass'; warm.frequency.value = 9000;
-  squash.threshold.value = -18; squash.ratio.value = 3;
-  warm.connect(squash).connect(master).connect(ctx.destination);
-
-  const room = ctx.createConvolver(), send = ctx.createGain();
-  const ir = ctx.createBuffer(2, ctx.sampleRate * 2.2, ctx.sampleRate);
-  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3; }
-  room.buffer = ir; send.gain.value = .22;
-  send.connect(room).connect(warm);
-
-  const noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-  noise.getChannelData(0).forEach((_, i, d) => d[i] = Math.random() * 2 - 1);
-
-  function out(pan, wet) {
-    const g = ctx.createGain();
-    let tail = g;
-    if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = pan; g.connect(p); tail = p; }
-    tail.connect(warm);
-    if (wet) { const w = ctx.createGain(); w.gain.value = wet; tail.connect(w).connect(send); }
-    return g;
-  }
-  const buses = {keys: out(-.22, 1), bass: out(0, .15), drums: out(.18, .5), vibes: out(.3, 1.3)};
-
-  function env(bus, t, peak, attack, decay) {
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(peak, t + attack);
-    g.gain.exponentialRampToValueAtTime(.0001, t + attack + decay);
-    g.connect(buses[bus]);
-    return g;
-  }
-  function osc(type, freq, to, t, len) {
-    const o = ctx.createOscillator();
-    o.type = type; o.frequency.value = freq; o.connect(to); o.start(t); o.stop(t + len);
-    return o;
-  }
-  function hiss(t, kind, freq, q, peak, attack, decay) {
-    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter();
-    s.buffer = noise; f.type = kind; f.frequency.value = freq; f.Q.value = q;
-    s.connect(f).connect(env('drums', t, peak, attack, decay));
-    s.start(t, Math.random()); s.stop(t + attack + decay + .05);
-  }
-
-  // electric piano: a sine bent by another sine, brighter at the strike
-  function keys(t, note, len, vel) {
-    const f = hz(note), body = env('keys', t, vel, .008, len);
-    const car = osc('sine', f, body, t, len + .1), mod = ctx.createOscillator(), depth = ctx.createGain();
-    mod.frequency.value = f; depth.gain.setValueAtTime(f * 1.3, t); depth.gain.exponentialRampToValueAtTime(f * .12, t + .5);
-    mod.connect(depth).connect(car.frequency); mod.start(t); mod.stop(t + len + .1);
-    osc('sine', f * 7.02, env('keys', t, vel * .09, .002, .12), t, .2);
-  }
-  function bass(t, note, vel) {
-    const f = ctx.createBiquadFilter();
-    f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(220, t + .35);
-    f.connect(env('bass', t, vel, .012, BEAT * 1.15));
-    osc('triangle', hz(note), f, t, BEAT * 1.4);
-    osc('sine', hz(note), env('bass', t, vel * .7, .02, BEAT), t, BEAT * 1.3);
-  }
-  function vibes(t, note, vel) {
-    const f = hz(note), g = env('vibes', t, vel, .006, 1.5), trem = ctx.createGain(), lfo = ctx.createOscillator(), amount = ctx.createGain();
-    trem.connect(g); lfo.frequency.value = 5.2; amount.gain.value = .3; lfo.connect(amount).connect(trem.gain); lfo.start(t); lfo.stop(t + 1.6);
-    osc('sine', f, trem, t, 1.6);
-    osc('sine', f * 4, env('vibes', t, vel * .12, .003, .35), t, .45);
-  }
-  function ride(t, vel) {
-    hiss(t, 'highpass', 7200, .7, vel, .002, .32);
-    for (const f of [3140, 4730]) osc('sine', f, env('drums', t, vel * .055, .002, .22), t, .3);
-  }
-
-  let next = 0, beat = 0, phrase = false;
-  function playBeat(t) {
-    const bar = Math.floor(beat / 4), b = beat % 4, chord = FORM[bar % FORM.length], after = FORM[(bar + 1) % FORM.length];
-    const [root, q, voicing] = chord, tones = QUALITY[q], swung = t + BEAT * .66, human = () => Math.random() * .012;
-
-    ride(t + human(), b % 2 ? .075 : .06);
-    if (b % 2) { ride(swung, .042); hiss(t, 'highpass', 9500, .7, .09, .001, .05); hiss(t, 'bandpass', 2400, .6, .075, .05, .22); }
-    else hiss(t, 'bandpass', 1500, .5, .03, .18, .3);
-    osc('sine', 52, env('drums', t, .09, .004, .12), t, .2);
-
-    const walk = [root, root + pick([tones[1], 2, tones[2]]), root + pick([tones[2], tones[1], 12]), after[0] + pick([1, -1])];
-    bass(t + human(), walk[b], b ? .2 : .25);
-
-    const chordHit = (at, len, vel) => voicing.forEach((n, i) => keys(at + i * .012 + human(), n, len, vel));
-    if (bar % 2 === 0) { if (b === 0) chordHit(t, 1.4, .06); if (b === 1) chordHit(swung, .9, .045); }
-    else { if (b === 1) chordHit(t, .5, .04); if (b === 2) chordHit(swung, 1.3, .055); }
-
-    if (b === 0) phrase = bar % 4 >= 2 && Math.random() < .75;
-    if (phrase) {
-      const scale = [...voicing, ...voicing.map(n => n + 2)].map(n => n + 12).filter(n => n < 88);
-      if (Math.random() < .55) vibes(t + human(), pick(scale), .06);
-      if (Math.random() < .4) vibes(swung, pick(scale), .045);
-    }
-    beat++;
-  }
-  return {
-    master,
-    reset(at) { next = at; },
-    schedule(until) { while (next < until) { playBeat(next); next += BEAT; } }
-  };
-}
+// Live radio: real stations streaming right now (pop hits and movie soundtracks).
+// Silent until asked. Stations come from the free Radio Browser directory
+// (radio-browser.info); if it can't be reached, a short built-in list is used.
+const MIRRORS = ['de1', 'nl1', 'at1', 'fi1', 'de2'].map(h => `https://${h}.api.radio-browser.info`);
+const SEARCHES = [
+  {tag: 'soundtrack'},
+  {tag: 'top 40', countrycode: 'US'},
+  {tag: 'top 40', countrycode: 'CA'},
+  {tag: 'hits', language: 'english'},
+  {tag: 'movies'}
+];
+// Last-resort stations if the directory is down.
+const FALLBACK = [
+  {name: 'Radio Paradise', url: 'https://stream.radioparadise.com/aac-128'},
+  {name: 'SomaFM · Underground 80s', url: 'https://ice1.somafm.com/u80s-128-mp3'},
+  {name: 'SomaFM · PopTron', url: 'https://ice1.somafm.com/poptron-128-mp3'},
+  {name: 'SomaFM · Indie Pop Rocks', url: 'https://ice1.somafm.com/indiepop-128-mp3'}
+];
+const PLAYABLE = /^(mp3|aac|aac\+|ogg|opus)$/i;
+const TIMEOUT = 9000; // a station that hasn't started by then is skipped
 
 const buttons = [...document.querySelectorAll('.music')];
-const AC = window.AudioContext || window.webkitAudioContext;
-if (!AC) buttons.forEach(b => b.hidden = true);
-let ctx = null, band = null, timer = null, on = false, rest = null;
+const audio = new Audio();
+audio.preload = 'none';
+let stations = null, loading = null, index = -1, on = false, live = false, guard = null, fails = 0, fadeTimer = null;
+// a few milliseconds of silence, played inside the click so phones allow the stream to start later
+const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 
-function paint() {
+// a small "next station" button beside every radio button
+const skips = buttons.map(b => {
+  const n = document.createElement('button');
+  n.type = 'button';
+  n.className = 'radio-next ' + [...b.classList].filter(c => c !== 'music').join(' ');
+  n.setAttribute('aria-label', 'Next radio station');
+  n.title = 'Next station';
+  n.hidden = true;
+  n.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2 2.5v11l8-5.5zM11.5 2.5h2.2v11h-2.2z" fill="currentColor"/></svg>';
+  n.addEventListener('click', () => next());
+  b.after(n);
+  return n;
+});
+
+function toast(text) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toast.hide);
+  toast.hide = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+const shorten = s => s.replace(/\s+/g, ' ').trim().slice(0, 60);
+const current = () => stations && stations[index];
+
+function paint(state) {
+  const name = current() ? current().name : '';
+  const label = !on ? 'Radio' : state === 'tuning' ? 'Tuning…' : name || 'Radio';
   buttons.forEach(b => {
     b.setAttribute('aria-pressed', on);
-    b.setAttribute('aria-label', on ? 'Turn jazz off' : 'Turn jazz on');
-    b.title = on ? 'Jazz off' : 'Jazz on';
-    const s = b.querySelector('span'); if (s) s.textContent = on ? 'Jazz on' : 'Jazz';
+    b.setAttribute('aria-label', on ? `Turn radio off${name ? ' (playing ' + name + ')' : ''}` : 'Turn radio on');
+    b.title = on ? (name ? `${name}, click to stop` : 'Radio off') : 'Live radio';
+    b.classList.toggle('tuning', on && state === 'tuning');
+    const s = b.querySelector('span'); if (s) s.textContent = label;
   });
+  skips.forEach(n => n.hidden = !on);
 }
-const tick = () => band.schedule(ctx.currentTime + .3);
-function fade(to, seconds) {
-  const g = band.master.gain;
-  g.cancelScheduledValues(ctx.currentTime);
-  g.setValueAtTime(g.value, ctx.currentTime);
-  g.linearRampToValueAtTime(to, ctx.currentTime + seconds);
-}
-function toggle() {
-  on = !on;
-  clearTimeout(rest);
-  if (on) {
-    if (!ctx) { ctx = new AC(); band = createBand(ctx); }
-    ctx.resume();
-    if (!timer) { band.reset(ctx.currentTime + .08); tick(); timer = setInterval(tick, 60); }
-    fade(1.5, 1.2);
-  } else {
-    fade(0, .5);
-    rest = setTimeout(() => { clearInterval(timer); timer = null; ctx.suspend(); }, 600);
+
+async function fetchJSON(path) {
+  for (const base of MIRRORS.sort(() => Math.random() - .5)) {
+    try {
+      const r = await fetch(base + path, {signal: AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined});
+      if (r.ok) return await r.json();
+    } catch {}
   }
-  paint();
+  throw new Error('directory unreachable');
 }
-buttons.forEach(b => b.addEventListener('click', toggle));
-// stay quiet in a background tab, pick up again on return
-document.addEventListener('visibilitychange', () => { if (on) document.hidden ? ctx.suspend() : ctx.resume(); });
+
+function loadStations() {
+  if (loading) return loading;
+  loading = (async () => {
+    const lists = await Promise.all(SEARCHES.map(q => {
+      const p = new URLSearchParams({...q, is_https: 'true', hidebroken: 'true', order: 'clickcount', reverse: 'true', limit: '25'});
+      return fetchJSON('/json/stations/search?' + p).catch(() => []);
+    }));
+    const seen = new Set(), out = [];
+    // interleave the lists so soundtracks and hits alternate
+    for (let i = 0; i < 25; i++) for (const list of lists) {
+      const s = list[i];
+      if (!s) continue;
+      const url = s.url_resolved || s.url, key = s.name.toLowerCase().trim();
+      if (!url || !url.startsWith('https://') || s.hls === 1 || !PLAYABLE.test(s.codec || '') || seen.has(key)) continue;
+      if (s.bitrate && s.bitrate < 64) continue;
+      seen.add(key);
+      out.push({name: shorten(s.name), url});
+    }
+    stations = out.length ? out : FALLBACK.slice();
+  })();
+  return loading;
+}
+
+function fadeTo(target, ms, done) {
+  clearInterval(fadeTimer);
+  const from = audio.volume, start = performance.now();
+  fadeTimer = setInterval(() => {
+    const k = Math.min(1, (performance.now() - start) / ms);
+    audio.volume = from + (target - from) * k;
+    if (k === 1) { clearInterval(fadeTimer); done && done(); }
+  }, 30);
+}
+
+function tune(i) {
+  if (!on || !stations.length) return;
+  index = (i + stations.length) % stations.length;
+  clearTimeout(guard);
+  paint('tuning');
+  audio.volume = 0;
+  live = true;
+  audio.src = current().url;
+  audio.play().catch(e => {
+    if (e && e.name === 'NotAllowedError') { stop(); toast('Tap the radio button again to listen'); }
+  }); // other errors are handled by the listeners below
+  guard = setTimeout(skipBroken, TIMEOUT);
+}
+
+function skipBroken() {
+  if (!on) return;
+  if (++fails >= Math.min(stations.length, 8)) {
+    stop();
+    toast('Radio is unreachable right now, try again later');
+    return;
+  }
+  tune(index + 1);
+}
+
+function next() { if (on && stations) { fails = 0; tune(index + 1); } }
+
+audio.addEventListener('playing', () => {
+  if (!on || !live) return;
+  clearTimeout(guard);
+  fails = 0;
+  paint('playing');
+  fadeTo(1, 900);
+  toast(`Now playing · ${current().name}`);
+});
+audio.addEventListener('error', () => { if (on && live) { clearTimeout(guard); skipBroken(); } });
+audio.addEventListener('stalled', () => { if (on && live) { clearTimeout(guard); guard = setTimeout(skipBroken, TIMEOUT); } });
+
+async function start() {
+  on = true; fails = 0;
+  paint('tuning');
+  // play() must start inside the click, so unlock audio before the network wait
+  live = false;
+  audio.src = SILENCE;
+  audio.play().catch(() => {});
+  await loadStations();
+  if (!on) return;
+  tune(index < 0 ? Math.floor(Math.random() * Math.min(stations.length, 6)) : index);
+}
+
+function stop() {
+  on = false; live = false;
+  clearTimeout(guard);
+  paint();
+  fadeTo(0, 400, () => { if (!on) { audio.pause(); audio.removeAttribute('src'); audio.load(); } });
+}
+
+buttons.forEach(b => b.addEventListener('click', () => on ? stop() : start()));
+// start fetching the station list on first hover so the first click is quick
+buttons.forEach(b => b.addEventListener('pointerenter', () => loadStations(), {once: true}));
+window.radioNext = next;
 paint();
