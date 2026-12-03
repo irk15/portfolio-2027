@@ -53,6 +53,7 @@
 /* numbered points pinned to things in the scene */
 .jr-spot{position:absolute;z-index:2;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;padding:0;border:0;background:none;opacity:0;pointer-events:none;transition:opacity .4s}
 .jr-spot.on{opacity:1;pointer-events:auto}
+.jr-card{text-shadow:0 0 10px var(--bg),0 0 4px var(--bg)}.jr-end{text-shadow:none}
 .jr-spot i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--bone);border:2px solid var(--hot);font:800 12px/1 system-ui;font-style:normal;box-shadow:0 4px 14px #0006}
 .jr-spot.on i{animation:jrpulse 2.6s ease-out infinite;animation-delay:calc(var(--n)*.35s)}
 @keyframes jrpulse{0%{box-shadow:0 0 0 0 #ff5b2eaa,0 4px 14px #0006}60%,100%{box-shadow:0 0 0 11px #ff5b2e00,0 4px 14px #0006}}
@@ -99,3 +100,4 @@
   .jr-card>.jr-points{order:1}.jr-card>.jr-work{order:2}.jr-card>.jr-end{order:3}
   .jr-card>.jr-facts{margin-top:8px}.jr-facts div{display:flex;align-items:center;gap:8px;border:0;padding:0}.jr-facts dd{margin:0}
 }
+@media (min-width:1001px){.jr-note.low{top:auto;bottom:100px}}

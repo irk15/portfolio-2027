@@ -1,8 +1,8 @@
-// "How I got here": Rohit's journey as one connected 3D world. Facts come from his résumé and project pages.
-// three.js and the models load only when the section is near.
-import {projects} from './projects.js?v=27';
+// "How I got here": one cloud of pixels that rearranges itself into each place on Rohit's journey.
+// Facts come from his résumé and project pages. three.js and the map load only when the section is near.
+import {projects} from './projects.js?v=28';
 
-const V = '?v=27';
+const V = '?v=28';
 const stops = [
   {tab: 'Ahmedabad', when: '2015 – 2019', where: 'Ahmedabad, India', title: 'Learning to see', big: '2015',
     role: 'Bachelor of Design, Visual Communication',
@@ -10,7 +10,7 @@ const stops = [
     points: ['Visual communication, four years', 'Typography, layout and composition', 'Branding, illustration and packaging'],
     spots: {study: ['The drawing board', 'Four years of design school, from 2015 to 2019.'],
       craft: ['The toolkit', 'Typography, colour theory, layout, illustration and iconography.'],
-      city: ['Ahmedabad', 'Where I studied. The carved stone screen is a nod to the city’s famous jali lattices.']}},
+      city: ['Ahmedabad', 'Where I studied. The lit point on the globe is Ahmedabad.']}},
   {tab: 'Pune', when: 'May – Oct 2018', where: 'Pune, India', title: 'First real briefs', big: '2018',
     role: 'Visual Designer, Therefore Design',
     text: 'While still studying, I designed for brands that sit on real shelves, including Haldiram’s and Godrej, and saw my work through to print.',
@@ -47,7 +47,7 @@ const stops = [
     text: 'I put the studies to work straight away: a food brand’s online store, a college’s support pages and a city’s housing question.',
     points: ['Oat & Mill: identity, 3D packaging and storefront', 'Teach@SLC: student support page redesign', 'City of Kingston: research on student housing'],
     spots: {oat: ['Oat & Mill, 2023', 'Web design intern for a dairy-free ice cream brand: visual identity, 3D packaging and a Wix Studio store.'],
-      teach: ['Teach@SLC, 2023', 'Research and redesign of a student support page. The screen shows the project itself.', 'teach-slc'],
+      teach: ['Teach@SLC, 2023', 'Research and redesign of a student support page.', 'teach-slc'],
       city: ['City of Kingston, 2024', 'Surveys, interviews and usability testing with students looking for housing.', 'city-of-kingston'],
       housing: ['The problem', 'Affordability, access to services, safety, space and rental scams.', 'city-of-kingston']},
     work: ['teach-slc', 'city-of-kingston']},
@@ -80,12 +80,12 @@ const stops = [
 const root = document.getElementById('journey');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $ = s => root.querySelector(s);
-const HOLD = 11;   // seconds on each place while it plays by itself
+const HOLD = 10;   // seconds on each stop while it plays by itself
 
 root.innerHTML = `
   <p class="jr-big" aria-hidden="true"></p>
   <canvas aria-hidden="true"></canvas>
-  <header class="jr-head"><h2>How I got here</h2><p>Drag to look around. Tap the numbered points to see what each thing was.</p></header>
+  <header class="jr-head"><h2>How I got here</h2><p>Drag to turn it. Run your cursor through the pixels. Tap a number to light up that part.</p></header>
   <div class="jr-card" aria-live="polite"></div>
   <div class="jr-note" hidden></div>
   <div class="jr-nav">
@@ -118,7 +118,6 @@ function explain(key) {
   note.hidden = false;
   note.querySelector('.jr-x').onclick = () => scene.pick(null);
 }
-const openCase = slug => { auto = false; const a = document.createElement('a'); a.href = `#case/${slug}`; a.dataset.case = slug; a.hidden = true; root.append(a); a.click(); a.remove(); };
 
 function go(i, byHand) {
   const next = (i + stops.length) % stops.length;
@@ -158,13 +157,13 @@ setInterval(() => {
   }
 }, 100);
 
-// the 3D world
+// the 3D stage
 const near = new IntersectionObserver(es => {
   if (!es.some(e => e.isIntersecting)) return;
   near.disconnect();
-  Promise.all([import(`./vendor/three.js${V}`), import(`./journey-sets.js${V}`), import(`./journey-world.js${V}`)])
-    .then(([T, sets, world]) => world.createWorld(T, sets, root, $('canvas'), stops, {calm, onSpot: explain, onCase: openCase}))
-    .then(w => { scene = w; root.info = w.info; if (at) w.show(at, true); root.classList.add('live'); })
-    .catch(err => { console.warn('journey world unavailable', err); root.classList.add('flat'); });
+  Promise.all([import(`./vendor/three.js${V}`), import(`./journey-shapes.js${V}`), import(`./journey-stage.js${V}`)])
+    .then(([T, shapes, stage]) => stage.createStage(T, shapes, root, $('canvas'), stops, {calm, onSpot: explain}))
+    .then(s => { scene = s; s.show(at); root.classList.add('live'); })
+    .catch(err => { console.warn('journey stage unavailable', err); root.classList.add('flat'); });
 }, {rootMargin: '900px'});
 near.observe(root);
