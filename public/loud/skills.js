@@ -1,6 +1,6 @@
 // Capabilities hand. Each card lives on springs: it is dealt in from a stack, leans toward the
 // pointer like a magnet, tilts under it, wobbles with scroll speed, and can be grabbed and thrown.
-// On phones the hand becomes a swipe row where the centred card straightens and the rest fan out.
+// On phones the hand becomes a plain, still swipe row.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wide = matchMedia('(min-width:1001px)');
@@ -167,30 +167,14 @@ const watch = new IntersectionObserver(([e]) => {
 }, {threshold: [0, .12, .3]});
 watch.observe(deck);
 
-// --- phones: swipe row, the centred card straightens and the rest fan away from it ---------------
-let ticking = false;
-function fanRow() {
-  ticking = false;
-  if (wide.matches) return;
-  const mid = deck.scrollLeft + deck.clientWidth / 2;
-  cards.forEach(el => {
-    const p = Math.max(-1.6, Math.min(1.6, (el.offsetLeft + el.offsetWidth / 2 - mid) / el.offsetWidth));
-    el.style.transform = calm ? '' : `translateY(${(p * p * 14).toFixed(1)}px) rotate(${(p * 6).toFixed(2)}deg) scale(${(1 - Math.abs(p) * .05).toFixed(3)})`;
-  });
-}
-deck.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(fanRow); } }, {passive: true});
-cards.forEach(el => el.addEventListener('click', () => {
-  if (wide.matches || calm) return;
-  el.classList.remove('boing'); void el.offsetWidth; el.classList.add('boing');
-  el.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
-}));
+// --- phones: a plain swipe row. Nothing moves the cards, so the page scrolls cleanly over them -----
 
 // --- mode switching ------------------------------------------------------------------------------
 function mode() {
   if (wide.matches && !calm) desktopOn();
-  else { desktopOff(); fanRow(); }
+  else desktopOff();
 }
 wide.addEventListener('change', mode);
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (wide.matches && !calm) { const was = S.map(c => [c.x - c.rest.x, c.y - c.rest.y]); measure(); S.forEach((c, i) => { c.x = c.rest.x + was[i][0]; c.y = c.rest.y + was[i][1]; }); } else fanRow(); }, 120); });
-document.fonts.ready.then(() => { if (wide.matches && !calm) { measure(); } fanRow(); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (wide.matches && !calm) { const was = S.map(c => [c.x - c.rest.x, c.y - c.rest.y]); measure(); S.forEach((c, i) => { c.x = c.rest.x + was[i][0]; c.y = c.rest.y + was[i][1]; }); } }, 120); });
+document.fonts.ready.then(() => { if (wide.matches && !calm) measure(); });
 mode();
