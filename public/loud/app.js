@@ -1,4 +1,5 @@
-import {createMe} from './me.js?v=60';
+import {createMe} from './me.js?v=61';
+import {createSide} from './side.js?v=61';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -35,6 +36,7 @@ const wide = matchMedia('(min-width:1001px)');
 const heroSide = $$('.play, .strip');
 const fly = $('.fly'), flyers = $$('a', fly), from = $$('.bar nav a'), to = $$('.dock nav a');
 const mascot = createMe($('.pixel'));
+const side = createSide($('.pixel'), $('.pixel-slot'));
 let path = [];
 function measureMenu() {
   if (!wide.matches) return;
@@ -149,6 +151,7 @@ requestAnimationFrame(function loop(now) {
   mascot.section(current || 'start');
   const pct = Math.round(y / Math.max(1, document.documentElement.scrollHeight - vh) * 100);
   const readout = `X:${String(Math.round(mx)).padStart(4, '0')}  Y:${String(Math.round(my)).padStart(4, '0')}  P:${String(pct).padStart(3, '0')}%  S:${(current || 'start').toUpperCase()}`;
+  side.update(current || 'start', pct);
   const hud = $('.hud');
   if (hud.textContent !== readout) hud.textContent = readout;
   requestAnimationFrame(loop);

@@ -1,0 +1,45 @@
+/* The side panel above his head. Desktop only. */
+.aura,.stat{display:none}
+@media (min-width:1001px){
+  .pixel.travel .stage{position:relative;z-index:1}
+  .aura{display:block;position:absolute;z-index:0;-webkit-mask-image:linear-gradient(#000 58%,transparent 80%);mask-image:linear-gradient(#000 58%,transparent 80%);mask-clip:no-clip;-webkit-mask-clip:no-clip;left:50%;top:27%;width:106%;aspect-ratio:1;translate:calc(-50% + var(--lx,0px)) calc(-50% + var(--ly,0px));transition:translate .7s var(--ease);pointer-events:none}
+  .aura>*{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .aura .sun{inset:14%;width:auto;height:auto;border-radius:50%;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--hot) 62%,transparent),color-mix(in srgb,var(--hot) 20%,transparent) 52%,transparent 71%);transition:scale .6s var(--ease)}
+  .pixel:hover .aura .sun{scale:1.18}
+  .words-ring{animation:turn 36s linear infinite;-webkit-mask:none}
+  .words-ring text{font:900 11.5px L,Impact,sans-serif;fill:var(--bone);opacity:.7;letter-spacing:.06em}
+  .dial{animation:turn 60s linear infinite reverse}
+  .dial circle{fill:none;stroke:var(--bone);stroke-opacity:.28;stroke-width:6;stroke-dasharray:.35 2.65}
+  .gauge{rotate:-90deg}
+  .gauge circle{fill:none;stroke:var(--hot);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:calc(var(--done,0) * 1) 100;transition:stroke-dasharray .25s}
+  .aura .orb{animation:turn 11s linear infinite}
+  .aura .orb.far{animation-duration:19s;animation-direction:reverse;inset:6%;width:88%;height:88%}
+  .orb b{position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--hot);box-shadow:0 0 12px 2px color-mix(in srgb,var(--hot) 70%,transparent)}
+  .orb.far b{background:var(--bone);box-shadow:0 0 10px 1px color-mix(in srgb,var(--bone) 60%,transparent);width:5px;height:5px;margin-left:-2px;top:-2px}
+  .aura.beat .sun{animation:flare .9s var(--ease)}
+  @keyframes turn{to{rotate:360deg}}
+  @keyframes flare{35%{scale:1.22}}
+
+  .dock .pixel-slot{position:relative}
+  /* the rolling figure sits in the room between the menu and the halo */
+  .stat{display:flex;position:absolute;left:0;right:0;top:0;height:var(--room,90px);margin:0;align-items:center;gap:12px;line-height:1.25}
+  .stat::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--hot) 34px,var(--line) 34px)}
+  .stat .num{display:flex;font:900 clamp(46px,min(5vw,8vh),78px)/1 L,Impact,sans-serif;color:var(--bone)}
+  .reel-d{display:block;height:1em;overflow:hidden}
+  .reel-d>span{display:block;translate:0 0;transition:translate .9s cubic-bezier(.2,.9,.2,1)}
+  .reel-d b{display:block;height:1em;font:inherit;line-height:1;text-align:center}
+  .stat em{font-style:normal;color:var(--hot)}
+  .cap-lines{display:grid;font-size:13px;color:var(--mute)}
+  .cap-lines span:first-child{color:var(--bone);font-weight:600}
+  .stat.beat .cap-lines{animation:capin .6s var(--ease)}
+  @keyframes capin{from{opacity:0;translate:0 10px}}
+  .stat{container-type:size}
+  @container (min-height:170px){
+    .stat .num{font-size:min(170px,62cqh)}
+    .stat{flex-wrap:wrap;align-content:center;column-gap:14px}
+    .stat .cap-lines{font-size:15px}
+  }
+  .stat .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (min-width:1001px) and (max-height:660px){.stat .num{font-size:40px}.cap-lines{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.aura *,.reel-d>span,.stat *{animation:none!important;transition:none!important}}
