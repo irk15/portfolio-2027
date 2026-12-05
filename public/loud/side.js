@@ -1,6 +1,6 @@
 // The side panel above his head: a halo that fills as the page is read, and one figure that rolls to
 // suit whichever section is on screen.
-import {projects} from './projects.js?v=61';
+import {projects} from './projects.js?v=62';
 
 export function createSide(host, slot) {
   const facts = {
