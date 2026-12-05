@@ -1,6 +1,6 @@
 // Where every pixel goes at each stop. Each shape returns N points (x, y, z) in a space about 4 units
 // across, its numbered parts (spots: [x, y, z, radius to light up, height of the number]), plus a "tone" per point: 0 quiet, 1 bright, 2 accent, 3 accent that travels (the flight path).
-import land from './land.js?v=45';
+import land from './land.js?v=48';
 
 let seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -242,16 +242,21 @@ function toronto(N) {
   for (const x of [-.78, .78]) for (const z of [-.2, .22]) S(x, .035, z, .07, .09, .07, .0025, 1);
   k.line([-1.65, base - .15, .55], [-1.65, .1, .55], k.n(.012), 1);
   k.lathe([[.2, 0], [.1, .22]], -1.65, .08, .55, k.n(.018));
-  // camera on a tripod
-  const cx = .42, cz = .8;
-  for (const [dx, dz] of [[-.24, .1], [.24, .1], [0, -.2]]) k.line([cx, -.55, cz], [cx + dx, base - .18, cz + dz], k.n(.008), 1);
-  k.box(cx, -.43, cz, .34, .2, .2, k.n(.035), 1, .85);
-  for (const r of [.08, .05]) k.ring(cx - .23, -.43, cz, 0, r, k.n(.008), 2, r);
-  k.ring(cx + .08, -.27, cz, .055, 0, k.n(.006), 1, .055);
-  // the reel
-  k.art(220, 140, g => { rect(g, 3, 3, 214, 134, 8); for (let i = 0; i < 12; i++) { fill(g, 12 + i * 17, 10, 8, 8); fill(g, 12 + i * 17, 122, 8, 8); } g.fillStyle = RED; g.beginPath(); g.moveTo(94, 42); g.lineTo(138, 66); g.lineTo(94, 90); g.closePath(); g.fill(); g.fillStyle = '#fff'; text(g, 'THAT’S COMFORTABLE', 110, 108, 15); }, k.n(.095), .0056, 1.34, -.42, .65, -.3);
+  // automation: two gears turning work through
+  const gear = (x, y, z, r, teeth, t) => {
+    k.ring(x, y, z, r, 0, k.n(.1 * r), t, r);
+    k.ring(x, y, z, r * .38, 0, k.n(.035 * r), 1, r * .38);
+    for (let i = 0; i < teeth; i++) { const a = i / teeth * 6.283, c = Math.cos(a), n = Math.sin(a); k.path([[x + c * r - n * .035, y + n * r + c * .035, z], [x + c * (r + .09), y + n * (r + .09), z], [x + c * r + n * .035, y + n * r - c * .035, z]], k.n(.0045), t); }
+  };
+  gear(.36, -.52, .8, .24, 10, 2);
+  gear(.64, -.86, .8, .15, 8, 1);
+  // the code editor
+  k.art(240, 170, g => {
+    browser(g, 240, 170); text(g, '</>', 202, 150, 30, true);
+    [[0, 58], [1, 92], [2, 74], [2, 112], [1, 46], [1, 86], [0, 30]].forEach(([indent, w], i) => { fill(g, 16, 36 + i * 17, 8, 5); fill(g, 34 + indent * 18, 36 + i * 17, w * .5, 6, i % 3 === 1); fill(g, 40 + indent * 18 + w * .5, 36 + i * 17, w * .6, 6); });
+  }, k.n(.19), .0051, 1.42, -.36, .65, -.3);
   k.floor(base - .2, 4.4, 2.1, k.n(.035));
-  return Object.assign(f.dust(5.6), {spots: {sofa: [-.75, -.85, .75, .75, -.36], shoot: [.42, -.5, .8, .5, -.08], reel: [1.34, -.4, .65, .7, .18], city: [.5, .85, -.8, 1.0, 1.2]}});
+  return Object.assign(f.dust(5.6), {spots: {code: [1.42, -.36, .65, .75, .18], automation: [.46, -.66, .8, .5, -.16], sofa: [-.75, -.85, .75, .75, -.36], city: [.5, .85, -.8, 1.0, 1.2]}});
 }
 
 export function build(N, want) {

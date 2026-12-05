@@ -104,6 +104,7 @@
 
 /* five milestones, each given room */
 .jr-card{width:min(430px,calc(100% - 48px));top:122px;bottom:150px}
+@media (min-width:1001px){.jr-card{width:min(430px,calc(44% - 80px))}}
 .jr-when em{display:block;font-style:normal;color:var(--mute);font-size:13px;font-weight:600;margin-bottom:4px}
 .jr-card h3{font-size:clamp(36px,3.9vw,66px);line-height:.96;margin:8px 0 12px;text-wrap:balance}
 .jr-role{font-size:15.5px}

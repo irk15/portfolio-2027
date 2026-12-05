@@ -1,8 +1,8 @@
 // "How I got here": one cloud of pixels that rearranges itself into each place on Rohit's journey.
 // Facts come from his résumé and project pages. three.js and the map load only when the section is near.
-import {projects} from './projects.js?v=45';
+import {projects} from './projects.js?v=48';
 
-const V = '?v=45';
+const V = '?v=48';
 // `shape` picks the pixel scene built for that milestone
 const stops = [
   {shape: 0, tab: 'Design school', year: '2015', when: '2015 – 2019', where: 'Ahmedabad, India', title: 'Learning to see', big: '2015',
@@ -45,15 +45,15 @@ const stops = [
       cooler: ['Cambreeze India', 'UI/UX redesign and front-end for an air cooler manufacturer.', 'cambreeze-india'],
       small: ['Local businesses', 'Brand and web work for Klaver Concrete, G&J Cleaning and Solarez Cleaning Services.']},
     work: ['butterlicious', 'qbite', 'cambreeze-india']},
-  {shape: 7, tab: 'Leon’s', year: '2026', when: '2026 – now', where: 'Toronto', title: 'Leon’s, today', big: 'NOW',
-    role: 'Multimedia Designer',
-    text: 'I design for the Canadian furniture retailer at its Toronto head office, bringing graphic design, motion and video together.',
-    points: ['Multimedia design for a national retailer', 'Motion, video and art direction', 'That’s Comfortable: a 2026 commercial ad reel'],
-    facts: [['8', 'years of design behind every frame']],
+  {shape: 7, tab: 'Leon’s', year: '2026', when: '2026 – now', where: 'Toronto', title: 'Design, built in code', big: '</>',
+    role: 'Multimedia Designer: design, code and automation',
+    text: 'My work at Leon’s head office is rooted in design, but much of it is code: I develop tools and build automations around the creative work.',
+    points: ['Coding and developing creative tools', 'Building automation tools for repetitive production work', 'Design, motion and video for a national furniture retailer'],
+    facts: [['8', 'years of design behind every tool I build']],
     gave: 'Next stop: your project.', end: true,
-    spots: {sofa: ['Furniture, felt', 'The job: make comfort something you can sense through a screen.'],
-      reel: ['That’s Comfortable', 'A 2026 commercial ad reel with product storytelling and cinematic pacing.', 'leons-comfortable'],
-      shoot: ['Motion and video', 'Premiere Pro, After Effects and art direction.'],
+    spots: {code: ['Coding and development', 'Developing tools in code, shaped by knowing how designers work.'],
+      automation: ['Automation tools', 'Letting software take on the repetitive steps, so people can spend their time designing.'],
+      sofa: ['Design', 'Graphic design, motion and video for a Canadian furniture retailer.', 'leons-comfortable'],
       city: ['Toronto', 'Home base now.']},
     work: ['leons-comfortable']}
 ];
