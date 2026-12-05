@@ -1,5 +1,5 @@
 // Colour, living background, category explorer, case studies, quick menu.
-import {projects} from './projects.js?v=63';
+import {projects} from './projects.js?v=64';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -13,20 +13,23 @@ grid.innerHTML = projects.map(p => `<button type="button" class="tile" data-slug
   <span class="shot"><img src="${p.cover}" alt="" loading="lazy"></span>
   <span class="info"><span><small>${p.cat} / ${p.year}</small><b>${p.name}</b></span><span class="go" aria-hidden="true">&#8599;</span></span></button>`).join('');
 const tiles = $$('.tile', grid);
-const cats = ['All', ...Object.keys(colors)];
+// four tabs, in the same order as the four disciplines; each tile keeps its own finer label
+const groups = {'Branding & Packaging': ['Branding'], 'Web & UX': ['Web', 'UX'], 'Motion & Advertising': ['Motion', 'Advertising'], '3D, Games & Apps': ['3D & Code', 'Games', 'Apps & AI']};
+const cats = ['All', ...Object.keys(groups)];
+const within = (kind, group) => group === 'All' || groups[group].includes(kind);
 // a handful first, so the page stays short; the rest on request
 const more = document.createElement('button'), phone = matchMedia('(max-width:1000px)'), wide = matchMedia('(min-width:1301px)');
 more.type = 'button'; more.className = 'more';
 grid.after(more);
 let all = false;
 const first = () => phone.matches ? 4 : wide.matches ? 5 : 6;
-filters.innerHTML = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="false" style="--c:${colors[c] || 'var(--hot)'}"><i></i>${c}<sup>${c === 'All' ? projects.length : projects.filter(p => p.cat === c).length}</sup></button>`).join('');
+filters.innerHTML = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="false" style="--c:var(--hot)"><i></i>${c}<sup>${projects.filter(p => within(p.cat, c)).length}</sup></button>`).join('');
 let current = 'All';
 function show(cat, animate = true) {
   current = cat;
   const before = new Map(tiles.filter(t => !t.hidden).map(t => [t, t.getBoundingClientRect()]));
   $$('button', filters).forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
-  tiles.forEach(t => t.hidden = cat !== 'All' && t.dataset.cat !== cat);
+  tiles.forEach(t => t.hidden = !within(t.dataset.cat, cat));
   const matching = tiles.filter(t => !t.hidden);
   matching.forEach((t, i) => t.hidden = !all && i >= first());
   const live = tiles.filter(t => !t.hidden);
