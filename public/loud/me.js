@@ -1,6 +1,6 @@
 // Rohit looking around. img/me.mp4 is a slow loop cut from his own footage; the top half holds the
 // colour and the bottom half the matte, so a tiny shader can drop him onto either theme.
-const V = '?v=51';
+const V = '?v=55';
 const lines = {
   start: "hey, I'm Rohit", about: 'hi! scroll on', skills: 'design + code = me', work: 'have a look',
   words: 'kind words', contact: "let's talk"

@@ -1,6 +1,6 @@
 // Where every pixel goes at each stop. Each shape returns N points (x, y, z) in a space about 4 units
 // across, its numbered parts (spots: [x, y, z, radius to light up, height of the number]), plus a "tone" per point: 0 quiet, 1 bright, 2 accent, 3 accent that travels (the flight path).
-import land from './land.js?v=51';
+import land from './land.js?v=55';
 
 let seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -220,8 +220,27 @@ function studio(N) {
 }
 
 // Toronto: skyline and CN Tower behind, a furniture shoot in front
-function toronto(N) {
+// The employer's own logo, from the supplied image, laid out as a grid of dots in its own colours.
+// Tones below zero are those fixed colours: -1 yellow, -2 black, -3 red.
+function badge(f, img, count, cx, cy, cz, width) {
+  const w = 240, h = Math.round(w * img.height / img.width);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(img, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data;
+  const inside = d.reduce((n, v, i) => n + (i % 4 === 3 && v > 128 ? 1 : 0), 0);
+  const step = Math.sqrt(inside / count);
+  for (let y = step / 2; y < h; y += step) for (let x = step / 2; x < w; x += step) {
+    const i = ((y | 0) * w + (x | 0)) * 4, [r, gr, b, a] = d.subarray(i, i + 4);
+    if (a < 128) continue;
+    const tone = r + gr + b < 260 ? -2 : gr < 140 ? -3 : -1;
+    f.add([cx + (x / w - .5) * width + jit(.002), cy - (y - h / 2) / w * width + jit(.002), cz], tone);
+  }
+}
+
+function toronto(N, logo) {
   const k = kit(N), {f} = k, base = -1.05;
+  // the employer's logo, lit above the skyline; placed first so it always gets all of its dots
+  if (logo) badge(f, logo, k.n(.19), -.9, 1.12, .25, 1.24);
   const tube = (r0, r1, y0, y1, cx, cz, count, t) => { for (let i = 0; i < count; i++) { const u = rnd(), r = r0 + (r1 - r0) * u, a = rnd() * 6.283; f.add([cx + r * Math.cos(a), y0 + (y1 - y0) * u, cz + r * Math.sin(a)], t); } };
   const tx = .5, tz = -.8;
   tube(.17, .06, base, .62, tx, tz, k.n(.055), 1);
@@ -232,11 +251,11 @@ function toronto(N) {
   tube(.02, .004, 1.29, 1.82, tx, tz, k.n(.012), 1);
   [[-1.85, .85, .3], [-1.48, 1.35, .28], [-1.12, 1.0, .32], [-.7, 1.65, .3], [-.3, 1.15, .34], [.08, .72, .24], [.98, 1.28, .3], [1.36, .9, .3], [1.76, 1.15, .3]].forEach(([x, h, w], i) => {
     const z = -1.0 - (i % 3) * .14;
-    k.box(x, base + h / 2, z, w, h, .28, k.n(.022 * h), 0, .93);
+    k.box(x, base + h / 2, z, w, h, .28, k.n(.012 * h), 0, .93);
     for (let y = base + .14; y < base + h - .08; y += .13) for (let c = -1; c <= 1; c++) if (rnd() < .55) k.box(x + c * w * .26, y, z + .15, .045, .05, .005, k.n(.0009), rnd() < .22 ? 2 : 1, 1);
   });
   // sofa with a floor lamp
-  const sx = -.75, sz = .7, S = (x, y, z, w, h, d, share, t = 2) => k.box(sx + x * .7, base - .12 + y * .7, sz + z * .7, w * .7, h * .7, d * .7, k.n(share), t, .75);
+  const sx = -.75, sz = .7, S = (x, y, z, w, h, d, share, t = 2) => k.box(sx + x * .7, base - .12 + y * .7, sz + z * .7, w * .7, h * .7, d * .7, k.n(share * .7), t, .75);
   S(0, .18, 0, 1.5, .2, .6, .045); S(0, .48, -.27, 1.5, .44, .16, .038); S(-.84, .3, 0, .18, .44, .64, .022); S(.84, .3, 0, .18, .44, .64, .022);
   S(-.37, .34, .04, .7, .12, .5, .018); S(.37, .34, .04, .7, .12, .5, .018);
   for (const x of [-.78, .78]) for (const z of [-.2, .22]) S(x, .035, z, .07, .09, .07, .0025, 1);
@@ -254,15 +273,13 @@ function toronto(N) {
   k.art(240, 170, g => {
     browser(g, 240, 170); text(g, '</>', 202, 150, 30, true);
     [[0, 58], [1, 92], [2, 74], [2, 112], [1, 46], [1, 86], [0, 30]].forEach(([indent, w], i) => { fill(g, 16, 36 + i * 17, 8, 5); fill(g, 34 + indent * 18, 36 + i * 17, w * .5, 6, i % 3 === 1); fill(g, 40 + indent * 18 + w * .5, 36 + i * 17, w * .6, 6); });
-  }, k.n(.19), .0051, 1.42, -.36, .65, -.3);
-  // the employer's name, set in plain type, lit above the skyline
-  k.art(220, 70, g => { text(g, 'LEON’S', 110, 36, 54); fill(g, 40, 64, 140, 5, true); }, k.n(.12), .0056, -.9, 1.18, .25);
-  k.floor(base - .2, 4.4, 2.1, k.n(.035));
-  return Object.assign(f.dust(5.6), {spots: {brand: [-.9, 1.18, .25, .75, 1.5], code: [1.42, -.36, .65, .75, .18], automation: [.46, -.66, .8, .5, -.16], sofa: [-.75, -.85, .75, .75, -.36], city: [.5, .85, -.8, 1.0, 1.2]}});
+  }, k.n(.13), .0051, 1.42, -.36, .65, -.3);
+  k.floor(base - .2, 4.4, 2.1, k.n(.025));
+  return Object.assign(f.dust(5.6), {spots: {brand: [-.9, 1.12, .25, .75, .62], code: [1.42, -.36, .65, .75, .18], automation: [.46, -.66, .8, .5, -.16], sofa: [-.75, -.85, .75, .75, -.36], city: [.5, .85, -.8, 1.0, 1.2]}});
 }
 
-export function build(N, want) {
+export function build(N, want, logo) {
   seed = 7;
   const scenes = {0: ahmedabad, 2: screens, 4: college, 6: studio, 7: toronto};
-  return want.map(i => scenes[i](N));
+  return want.map(i => scenes[i](N, logo));
 }

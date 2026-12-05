@@ -3,7 +3,9 @@
 export async function createStage(THREE, shapes, root, canvas, stops, {calm, onSpot}) {
   const small = matchMedia('(max-width:1000px)').matches;
   const N = small ? 17000 : 40000;
-  const sets = shapes.build(N, stops.map(s => s.shape));
+  const logo = new Image(); logo.src = 'img/leons-logo.webp';
+  await logo.decode().catch(() => {});
+  const sets = shapes.build(N, stops.map(s => s.shape), logo.naturalWidth ? logo : null);
 
   const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: false, powerPreference: 'high-performance'});
   const dpr = Math.min(devicePixelRatio, 2);
@@ -40,7 +42,7 @@ export async function createStage(THREE, shapes, root, canvas, stops, {calm, onS
         float flight = sin(t * 3.14159);
         p += (seed - .5) * flight * 1.5;                                   // burst apart on the way
         p.xz += vec2(sin(seed.y * 6.28 + t * 5.), cos(seed.z * 6.28 + t * 5.)) * flight * .35;
-        p += sin(time * (.5 + seed.y) + seed.zxy * 6.28) * .007;           // breathe
+        p += sin(time * (.5 + seed.y) + seed.zxy * 6.28) * (toneB < -.5 && t > .99 ? .0012 : .007);   // breathe
         vec4 mv = modelViewMatrix * vec4(p, 1.);
         vec4 clip = projectionMatrix * mv;
         vec2 d = (clip.xy / clip.w - mouse) * vec2(aspect, 1.);
@@ -51,12 +53,15 @@ export async function createStage(THREE, shapes, root, canvas, stops, {calm, onS
         float glow = 0.;
         if (tone >= 3.) glow = pow(1. - fract(time * .28 - fract(tone)), 7.);   // comet along the flight path
         vec3 c = tone < .5 ? quiet : tone < 1.5 ? bright : accent;
+        if (tone < -.5) c = tone > -1.5 ? vec3(.98, .88, .22) : tone > -2.5 ? vec3(.04, .04, .04) : vec3(.86, .12, .1);   // logo colours
         vColor = mix(c, bright, glow * .8);
         vAlpha = tone < .5 ? .34 : tone < 1.5 ? .78 : .95;
+        if (tone < -.5) vAlpha = .96;
         vAlpha = max(vAlpha, near);
         float part = 1. - smoothstep(reach * .75, reach, length(p - focus));   // inside the tapped part
         vAlpha *= mix(1., mix(.16, 1.25, part), lit);
         gl_PointSize = size * (.65 + seed.y * .7) * (1. + near * 1.2 + glow * 2.2 + part * lit * .35) * (6.2 / -mv.z);
+        if (tone < -.5) gl_PointSize = size * 1.05 * (6.2 / -mv.z) * (1. + near);   // the logo stays even and crisp
       }`,
     fragmentShader: `
       varying vec3 vColor; varying float vAlpha;

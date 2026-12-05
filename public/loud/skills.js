@@ -167,14 +167,28 @@ const watch = new IntersectionObserver(([e]) => {
 }, {threshold: [0, .12, .3]});
 watch.observe(deck);
 
-// --- phones: a plain swipe row. Nothing moves the cards, so the page scrolls cleanly over them -----
+// --- phones: a swipe row with a light magnet. The card nearest the middle is drawn in and lit, its
+// neighbours sit back a touch. Sideways only, so the page still scrolls cleanly over the cards.
+let ticking = false;
+function magnet() {
+  ticking = false;
+  if (wide.matches) return;
+  const mid = deck.scrollLeft + deck.clientWidth / 2;
+  cards.forEach(el => {
+    const p = Math.max(-1, Math.min(1, (el.offsetLeft + el.offsetWidth / 2 - mid) / el.offsetWidth));
+    el.style.setProperty('--pull', calm ? '0px' : `${(-p * 9).toFixed(1)}px`);
+    el.style.setProperty('--size', calm ? 1 : (1 - Math.abs(p) * .05).toFixed(3));
+    el.classList.toggle('near', Math.abs(p) < .25);
+  });
+}
+deck.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(magnet); } }, {passive: true});
 
 // --- mode switching ------------------------------------------------------------------------------
 function mode() {
   if (wide.matches && !calm) desktopOn();
-  else desktopOff();
+  else { desktopOff(); magnet(); }
 }
 wide.addEventListener('change', mode);
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (wide.matches && !calm) { const was = S.map(c => [c.x - c.rest.x, c.y - c.rest.y]); measure(); S.forEach((c, i) => { c.x = c.rest.x + was[i][0]; c.y = c.rest.y + was[i][1]; }); } }, 120); });
-document.fonts.ready.then(() => { if (wide.matches && !calm) measure(); });
+document.fonts.ready.then(() => { if (wide.matches && !calm) measure(); magnet(); });
 mode();

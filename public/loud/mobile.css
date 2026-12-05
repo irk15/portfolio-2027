@@ -35,7 +35,8 @@ h2{font-size:clamp(44px,13.5vw,96px)}
 .deck{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:0 calc(var(--edge)*-1);padding:34px var(--edge) 18px;scrollbar-width:none;max-width:none}
 .deck::-webkit-scrollbar{display:none}
 .nudge{display:none}
-.sk{flex:0 0 min(80%,330px);scroll-snap-align:center;cursor:default;touch-action:auto;user-select:auto;-webkit-user-select:auto;transform:none!important;will-change:auto;box-shadow:none!important;transition:border-color .35s}
+.sk{flex:0 0 min(80%,330px);scroll-snap-align:center;scroll-snap-stop:always;cursor:default;touch-action:auto;user-select:auto;-webkit-user-select:auto;transform:translateX(var(--pull,0px)) scale(var(--size,1))!important;will-change:auto;box-shadow:none!important;transition:transform .18s ease-out,border-color .35s}
+.sk.near{border-color:color-mix(in srgb,var(--tone) 65%,transparent)}
 .sk h3{font-size:24px}
 .sk .bubble{rotate:0deg}
 /* card titles are simply there: no letters flying in from above while the finger is moving */
