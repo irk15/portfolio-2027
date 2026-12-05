@@ -99,14 +99,6 @@ h3 i{font-style:normal;font-size:.4em;color:var(--acid);margin-right:.5em}
 .time div{padding:0 26px 0 0;margin-right:26px;border-right:1px solid #ffffff24;display:grid}
 .time b{font-size:24px}.time span{color:var(--mute);font-size:11px;text-transform:uppercase}
 
-.words{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:6vh;padding-bottom:8vh;overflow:hidden}
-.fan{display:flex;justify-content:center;padding:30px 20px 60px}
-.fan figure{width:min(25%,290px);background:var(--c);color:#101114;padding:22px;margin:0 -6px;rotate:var(--rot);translate:0 var(--drop);transition:.4s var(--ease);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.fan figure:hover{rotate:0deg;translate:0 -14px;z-index:2}
-.fan blockquote{font-size:14px;line-height:1.5}
-.fan figcaption{display:flex;gap:10px;align-items:center;font-size:11px;line-height:1.35}
-.fan figcaption img{width:42px;height:42px;border-radius:50%;object-fit:cover}
-.fan figcaption b{display:block;font-size:17px}
 
 .ask{position:relative;text-align:center;display:grid;gap:16px;justify-items:center;padding:34px;background:radial-gradient(closest-side,#0d0e11f2 55%,transparent);pointer-events:none}
 .ask button,.ask a{pointer-events:auto}
@@ -127,8 +119,6 @@ h3 i{font-style:normal;font-size:.4em;color:var(--acid);margin-right:.5em}
   .face{width:34vw;right:22px;top:140px;bottom:auto}
   .under{flex-wrap:wrap;gap:14px}.under .stroke{display:none}
   .skills article{margin-left:0!important}
-  .fan{display:grid;gap:14px;padding:0 24px}
-  .fan figure{width:100%;max-width:440px;margin:0 auto;rotate:0deg;translate:none}
   .track a{width:80vw}
   .drag{left:22px}.up{right:22px}
 }

@@ -70,10 +70,6 @@ h2{font-size:clamp(44px,13.5vw,96px)}
 .time b{font-size:19px}
 .time>a{grid-column:1/-1;justify-self:start}
 
-/* kind words: swipe */
-.words{min-height:0;padding-top:30px;padding-bottom:44px;gap:20px}
-.words .fan{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--edge) 10px;justify-content:flex-start;scrollbar-width:none}
-.words .fan figure{flex:0 0 82%;max-width:360px;margin:0;scroll-snap-align:center}
 
 /* tab bar */
 .tabs{position:fixed;z-index:40;left:0;right:0;bottom:0;height:var(--tab);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid #8883}

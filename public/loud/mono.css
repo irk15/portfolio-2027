@@ -29,12 +29,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(
 .palette button[aria-selected=true],.palette button[aria-selected=true] span{background-color:var(--hot);background-image:none;color:#0b0b0c}
 
 /* decorative pictures go black and white and wake up on hover; project cards keep their colour */
-.ribbon img,.wall img,.peek,.fan figcaption img{filter:grayscale(1) contrast(1.05);transition:filter .45s,opacity .4s}
+.ribbon img,.wall img,.peek{filter:grayscale(1) contrast(1.05);transition:filter .45s,opacity .4s}
 .ribbon a:hover img,.wall img:hover{filter:none}
 
-.fan figure,:root[data-theme=light] .fan figure{background:var(--card);color:var(--bone);border:1px solid var(--line)}
-.fan figure:hover{border-color:var(--hot)}
-.fan figcaption a{color:inherit}
 .ask{background:radial-gradient(closest-side,var(--bg) 55%,transparent)}
 .ask .mail,:root[data-theme=light] .ask .mail{background:var(--card)}
 .tile:hover{box-shadow:0 26px 60px -30px #000c}
