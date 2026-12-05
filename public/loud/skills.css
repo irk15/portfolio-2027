@@ -10,8 +10,8 @@
 @media (max-width:1450px) and (min-width:1001px){.deck{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}}
 @media (max-width:1450px) and (min-width:1200px){
   .deck{max-width:1040px}
-  .deck .sk{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:8px;row-gap:8px;padding:12px}
-  .deck .sk .stage{grid-column:1;grid-row:1/4;height:auto;min-height:210px}
+  .deck .sk{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:8px;row-gap:8px;padding:12px}
+  .deck .sk .stage{grid-column:1;grid-row:1/5;height:auto;min-height:210px}
   .deck .sk :is(h3,.lede,.tags){grid-column:2}
   .deck .sk h3{padding-top:6px}
   .deck .sk .tags{align-content:start}
