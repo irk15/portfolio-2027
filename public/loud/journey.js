@@ -1,8 +1,8 @@
 // "How I got here": one cloud of pixels that rearranges itself into each place on Rohit's journey.
 // Facts come from his résumé and project pages. three.js and the map load only when the section is near.
-import {projects} from './projects.js?v=48';
+import {projects} from './projects.js?v=49';
 
-const V = '?v=48';
+const V = '?v=49';
 // `shape` picks the pixel scene built for that milestone
 const stops = [
   {shape: 0, tab: 'Design school', year: '2015', when: '2015 – 2019', where: 'Ahmedabad, India', title: 'Learning to see', big: '2015',
@@ -45,13 +45,14 @@ const stops = [
       cooler: ['Cambreeze India', 'UI/UX redesign and front-end for an air cooler manufacturer.', 'cambreeze-india'],
       small: ['Local businesses', 'Brand and web work for Klaver Concrete, G&J Cleaning and Solarez Cleaning Services.']},
     work: ['butterlicious', 'qbite', 'cambreeze-india']},
-  {shape: 7, tab: 'Leon’s', year: '2026', when: '2026 – now', where: 'Toronto', title: 'Design, built in code', big: '</>',
+  {shape: 7, tab: 'Leon’s', year: '2026', when: '2026 – now', where: 'Toronto', title: 'Leon’s: design, built in code', big: 'LEON’S',
     role: 'Multimedia Designer: design, code and automation',
-    text: 'My work at Leon’s head office is rooted in design, but much of it is code: I develop tools and build automations around the creative work.',
+    text: 'Leon’s is one of Canada’s best-known furniture retailers. My work at its head office is rooted in design, but much of it is code: I develop tools and build automations around the creative work.',
     points: ['Coding and developing creative tools', 'Building automation tools for repetitive production work', 'Design, motion and video for a national furniture retailer'],
     facts: [['8', 'years of design behind every tool I build']],
     gave: 'Next stop: your project.', end: true,
-    spots: {code: ['Coding and development', 'Developing tools in code, shaped by knowing how designers work.'],
+    spots: {brand: ['Leon’s', 'A big Canadian brand, and where I work today.'],
+      code: ['Coding and development', 'Developing tools in code, shaped by knowing how designers work.'],
       automation: ['Automation tools', 'Letting software take on the repetitive steps, so people can spend their time designing.'],
       sofa: ['Design', 'Graphic design, motion and video for a Canadian furniture retailer.', 'leons-comfortable'],
       city: ['Toronto', 'Home base now.']},

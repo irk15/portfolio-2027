@@ -1,6 +1,6 @@
 // Where every pixel goes at each stop. Each shape returns N points (x, y, z) in a space about 4 units
 // across, its numbered parts (spots: [x, y, z, radius to light up, height of the number]), plus a "tone" per point: 0 quiet, 1 bright, 2 accent, 3 accent that travels (the flight path).
-import land from './land.js?v=48';
+import land from './land.js?v=49';
 
 let seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -255,8 +255,10 @@ function toronto(N) {
     browser(g, 240, 170); text(g, '</>', 202, 150, 30, true);
     [[0, 58], [1, 92], [2, 74], [2, 112], [1, 46], [1, 86], [0, 30]].forEach(([indent, w], i) => { fill(g, 16, 36 + i * 17, 8, 5); fill(g, 34 + indent * 18, 36 + i * 17, w * .5, 6, i % 3 === 1); fill(g, 40 + indent * 18 + w * .5, 36 + i * 17, w * .6, 6); });
   }, k.n(.19), .0051, 1.42, -.36, .65, -.3);
+  // the employer's name, set in plain type, lit above the skyline
+  k.art(220, 70, g => { text(g, 'LEON’S', 110, 36, 54); fill(g, 40, 64, 140, 5, true); }, k.n(.12), .0056, -.9, 1.18, .25);
   k.floor(base - .2, 4.4, 2.1, k.n(.035));
-  return Object.assign(f.dust(5.6), {spots: {code: [1.42, -.36, .65, .75, .18], automation: [.46, -.66, .8, .5, -.16], sofa: [-.75, -.85, .75, .75, -.36], city: [.5, .85, -.8, 1.0, 1.2]}});
+  return Object.assign(f.dust(5.6), {spots: {brand: [-.9, 1.18, .25, .75, 1.5], code: [1.42, -.36, .65, .75, .18], automation: [.46, -.66, .8, .5, -.16], sofa: [-.75, -.85, .75, .75, -.36], city: [.5, .85, -.8, 1.0, 1.2]}});
 }
 
 export function build(N, want) {
