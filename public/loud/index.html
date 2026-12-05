@@ -9,31 +9,31 @@
 <meta name="description" content="Rohit Kumar, a Toronto multidisciplinary designer who codes: brand, packaging, Shopify and web, UX, motion, AI video, real-time 3D, WebXR and automation.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/loud.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=39">
-<link rel="stylesheet" href="polish.css?v=39">
-<link rel="stylesheet" href="nova.css?v=39">
-<link rel="stylesheet" href="mono.css?v=39">
-<link rel="stylesheet" href="skills.css?v=39">
-<link rel="stylesheet" href="journey.css?v=39">
-<link rel="stylesheet" href="hero.css?v=39">
-<link rel="stylesheet" href="contact.css?v=39">
-<link rel="stylesheet" href="quotes.css?v=39">
-<link rel="stylesheet" href="mobile.css?v=39" media="(max-width:1000px)">
-<link rel="modulepreload" href="me.js?v=39">
-<link rel="modulepreload" href="glyphs.js?v=39">
-<link rel="modulepreload" href="projects.js?v=39">
-<script type="module" src="app.js?v=39"></script>
-<script type="module" src="journey.js?v=39"></script>
-<script type="module" src="polish.js?v=39"></script>
-<script type="module" src="nova.js?v=39"></script>
-<script type="module" src="silk.js?v=39"></script>
-<script type="module" src="music.js?v=39"></script>
-<script type="module" src="mobile.js?v=39"></script>
-<script type="module" src="hero.js?v=39"></script>
-<script type="module" src="play.js?v=39"></script>
-<script type="module" src="skills.js?v=39"></script>
-<script type="module" src="contact.js?v=39"></script>
-<script type="module" src="quotes.js?v=39"></script>
+<link rel="stylesheet" href="style.css?v=41">
+<link rel="stylesheet" href="polish.css?v=41">
+<link rel="stylesheet" href="nova.css?v=41">
+<link rel="stylesheet" href="mono.css?v=41">
+<link rel="stylesheet" href="skills.css?v=41">
+<link rel="stylesheet" href="journey.css?v=41">
+<link rel="stylesheet" href="hero.css?v=41">
+<link rel="stylesheet" href="contact.css?v=41">
+<link rel="stylesheet" href="quotes.css?v=41">
+<link rel="stylesheet" href="mobile.css?v=41" media="(max-width:1000px)">
+<link rel="modulepreload" href="me.js?v=41">
+<link rel="modulepreload" href="glyphs.js?v=41">
+<link rel="modulepreload" href="projects.js?v=41">
+<script type="module" src="app.js?v=41"></script>
+<script type="module" src="journey.js?v=41"></script>
+<script type="module" src="polish.js?v=41"></script>
+<script type="module" src="nova.js?v=41"></script>
+<script type="module" src="silk.js?v=41"></script>
+<script type="module" src="music.js?v=41"></script>
+<script type="module" src="mobile.js?v=41"></script>
+<script type="module" src="hero.js?v=41"></script>
+<script type="module" src="play.js?v=41"></script>
+<script type="module" src="skills.js?v=41"></script>
+<script type="module" src="contact.js?v=41"></script>
+<script type="module" src="quotes.js?v=41"></script>
 </head>
 <body>
 <canvas id="aurora" aria-hidden="true"></canvas>
@@ -165,9 +165,12 @@
 
 <section id="words" class="words">
   <h2 class="pad"><span data-split>Don't take</span> <em data-split>my word.</em></h2>
-  <div class="said" aria-hidden="true"></div>
-  <div class="quotes pad"></div>
-  <div class="who pad" role="tablist" aria-label="Who is speaking"></div>
+  <div class="orbit">
+    <svg class="rings" aria-hidden="true"><ellipse/><ellipse/><path class="timer" pathLength="1"/></svg>
+    <div class="glass"><div class="quotes"></div></div>
+    <div class="faces" role="tablist" aria-label="Who is speaking"></div>
+  </div>
+  <p class="hand spin" aria-hidden="true">drag to spin &#8596;</p>
 </section>
 
 <section id="contact" class="contact">
