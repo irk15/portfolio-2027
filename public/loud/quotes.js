@@ -23,8 +23,8 @@ deck.innerHTML = people.map(p => {
   return `<figure><div class="by"><img src="img/g-${p.img}.webp" alt="" loading="lazy" decoding="async" draggable="false">
       <figcaption><b>${p.name}</b><span>${p.role}</span></figcaption></div>
     <p class="big" aria-hidden="true">${head}</p>
-    <blockquote>${before}<mark>${p.key}</mark>${after}</blockquote>
-    <a href="${p.url}" target="_blank" rel="noopener">LinkedIn &#8599;</a></figure>`;
+    <div class="fold"><div><blockquote>${before}<mark>${p.key}</mark>${after}</blockquote>
+    <a href="${p.url}" target="_blank" rel="noopener">LinkedIn &#8599;</a></div></div></figure>`;
 }).join('');
 const cards = $$('figure', deck);
 
@@ -79,6 +79,35 @@ deck.parentElement.addEventListener('pointermove', e => {
   });
 });
 
+// phones: a stack. Every name and headline shows at once; a tap opens that person's full words.
+const narrow = matchMedia('(max-width:1000px)');
+let open = 0;
+function stack() {
+  cards.forEach((c, i) => {
+    const head = $('.by', c), fold = $('.fold', c);
+    if (!narrow.matches) {
+      c.classList.remove('open'); fold.inert = false;
+      ['role', 'tabindex', 'aria-expanded'].forEach(a => head.removeAttribute(a));
+      return;
+    }
+    c.classList.toggle('open', i === open); fold.inert = i !== open;
+    head.setAttribute('role', 'button'); head.tabIndex = 0; head.setAttribute('aria-expanded', i === open);
+  });
+}
+function show(i) {
+  if (!narrow.matches) return;
+  open = open === i ? -1 : i; stack();    // the cross closes it again
+  if (open < 0) return;
+  // closing the card above can carry this one off the top of the screen
+  setTimeout(() => { const t = cards[i].getBoundingClientRect().top; if (t < 8) scrollBy({top: t - 16, behavior: calm ? 'auto' : 'smooth'}); }, 420);
+}
+cards.forEach((c, i) => {
+  c.addEventListener('click', e => { if (!e.target.closest('a') && (i !== open || e.target.closest('.by'))) show(i); });
+  $('.by', c).addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); } });
+});
+narrow.addEventListener('change', stack);
+stack();
+
 // the deal
 if (!calm) {
   deck.classList.add('wait');
@@ -86,11 +115,11 @@ if (!calm) {
     if (!e.isIntersecting) return;
     seen.disconnect();
     deck.classList.remove('wait');
-    const phone = innerWidth <= 1000;
+    const phone = narrow.matches;
     cards.forEach((c, i) => {
-      const dx = phone ? (i % 2 ? 60 : -60) : deck.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2);
-      const dy = phone ? 40 : deck.clientHeight / 2 - (c.offsetTop + c.offsetHeight / 2) + 60;
-      c.animate([{translate: `${dx}px ${dy}px`, rotate: `${(i - 1.5) * (phone ? 4 : 9)}deg`, opacity: 0}, {opacity: 1, offset: .35}, {}],
+      const dx = phone ? 0 : deck.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2);
+      const dy = phone ? 60 + i * 24 : deck.clientHeight / 2 - (c.offsetTop + c.offsetHeight / 2) + 60;
+      c.animate([{translate: `${dx}px ${dy}px`, rotate: `${(i - 1.5) * (phone ? 0 : 9)}deg`, opacity: 0}, {opacity: 1, offset: .35}, {}],
         {duration: 950, delay: i * 130, easing: 'cubic-bezier(.2,.8,.15,1)', fill: 'backwards'});
     });
   }, {threshold: .12});

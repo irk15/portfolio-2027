@@ -61,7 +61,7 @@ export async function createStage(THREE, shapes, root, canvas, stops, {calm, onS
         float part = 1. - smoothstep(reach * .75, reach, length(p - focus));   // inside the tapped part
         vAlpha *= mix(1., mix(.16, 1.25, part), lit);
         gl_PointSize = size * (.65 + seed.y * .7) * (1. + near * 1.2 + glow * 2.2 + part * lit * .35) * (6.2 / -mv.z);
-        if (tone < -.5) gl_PointSize = size * 1.05 * (6.2 / -mv.z) * (1. + near);   // the logo stays even and crisp
+        if (tone < -.5) gl_PointSize = size * .88 * (6.2 / -mv.z) * (1. + near);   // the logo stays even and crisp
       }`,
     fragmentShader: `
       varying vec3 vColor; varying float vAlpha;

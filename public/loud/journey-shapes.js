@@ -1,6 +1,6 @@
 // Where every pixel goes at each stop. Each shape returns N points (x, y, z) in a space about 4 units
 // across, its numbered parts (spots: [x, y, z, radius to light up, height of the number]), plus a "tone" per point: 0 quiet, 1 bright, 2 accent, 3 accent that travels (the flight path).
-import land from './land.js?v=55';
+import land from './land.js?v=57';
 
 let seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -240,7 +240,7 @@ function badge(f, img, count, cx, cy, cz, width) {
 function toronto(N, logo) {
   const k = kit(N), {f} = k, base = -1.05;
   // the employer's logo, lit above the skyline; placed first so it always gets all of its dots
-  if (logo) badge(f, logo, k.n(.19), -.9, 1.12, .25, 1.24);
+  if (logo) badge(f, logo, k.n(.13), -.9, 1.1, .25, .84);
   const tube = (r0, r1, y0, y1, cx, cz, count, t) => { for (let i = 0; i < count; i++) { const u = rnd(), r = r0 + (r1 - r0) * u, a = rnd() * 6.283; f.add([cx + r * Math.cos(a), y0 + (y1 - y0) * u, cz + r * Math.sin(a)], t); } };
   const tx = .5, tz = -.8;
   tube(.17, .06, base, .62, tx, tz, k.n(.055), 1);
@@ -275,7 +275,7 @@ function toronto(N, logo) {
     [[0, 58], [1, 92], [2, 74], [2, 112], [1, 46], [1, 86], [0, 30]].forEach(([indent, w], i) => { fill(g, 16, 36 + i * 17, 8, 5); fill(g, 34 + indent * 18, 36 + i * 17, w * .5, 6, i % 3 === 1); fill(g, 40 + indent * 18 + w * .5, 36 + i * 17, w * .6, 6); });
   }, k.n(.13), .0051, 1.42, -.36, .65, -.3);
   k.floor(base - .2, 4.4, 2.1, k.n(.025));
-  return Object.assign(f.dust(5.6), {spots: {brand: [-.9, 1.12, .25, .75, .62], code: [1.42, -.36, .65, .75, .18], automation: [.46, -.66, .8, .5, -.16], sofa: [-.75, -.85, .75, .75, -.36], city: [.5, .85, -.8, 1.0, 1.2]}});
+  return Object.assign(f.dust(5.6), {spots: {brand: [-.9, 1.1, .25, .55, .72], code: [1.42, -.36, .65, .75, .18], automation: [.46, -.66, .8, .5, -.16], sofa: [-.75, -.85, .75, .75, -.36], city: [.5, .85, -.8, 1.0, 1.2]}});
 }
 
 export function build(N, want, logo) {
