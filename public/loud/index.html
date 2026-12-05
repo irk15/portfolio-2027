@@ -9,20 +9,22 @@
 <meta name="description" content="Rohit Kumar, a Toronto multidisciplinary designer who codes: brand, packaging, Shopify and web, UX, motion, AI video, real-time 3D, WebXR and automation.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/loud.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=28">
-<link rel="stylesheet" href="polish.css?v=28">
-<link rel="stylesheet" href="nova.css?v=28">
-<link rel="stylesheet" href="mono.css?v=28">
-<link rel="stylesheet" href="skills.css?v=28">
-<link rel="stylesheet" href="journey.css?v=28">
-<link rel="stylesheet" href="mobile.css?v=28" media="(max-width:1000px)">
-<script type="module" src="app.js?v=28"></script>
-<script type="module" src="journey.js?v=28"></script>
-<script type="module" src="polish.js?v=28"></script>
-<script type="module" src="nova.js?v=28"></script>
-<script type="module" src="smoke.js?v=28"></script>
-<script type="module" src="music.js?v=28"></script>
-<script type="module" src="mobile.js?v=28"></script>
+<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="polish.css?v=29">
+<link rel="stylesheet" href="nova.css?v=29">
+<link rel="stylesheet" href="mono.css?v=29">
+<link rel="stylesheet" href="skills.css?v=29">
+<link rel="stylesheet" href="journey.css?v=29">
+<link rel="stylesheet" href="hero.css?v=29">
+<link rel="stylesheet" href="mobile.css?v=29" media="(max-width:1000px)">
+<script type="module" src="app.js?v=29"></script>
+<script type="module" src="journey.js?v=29"></script>
+<script type="module" src="polish.js?v=29"></script>
+<script type="module" src="nova.js?v=29"></script>
+<script type="module" src="smoke.js?v=29"></script>
+<script type="module" src="music.js?v=29"></script>
+<script type="module" src="mobile.js?v=29"></script>
+<script type="module" src="hero.js?v=29"></script>
 </head>
 <body>
 <canvas id="aurora" aria-hidden="true"></canvas>
@@ -44,6 +46,7 @@
   <div class="socials"></div>
   <nav aria-label="Sections"></nav>
   <figure><img src="img/portrait.webp" alt=""></figure>
+  <div class="pixel-slot"></div>
   <button class="pixel" type="button" aria-label="Rohit. Click to say hi"></button>
   <div class="foot"><button class="copy mail">rohit.socialenza@gmail.com</button><button class="music round" type="button"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i></button><button class="theme round" type="button"><i></i></button></div>
 </aside>
@@ -51,9 +54,17 @@
 
 <main>
 <section id="hello" class="hero">
-  <p class="hand note">&#8601; I design it, then I make it move</p>
   <h1 aria-label="Rohit Kumar"><span data-split>Rohit</span> <em data-split>Kumar</em></h1>
-  <figure class="face"><img src="img/portrait.webp" alt="Portrait of Rohit Kumar"></figure>
+  <div class="stagebar">
+    <div class="view" role="group" aria-label="Hero view"><button type="button" data-view="design" aria-pressed="true">Design</button><button type="button" data-view="code" aria-pressed="false">Code</button></div>
+    <p class="hand tip">move over me to see how it&rsquo;s built</p>
+  </div>
+  <div class="pitch">
+    <p class="hand">I design it, then I make it move</p>
+    <p class="role">Multidisciplinary designer who codes. Brand, web, UX, motion and real-time 3D, from Toronto.</p>
+    <p class="acts"><a class="go" href="#work">See my work</a><a href="#contact">Say hello</a></p>
+  </div>
+  <a class="latest" href="#case/spikeshields" data-case="spikeshields"><img src="img/work/spikeshields-cover.webp" alt=""><span><b>SpikeShields</b>Latest: Shopify store and AI creative</span></a>
   <div class="me-home"></div>
   <div class="under"><a class="hand" href="#about">&darr; go further</a><i class="stroke"></i><div class="socials"></div></div>
 </section>

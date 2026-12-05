@@ -1,0 +1,56 @@
+/* Desktop hero: name behind, Rohit in front, and a lens that shows the build underneath. */
+@media (max-width:1000px){.stagebar,.pitch,.latest,.xray,.lensring{display:none!important}}
+@media (min-width:1001px){
+  .hero{padding:0;min-height:600px;display:block}
+  .hero h1{position:absolute;left:0;right:0;top:var(--name-top,24vh);display:grid;grid-template-columns:1fr var(--gap,16vw) 1fr;align-items:start;line-height:.82;pointer-events:none}
+  .hero h1>span{grid-column:1;justify-self:end}
+  .hero h1>em{grid-column:3;justify-self:start}
+  .hero::before{content:"";position:absolute;left:50%;bottom:0;width:min(70vw,120vh);height:92%;translate:-50% 0;pointer-events:none;
+    background:radial-gradient(50% 44% at 50% 50%,color-mix(in srgb,var(--bone) 15%,transparent),transparent 100%)}
+
+  .pixel.travel{position:fixed;left:0;top:0;z-index:5;margin:0;padding:0;display:block;transform-origin:0 0;background:none;border:0}
+  .pixel.travel .stage{display:block;margin:0;width:100%;height:100%;animation:arrive 1.3s .25s var(--ease) backwards}
+  .pixel.travel .figure{height:100%;width:100%}
+  .pixel.travel .say{left:0;top:0;white-space:nowrap;scale:var(--inv,1);transform-origin:0 0;opacity:var(--say,0)}
+  @keyframes arrive{from{opacity:0;translate:0 70px}}
+
+  .stagebar{position:absolute;z-index:7;left:50%;translate:-50% 0;top:104px;display:flex;flex-direction:column;align-items:center;gap:6px;white-space:nowrap}
+  .view{display:flex;padding:3px;border:1px solid var(--line);border-radius:99px;background:var(--bg)}
+  .view button{padding:5px 18px;border-radius:99px;font-weight:700;font-size:13px}
+  .view button[aria-pressed=true]{background:var(--hot);color:#0b0b0c}
+  .stagebar .tip{font-size:19px;color:var(--mute)}
+
+  .pitch{position:absolute;z-index:7;left:36px;bottom:34px;width:min(400px,calc(50vw - 31vh - 60px));min-width:250px;display:grid;gap:12px}
+  .pitch .hand{font-size:clamp(22px,2vw,32px);rotate:-2deg}
+  .pitch .role{font-size:14px;line-height:1.55;color:var(--bone);text-shadow:0 0 12px var(--bg),0 0 6px var(--bg)}
+  .pitch .acts{display:flex;flex-wrap:wrap;gap:10px}
+  .acts a{padding:12px 22px;border-radius:99px;border:1px solid color-mix(in srgb,var(--bone) 35%,transparent);background:var(--bg);font-weight:700;font-size:14px;transition:translate .25s var(--ease),border-color .25s}
+  .acts a:hover{translate:0 -3px;border-color:var(--bone)}
+  .acts a.go{background:var(--hot);border-color:var(--hot);color:#0b0b0c}
+
+  .latest{position:absolute;z-index:7;right:36px;bottom:76px;width:clamp(180px,15vw,264px);display:grid;gap:8px;font-size:12px;color:var(--mute);line-height:1.4}
+  .latest img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;transition:translate .35s var(--ease)}
+  .latest:hover img{translate:0 -6px}
+  .latest b{display:block;font-size:20px;color:var(--bone)}
+  .hero .under{position:absolute;z-index:7;right:36px;bottom:34px;margin:0}
+  .hero .under>a,.hero .under>.stroke{display:none}
+
+  /* the lens: the same hero, taken apart */
+  .xray{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;visibility:hidden;
+    clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,50%));
+    background:radial-gradient(color-mix(in srgb,var(--bone) 28%,transparent) 1px,transparent 1.4px) 0 0/22px 22px,var(--bg)}
+  .xray.on{visibility:visible}
+  .xray .word{position:absolute;font-family:L,Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.82;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--bone)}
+  .xray .word.second{-webkit-text-stroke-color:var(--hot)}
+  .xray .box{position:absolute;border:1px dashed var(--hot)}
+  .xray .box::before,.xray .box::after{content:"";position:absolute;width:9px;height:9px;background:var(--bg);border:1.5px solid var(--hot)}
+  .xray .box::before{left:-5px;top:-5px;box-shadow:0 0 0 0 var(--hot)}
+  .xray .box::after{right:-5px;bottom:-5px}
+  .xray .rule{position:absolute;left:0;right:0;height:1px;background:color-mix(in srgb,var(--hot) 55%,transparent)}
+  .xray code{position:absolute;font:12px/1.5 ui-monospace,monospace;white-space:pre;color:var(--bone);background:var(--bg);padding:3px 8px;border:1px solid var(--line);border-radius:6px}
+  .xray canvas{position:absolute}
+  .lensring{position:absolute;z-index:6;pointer-events:none;border:1.5px solid var(--hot);border-radius:50%;left:0;top:0;visibility:hidden}
+  .lensring.on{visibility:visible}
+}
+@media (min-width:1001px) and (max-height:700px){.stagebar .tip{display:none}.stagebar{top:96px}.pitch{gap:8px}.latest img{aspect-ratio:2/1}}
+@media (prefers-reduced-motion:reduce){.pixel.travel .stage{animation:none}}

@@ -4,7 +4,8 @@ const narrow = matchMedia('(max-width:1000px)');
 
 // one figure, two homes
 const me = $('.pixel');
-const place = () => narrow.matches ? $('.me-home').append(me) : $('.dock').insertBefore(me, $('.dock .foot'));
+// phones: under the name. Desktop: a free layer that travels from the hero into the side panel (hero.js).
+const place = () => { me.classList.toggle('travel', !narrow.matches); if (narrow.matches) { me.removeAttribute('style'); $('.me-home').append(me); } else document.body.append(me); };
 narrow.addEventListener('change', place); place();
 
 // tab bar

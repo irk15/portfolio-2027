@@ -1,4 +1,4 @@
-import {createMe} from './me.js?v=28';
+import {createMe} from './me.js?v=29';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -38,7 +38,7 @@ $('.fan').innerHTML = [
 
 // the menu travels: top bar -> side panel, driven by scroll position
 const wide = matchMedia('(min-width:1001px)');
-const heroSide = $$('.face, .under .socials, .note');
+const heroSide = $$('.pitch, .latest, .under, .stagebar');
 const fly = $('.fly'), flyers = $$('a', fly), from = $$('.bar nav a'), to = $$('.dock nav a');
 const mascot = createMe($('.pixel'));
 let path = [];

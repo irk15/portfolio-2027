@@ -1,22 +1,11 @@
 // Colour, living background, category explorer, case studies, quick menu.
-import {projects} from './projects.js?v=28';
+import {projects} from './projects.js?v=29';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const root = document.documentElement;
 const colors = Object.fromEntries(['Web', 'Branding', 'UX', 'Advertising', 'Motion', '3D & Code', 'Games', 'Apps & AI'].map(c => [c, 'var(--hot)']));
-
-/* hero letters lift toward the cursor */
-if (fine && !calm) {
-  const letters = $$('.hero h1 .c');
-  $('.hero').addEventListener('pointermove', e => letters.forEach(l => {
-    const r = l.getBoundingClientRect();
-    const k = Math.max(0, 1 - Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) / 260);
-    l.style.translate = `0 ${-k * k * 30}px`;
-  }));
-  $('.hero').addEventListener('pointerleave', () => letters.forEach(l => l.style.translate = ''));
-}
 
 /* category explorer */
 const grid = $('.grid'), filters = $('.filters');
