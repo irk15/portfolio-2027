@@ -1,6 +1,6 @@
-// The side panel above his head: a halo that fills as the page is read, and one figure that rolls to
+// The side panel above his head: a halo around him, and one figure that rolls to
 // suit whichever section is on screen.
-import {projects} from './projects.js?v=62';
+import {projects} from './projects.js?v=63';
 
 export function createSide(host, slot) {
   const facts = {
@@ -19,7 +19,6 @@ export function createSide(host, slot) {
     <svg class="words-ring" viewBox="0 0 200 200"><path id="halo-path" d="M100 12a88 88 0 1 1 -.01 0" fill="none"/>
       <text><textPath href="#halo-path" textLength="550" lengthAdjust="spacing">DESIGN • CODE • MOTION • 3D • AUTOMATION •</textPath></text></svg>
     <svg class="dial" viewBox="0 0 200 200"><circle cx="100" cy="100" r="76" pathLength="180"/></svg>
-    <svg class="gauge" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" pathLength="100"/></svg>
     <span class="orb"><b></b></span><span class="orb far"><b></b></span>`;
   host.prepend(halo);
 
@@ -51,11 +50,10 @@ export function createSide(host, slot) {
     halo.style.setProperty('--ly', ((e.clientY / innerHeight - .5) * 10).toFixed(1) + 'px');
   }, {passive: true});
 
-  let section = '', done = -1;
+  let section = '';
   return {
-    update(name, pct) {
+    update(name) {
       if (name !== section) { section = name; roll(facts[name] || facts.start); }
-      if (pct !== done) { done = pct; halo.style.setProperty('--done', Math.max(0, Math.min(100, pct))); }
     }
   };
 }

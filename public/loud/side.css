@@ -10,8 +10,6 @@
   .words-ring text{font:900 11.5px L,Impact,sans-serif;fill:var(--bone);opacity:.7;letter-spacing:.06em}
   .dial{animation:turn 60s linear infinite reverse}
   .dial circle{fill:none;stroke:var(--bone);stroke-opacity:.28;stroke-width:6;stroke-dasharray:.35 2.65}
-  .gauge{rotate:-90deg}
-  .gauge circle{fill:none;stroke:var(--hot);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:calc(var(--done,0) * 1) 100;transition:stroke-dasharray .25s}
   .aura .orb{animation:turn 11s linear infinite}
   .aura .orb.far{animation-duration:19s;animation-direction:reverse;inset:6%;width:88%;height:88%}
   .orb b{position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--hot);box-shadow:0 0 12px 2px color-mix(in srgb,var(--hot) 70%,transparent)}
