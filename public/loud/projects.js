@@ -18,7 +18,7 @@ export const projects = [
   "problem": "SpikeShields solves a frightening, sensitive problem with a tiny product. The site had to explain a colour-change test in seconds, feel trustworthy rather than alarming, convert on a phone in a dark bar, and look unmistakably Canadian.",
   "process": "Designed and hand-coded the storefront section by section in Shopify Liquid, HTML, CSS and JavaScript: product hero with pack builder and subscribe option, a sticky-scroll How It Works, Why SpikeShields cards, a product details accordion, a looping Customer Love carousel, FAQ, Bulk Orders and contact pages. Built a pink-to-lavender design system with glassmorphism and scroll reveals, then locked a separate mobile type scale and tuned performance for phones (no backdrop-filter on mobile, videos lazy-loaded on scroll, animations off on touch). Wired up GA4 and Google Search Console. On the creative side, directed GPT Image lifestyle and bundle shots (Starter, Venue, Event) with Canadian cues and animated the sticker reacting with Kling.",
   "outcome": "A live, conversion-focused Shopify store with a consistent brand system, fast mobile pages, analytics in place, and a reusable library of on-brand AI product imagery, built and maintained end to end by one person.",
-  "cover": "img/work/spikeshields-cover.webp",
+  "cover": "img/work/spikeshields-cover.webp?v=31",
   "gallery": [
    {
     "src": "img/work/spikeshields-1.webp",
@@ -185,36 +185,6 @@ export const projects = [
    [
     "Inspect source on GitHub",
     "https://github.com/irk15/3D-/tree/main/montreal-anime"
-   ]
-  ]
- },
- {
-  "slug": "portfolio-360",
-  "name": "Portfolio 360",
-  "title": "Portfolio 360 — WebXR & Interactive 3D Collection",
-  "year": "2026",
-  "cat": "3D & Code",
-  "role": "Creative Technologist & 3D Developer",
-  "tools": [
-   "Three.js",
-   "WebXR",
-   "GLSL Shaders",
-   "HTML/CSS/JS"
-  ],
-  "summary": "Five full-bleed interactive 3D and WebXR experiences — Studio, PBR Showroom, Meridian Penthouse 72, Halcyon One, and Ledge at Golden Hour.",
-  "problem": "Turn a traditional static design portfolio into spatial, browser-native experiences walkable on desktop and Meta Quest 3 headsets.",
-  "process": "Built dedicated lightweight WebGL/WebXR rooms using Three.js, real-time PBR materials, finish switchers, room-scale spatial placement, and custom inked-comic shaders.",
-  "outcome": "Published a 5-part interactive collection live on GitHub Pages with Quest 3 WebXR support.",
-  "cover": "img/work/shot-360.webp",
-  "gallery": [],
-  "links": [
-   [
-    "Open Portfolio 360 hub",
-    "https://irk15.github.io/portfolio-360/"
-   ],
-   [
-    "Inspect repo on GitHub",
-    "https://github.com/irk15/portfolio-360"
    ]
   ]
  },
@@ -440,36 +410,6 @@ export const projects = [
   ]
  },
  {
-  "slug": "las-vegas-live",
-  "name": "Las Vegas Live",
-  "title": "Las Vegas Live — Procedural Night City",
-  "year": "2026",
-  "cat": "3D & Code",
-  "role": "Creative Technologist",
-  "tools": [
-   "Three.js",
-   "Procedural textures",
-   "Solar maths",
-   "Video export"
-  ],
-  "summary": "A buildless Three.js city where every texture, sign, LED screen and sound is generated at runtime, with real solar timing and video export.",
-  "problem": "Build a high-end city scene with zero downloaded assets that still looks rich and runs fast.",
-  "process": "Wrote generated geometry, signage and LED content, camera modes, quality tiers, real sun position and in-browser video export.",
-  "outcome": "An asset-free city experience live on GitHub Pages.",
-  "cover": "img/work/gh-las-vegas-live.webp",
-  "gallery": [],
-  "links": [
-   [
-    "Open the live build",
-    "https://irk15.github.io/3D-/las-vegas-live/"
-   ],
-   [
-    "Inspect source on GitHub",
-    "https://github.com/irk15/3D-/tree/main/las-vegas-live"
-   ]
-  ]
- },
- {
   "slug": "skyline-penthouse",
   "name": "Skyline Penthouse",
   "title": "Skyline Penthouse — Real-Estate 3D & VR Tour",
@@ -643,36 +583,6 @@ export const projects = [
   ]
  },
  {
-  "slug": "wealth-city",
-  "name": "Wealth City",
-  "title": "Wealth City — 3D Investment Dashboard for a Financial Advisor",
-  "year": "2026",
-  "cat": "Apps & AI",
-  "role": "Product Designer & Developer",
-  "tools": [
-   "Three.js",
-   "Financial modelling",
-   "Hindi / English",
-   "Lead capture"
-  ],
-  "summary": "A 3D app that turns a monthly SIP into a growing night city, built to help an Indian mutual-fund advisor explain investing and win clients.",
-  "problem": "Mutual funds are abstract. Clients needed to see what consistent investing builds over time.",
-  "process": "Built goal buildings, market events, time travel, Hindi and English, configurable advisor details and WhatsApp lead capture, with assumptions kept editable and disclaimers in place.",
-  "outcome": "A shareable, single-file sales tool for a real advisory business.",
-  "cover": "img/work/gh-wealth-city.webp",
-  "gallery": [],
-  "links": [
-   [
-    "Open the live build",
-    "https://irk15.github.io/3D-/wealth-city/"
-   ],
-   [
-    "Inspect source on GitHub",
-    "https://github.com/irk15/3D-/tree/main/wealth-city"
-   ]
-  ]
- },
- {
   "slug": "lightly",
   "name": "Lightly",
   "title": "Lightly — Mental Wellbeing PWA",
@@ -728,101 +638,6 @@ export const projects = [
    [
     "Inspect source on GitHub",
     "https://github.com/irk15/3D-/tree/main/tef-oral"
-   ]
-  ]
- },
- {
-  "slug": "ai-prompt-automation",
-  "name": "Prompt Studios & Bridges",
-  "title": "NB 2.1 & Soul Studio — AI Image Prompt Automation",
-  "year": "2026",
-  "cat": "Apps & AI",
-  "role": "Tool Designer & Developer",
-  "tools": [
-   "JavaScript",
-   "Chrome extension",
-   "Prompt engineering",
-   "JSON"
-  ],
-  "summary": "Prompt generators plus Chrome extensions that feed prompts into AI image tools and press Generate on a timer, turning hours of clicking into a pipeline.",
-  "problem": "Producing large batches of on-brand AI imagery meant writing and pasting prompts by hand, one at a time.",
-  "process": "Built structured prompt studios with cinematic camera, lighting and framing controls, identity-lock rules, queues and endless mode, then extensions that bridge them into the generator tab.",
-  "outcome": "A working content pipeline used for AI influencer and campaign imagery.",
-  "cover": "img/work/gh-soul-studio.webp",
-  "gallery": [
-   {
-    "src": "img/work/gh-nb21-prompt-studio.webp",
-    "alt": "NB 2.1 Prompt Studio interface",
-    "caption": "NB 2.1 Prompt Studio"
-   }
-  ],
-  "links": [
-   [
-    "Open Soul Studio",
-    "https://irk15.github.io/3D-/soul-studio/"
-   ],
-   [
-    "Open NB 2.1 Studio",
-    "https://irk15.github.io/3D-/nb21-prompt-studio/"
-   ],
-   [
-    "Inspect source on GitHub",
-    "https://github.com/irk15/3D-/tree/main/soul-studio"
-   ]
-  ]
- },
- {
-  "slug": "ielts-channel",
-  "name": "Automated YouTube Channel",
-  "title": "IELTS Band 6 vs Band 8 — Fully Automated YouTube Channel",
-  "year": "2026",
-  "cat": "Apps & AI",
-  "role": "Creator & Automation Engineer",
-  "tools": [
-   "GitHub Actions",
-   "Headless Chrome",
-   "Text-to-speech",
-   "YouTube Data API"
-  ],
-  "summary": "A channel that publishes itself: every day a GitHub Action renders a code-drawn lesson video, voices it and uploads it to YouTube with captions and a thumbnail.",
-  "problem": "Daily educational video is a grind. The goal was a free pipeline with no AI video tools that still looks designed.",
-  "process": "Built an engine of episode files, frame-by-frame HTML rendering in headless Chrome, natural narration, an audio mix and an uploader with title, chapters, tags and captions, all scheduled in GitHub Actions with OAuth secrets.",
-  "outcome": "A reusable video engine, designed to run several channels from one codebase.",
-  "cover": "img/work/gh-ielts.webp",
-  "gallery": [],
-  "links": [
-   [
-    "Inspect the pipeline on GitHub",
-    "https://github.com/irk15/3D-/tree/main/ielts-channel"
-   ]
-  ]
- },
- {
-  "slug": "routine",
-  "name": "Routine",
-  "title": "Routine — Personal Discipline PWA with Push Reminders",
-  "year": "2026",
-  "cat": "Apps & AI",
-  "role": "Product Designer & Developer",
-  "tools": [
-   "PWA",
-   "Web Push",
-   "Service worker"
-  ],
-  "summary": "An installable daily routine app with meal timing, French study blocks, streaks and web-push reminders that nudge before things slip.",
-  "problem": "Generic habit apps did not match a real day: shifts, meals and study time that move around.",
-  "process": "Designed a Today view with live overdue states, progress rings, a plan editor and stats, then added a service worker and web push.",
-  "outcome": "Used every day on his own phone, live on GitHub Pages.",
-  "cover": "img/work/gh-routine.webp",
-  "gallery": [],
-  "links": [
-   [
-    "Open Routine",
-    "https://irk15.github.io/3D-/routine/"
-   ],
-   [
-    "Inspect source on GitHub",
-    "https://github.com/irk15/3D-/tree/main/routine"
    ]
   ]
  },

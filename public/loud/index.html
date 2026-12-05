@@ -13,19 +13,20 @@
 <link rel="stylesheet" href="polish.css?v=30">
 <link rel="stylesheet" href="nova.css?v=30">
 <link rel="stylesheet" href="mono.css?v=30">
-<link rel="stylesheet" href="skills.css?v=30">
+<link rel="stylesheet" href="skills.css?v=31">
 <link rel="stylesheet" href="journey.css?v=30">
 <link rel="stylesheet" href="hero.css?v=30">
-<link rel="stylesheet" href="mobile.css?v=30" media="(max-width:1000px)">
+<link rel="stylesheet" href="mobile.css?v=31" media="(max-width:1000px)">
 <script type="module" src="app.js?v=30"></script>
 <script type="module" src="journey.js?v=30"></script>
-<script type="module" src="polish.js?v=30"></script>
+<script type="module" src="polish.js?v=31"></script>
 <script type="module" src="nova.js?v=30"></script>
 <script type="module" src="smoke.js?v=30"></script>
 <script type="module" src="music.js?v=30"></script>
-<script type="module" src="mobile.js?v=30"></script>
+<script type="module" src="mobile.js?v=31"></script>
 <script type="module" src="hero.js?v=30"></script>
 <script type="module" src="play.js?v=30"></script>
+<script type="module" src="skills.js?v=31"></script>
 </head>
 <body>
 <canvas id="aurora" aria-hidden="true"></canvas>
@@ -76,7 +77,7 @@
   </div>
   <div class="strip">
     <h1 class="lead">A multidisciplinary designer who codes, in Toronto.</h1>
-    <a class="latest" href="#case/spikeshields" data-case="spikeshields"><img src="img/work/spikeshields-cover.webp" alt=""><span><b>SpikeShields</b>Latest work</span></a>
+    <a class="latest" href="#case/spikeshields" data-case="spikeshields"><img src="img/work/spikeshields-cover.webp?v=31" alt=""><span><b>SpikeShields</b>Latest work</span></a>
     <p class="acts"><a class="go" href="#work">See my work</a><a href="#contact">Say hello</a></p>
   </div>
   <div class="under"><div class="socials"></div></div>
@@ -99,32 +100,67 @@
 <div class="marquee" aria-hidden="true"><div></div></div>
 
 <section id="skills" class="pad skills">
-  <header class="skhead"><p class="caps">Capabilities / 08 disciplines</p><h2><span data-split>One person.</span> <em data-split>Whole pipeline.</em></h2>
-    <p>I take an idea from the first sketch to the shipped, measured product: the brand, the interface, the code, the motion, the 3D, and the automation that keeps it running.</p></header>
-  <article data-peek="img/chill-tub-1.webp"><h3><i>01</i><span data-split>Brand &amp; Packaging</span></h3>
-    <p>Identity systems &middot; Packaging architecture &middot; Typography &middot; 3D product renders &middot; Print &amp; flyers</p>
-    <small>Built complete brands like Butterlicious and Chill Tub, from logotype to shelf-ready packs and photoreal 3D mockups.</small></article>
-  <article data-peek="img/cambreeze-1.webp"><h3><i>02</i><span data-split>Web Design &amp; Front-End</span></h3>
-    <p>Figma to production &middot; HTML / CSS / JavaScript &middot; React + TypeScript &middot; GSAP &middot; Webflow &middot; Framer</p>
-    <small>Designs and codes responsive, award-style sites myself, then ships them on GitHub Pages with CI deploys.</small></article>
-  <article data-peek="img/work/spikeshields-cover.webp"><h3><i>03</i><span data-split>Shopify &amp; E-commerce</span></h3>
-    <p>Liquid sections &middot; Product pages that convert &middot; Mobile performance &middot; GA4 &middot; Search Console</p>
-    <small>Designed and coded the SpikeShields storefront end to end, from pack builder to reviews carousel.</small></article>
-  <article data-peek="img/loblaws-1.webp"><h3><i>04</i><span data-split>UX Research &amp; Product</span></h3>
-    <p>Usability testing &middot; Personas &amp; journeys &middot; Information architecture &middot; Accessibility &middot; Enterprise UX</p>
-    <small>Three years of enterprise UX at Tata Consultancy Services, plus kiosk research tested with 20 real shoppers.</small></article>
-  <article data-peek="img/cheetos-fifa-1.webp"><h3><i>05</i><span data-split>Motion &amp; Advertising</span></h3>
-    <p>After Effects &middot; ExtendScript automation &middot; Premiere Pro &middot; Kinetic type &middot; Code-animated ads</p>
-    <small>Explainers, campaign spots and spec ads, some cut in After Effects and some choreographed entirely in GSAP.</small></article>
-  <article data-peek="img/work/gh-soul-studio.webp"><h3><i>06</i><span data-split>AI Video &amp; Imagery</span></h3>
-    <p>Higgsfield &middot; GPT Image &middot; Kling &middot; Seedance &middot; ElevenLabs &middot; Face-consistent characters</p>
-    <small>Directs AI ad films and product imagery with real art direction, and runs a consistent AI influencer.</small></article>
-  <article data-peek="img/work/shot-apex.webp"><h3><i>07</i><span data-split>Real-Time 3D, Games &amp; XR</span></h3>
-    <p>Three.js &middot; WebGL &middot; GLSL shaders &middot; WebXR on Quest 3 &middot; Physics &amp; IK &middot; Multiplayer</p>
-    <small>Whole cities, driving games and co-op shooters that run in a browser tab and in a VR headset.</small></article>
-  <article data-peek="img/work/gh-ielts.webp"><h3><i>08</i><span data-split>Automation &amp; AI-Native Build</span></h3>
-    <p>AI coding agents &middot; GitHub Actions &middot; Google Apps Script &middot; Chrome extensions &middot; PWAs &amp; web push &middot; APIs</p>
-    <small>Ships products at studio speed by directing AI agents, and automates the boring parts: outreach, uploads, prompts.</small><span class="hand aside">the fun part &rarr;</span></article>
+  <header class="skhead"><p class="caps">Capabilities / 08 disciplines</p><h2><span data-split>One person.</span> <em data-split>Whole pipeline.</em></h2></header>
+  <div class="deck">
+    <span class="hand nudge" aria-hidden="true">grab one and throw it &darr;</span>
+    <article class="sk" style="--tone:#2f6bff;--ink:#fff">
+      <span class="bubble" aria-hidden="true">@illustrator</span>
+      <figure><img src="img/chill-tub-1.webp" alt="" loading="lazy" draggable="false"></figure>
+      <h3><i>01</i><span data-split>Brand &amp; Packaging</span></h3>
+      <ul class="tags"><li>Identity systems</li><li>Packaging</li><li>Typography</li><li>3D renders</li><li>Print &amp; flyers</li></ul>
+      <small>Built complete brands like Butterlicious and Chill Tub, from logotype to shelf-ready packs and photoreal 3D mockups.</small>
+    </article>
+    <article class="sk" style="--tone:#d6ff3d;--ink:#0b0b0c">
+      <span class="bubble" aria-hidden="true">@figma</span>
+      <figure><img src="img/cambreeze-1.webp" alt="" loading="lazy" draggable="false"></figure>
+      <h3><i>02</i><span data-split>Web Design &amp; Front-End</span></h3>
+      <ul class="tags"><li>Figma to production</li><li>HTML / CSS / JS</li><li>React + TS</li><li>GSAP</li><li>Webflow</li><li>Framer</li></ul>
+      <small>Designs and codes responsive, award-style sites myself, then ships them on GitHub Pages with CI deploys.</small>
+    </article>
+    <article class="sk" style="--tone:#1fa971;--ink:#fff">
+      <span class="bubble" aria-hidden="true">@shopify</span>
+      <figure><img src="img/work/spikeshields-cover.webp?v=31" alt="" loading="lazy" draggable="false"></figure>
+      <h3><i>03</i><span data-split>Shopify &amp; E-commerce</span></h3>
+      <ul class="tags"><li>Liquid sections</li><li>Converting PDPs</li><li>Mobile speed</li><li>GA4</li><li>Search Console</li></ul>
+      <small>Designed and coded the SpikeShields storefront end to end, from pack builder to reviews carousel.</small>
+    </article>
+    <article class="sk" style="--tone:#ffd23f;--ink:#0b0b0c">
+      <span class="bubble" aria-hidden="true">@research</span>
+      <figure><img src="img/loblaws-1.webp" alt="" loading="lazy" draggable="false"></figure>
+      <h3><i>04</i><span data-split>UX Research &amp; Product</span></h3>
+      <ul class="tags"><li>Usability testing</li><li>Personas &amp; journeys</li><li>IA</li><li>Accessibility</li><li>Enterprise UX</li></ul>
+      <small>Three years of enterprise UX at Tata Consultancy Services, plus kiosk research tested with 20 real shoppers.</small>
+    </article>
+    <article class="sk" style="--tone:#c9bcff;--ink:#0b0b0c">
+      <span class="bubble" aria-hidden="true">@aftereffects</span>
+      <figure><img src="img/cheetos-fifa-1.webp" alt="" loading="lazy" draggable="false"></figure>
+      <h3><i>05</i><span data-split>Motion &amp; Advertising</span></h3>
+      <ul class="tags"><li>After Effects</li><li>ExtendScript</li><li>Premiere Pro</li><li>Kinetic type</li><li>Code-animated ads</li></ul>
+      <small>Explainers, campaign spots and spec ads, some cut in After Effects and some choreographed entirely in GSAP.</small>
+    </article>
+    <article class="sk" style="--tone:#ff4f9a;--ink:#fff">
+      <span class="bubble" aria-hidden="true">@higgsfield</span>
+      <figure><img src="img/work/lego-fifa-cover.webp" alt="" loading="lazy" draggable="false"></figure>
+      <h3><i>06</i><span data-split>AI Video &amp; Imagery</span></h3>
+      <ul class="tags"><li>Higgsfield</li><li>GPT Image</li><li>Kling</li><li>Seedance</li><li>ElevenLabs</li><li>Consistent faces</li></ul>
+      <small>Directs AI ad films and product imagery with real art direction, and runs a consistent AI influencer.</small>
+    </article>
+    <article class="sk" style="--tone:#5fd6ff;--ink:#0b0b0c">
+      <span class="bubble" aria-hidden="true">@three.js</span>
+      <figure><img src="img/work/shot-apex.webp" alt="" loading="lazy" draggable="false"></figure>
+      <h3><i>07</i><span data-split>Real-Time 3D, Games &amp; XR</span></h3>
+      <ul class="tags"><li>Three.js</li><li>WebGL / GLSL</li><li>WebXR on Quest 3</li><li>Physics &amp; IK</li><li>Multiplayer</li></ul>
+      <small>Whole cities, driving games and co-op shooters that run in a browser tab and in a VR headset.</small>
+    </article>
+    <article class="sk" style="--tone:#ff5b2e;--ink:#0b0b0c">
+      <span class="bubble" aria-hidden="true">@claude</span>
+      <figure><img src="img/work/gh-inner-weather.webp" alt="" loading="lazy" draggable="false"></figure>
+      <h3><i>08</i><span data-split>Automation &amp; AI-Native Build</span></h3>
+      <ul class="tags"><li>AI coding agents</li><li>GitHub Actions</li><li>Apps Script</li><li>Chrome extensions</li><li>PWAs &amp; push</li><li>APIs</li></ul>
+      <small>Ships products at studio speed by directing AI agents, and automates the boring parts: outreach, uploads, prompts.</small>
+    </article>
+  </div>
+  <p class="deckline">I take an idea from the first sketch to the shipped, measured product: the brand, the interface, the code, the motion, the 3D, and the automation that keeps it running.</p>
   <div class="kit">
     <div><h4>Design</h4><ul><li>Figma</li><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Adobe XD</li><li>Miro</li><li>Webflow</li><li>Framer</li></ul></div>
     <div><h4>Code</h4><ul><li>JavaScript (ES modules)</li><li>TypeScript</li><li>React</li><li>Vite</li><li>Tailwind</li><li>Shopify Liquid</li><li>Python</li><li>Git &amp; GitHub</li></ul></div>

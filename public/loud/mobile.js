@@ -37,28 +37,6 @@ extra.className = 'reach';
 extra.innerHTML = `<a class="write" href="mailto:rohit.socialenza@gmail.com">Write to me</a><div class="socials">${$('.under .socials').innerHTML}</div>`;
 $('.mail', ask).after(extra);
 
-// skills fold into a list you can open one at a time
-const skills = $$('.skills article');
-const open = (a, on) => { a.classList.toggle('open', on); $('h3', a).setAttribute('aria-expanded', on); };
-function fold() {
-  skills.forEach((a, i) => {
-    const h = $('h3', a);
-    if (narrow.matches) { h.setAttribute('role', 'button'); h.tabIndex = 0; open(a, i === 0); }
-    else { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); a.classList.remove('open'); }
-  });
-}
-skills.forEach(a => {
-  const toggle = () => {
-    if (!narrow.matches) return;
-    const on = !a.classList.contains('open');
-    skills.forEach(o => open(o, o === a && on));
-    if (on && a.getBoundingClientRect().top < 70) a.scrollIntoView({block: 'start'});
-  };
-  $('h3', a).addEventListener('click', toggle);
-  $('h3', a).addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-});
-narrow.addEventListener('change', fold); fold();
-
 // projects: two to a row, a handful first
 const grid = $('.grid'), more = document.createElement('button');
 more.type = 'button'; more.className = 'more';

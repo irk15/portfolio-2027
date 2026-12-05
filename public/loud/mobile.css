@@ -28,20 +28,18 @@ h2{font-size:clamp(44px,13.5vw,96px)}
 .stats span{font-size:10.5px;line-height:1.35}
 .marquee div{font-size:34px}
 
-/* skills: a folding list */
-.skills{display:block;padding-top:48px;padding-bottom:40px}
-.skhead{margin-bottom:18px}
-.skills article{margin:0!important;border-top:1px solid #8884}
-.skills article:hover{translate:none}
-.skills h3{display:flex;align-items:center;gap:10px;font-size:23px;line-height:1;padding:19px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.skills h3 i{font-size:13px;margin:0;min-width:18px}
-.skills h3 span{flex:1}
-.skills h3::after{content:"+";font:400 26px/1 T,system-ui,sans-serif;color:var(--mute);transition:rotate .3s var(--ease)}
-.skills article.open h3::after{rotate:45deg;color:var(--hot)}
-.skills article>p,.skills article>small{display:none}
-.skills article.open>p,.skills article.open>small{display:block}
-.skills article>p{margin:-6px 0 10px}
-.skills article.open>small{padding-bottom:20px;font-size:14px;line-height:1.55;text-transform:none;letter-spacing:0}
+/* skills: the hand of cards becomes a swipeable row; the centred card straightens (skills.js) */
+.skills{padding-top:48px;padding-bottom:40px}
+.skhead{margin-bottom:8px;text-align:left;justify-items:start}
+.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--edge)*-1);padding:40px var(--edge) 34px;scrollbar-width:none;max-width:none}
+.deck::-webkit-scrollbar{display:none}
+.nudge{display:none}
+.sk{flex:0 0 min(80%,330px);scroll-snap-align:center;cursor:default;touch-action:auto;user-select:auto;-webkit-user-select:auto;transform-origin:50% 100%;transition:border-color .35s,box-shadow .35s}
+.sk h3{font-size:24px}
+.sk small{font-size:14px!important}
+.skills .deckline{margin-top:6px;text-align:left;font-size:15px}
+.sk.boing{animation:boing .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes boing{0%{scale:1}25%{scale:.94 1.04}55%{scale:1.04 .97}100%{scale:1}}
 .skills .kit{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px calc(var(--edge)*-1) 0;padding:0 var(--edge) 6px;scrollbar-width:none}
 .skills .kit>div{flex:0 0 76%;max-width:320px;scroll-snap-align:center}
 

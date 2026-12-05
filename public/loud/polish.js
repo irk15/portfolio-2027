@@ -54,8 +54,8 @@ addEventListener('pointermove', e => {
   mx = e.clientX; my = e.clientY;
   if (!cursor) return;
   cursor.classList.add('on');
-  const t = e.target.closest?.('.track a,.ribbon a,.ribbon,.contact');
-  const text = !t || e.target.closest('button,.ask a,.up') ? '' : t.matches('.contact,.ribbon') ? 'Drag' : 'View';
+  const t = e.target.closest?.('.track a,.ribbon a,.ribbon,.contact,.sk');
+  const text = !t || e.target.closest('button,.ask a,.up') ? '' : t.matches('.sk') ? (t.classList.contains('held') ? 'Wheee' : 'Grab') : t.matches('.contact,.ribbon') ? 'Drag' : 'View';
   cursor.textContent = text; cursor.classList.toggle('label', !!text);
 });
 document.addEventListener('pointerleave', () => cursor?.classList.remove('on'));
