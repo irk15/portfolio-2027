@@ -18,7 +18,7 @@ export const projects = [
   "problem": "SpikeShields solves a frightening, sensitive problem with a tiny product. The site had to explain a colour-change test in seconds, feel trustworthy rather than alarming, convert on a phone in a dark bar, and look unmistakably Canadian.",
   "process": "Designed and hand-coded the storefront section by section in Shopify Liquid, HTML, CSS and JavaScript: product hero with pack builder and subscribe option, a sticky-scroll How It Works, Why SpikeShields cards, a product details accordion, a looping Customer Love carousel, FAQ, Bulk Orders and contact pages. Built a pink-to-lavender design system with glassmorphism and scroll reveals, then locked a separate mobile type scale and tuned performance for phones (no backdrop-filter on mobile, videos lazy-loaded on scroll, animations off on touch). Wired up GA4 and Google Search Console. On the creative side, directed GPT Image lifestyle and bundle shots (Starter, Venue, Event) with Canadian cues and animated the sticker reacting with Kling.",
   "outcome": "A live, conversion-focused Shopify store with a consistent brand system, fast mobile pages, analytics in place, and a reusable library of on-brand AI product imagery, built and maintained end to end by one person.",
-  "cover": "img/work/spikeshields-cover.webp?v=36",
+  "cover": "img/work/spikeshields-cover.webp?v=38",
   "gallery": [
    {
     "src": "img/work/spikeshields-1.webp",
