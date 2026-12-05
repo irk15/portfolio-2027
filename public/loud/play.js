@@ -1,5 +1,5 @@
 // The first screen: four words that each behave like the thing they name, and can be grabbed.
-import {GLYPHS, CAP} from './glyphs.js?v=58';
+import {GLYPHS, CAP} from './glyphs.js?v=60';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;

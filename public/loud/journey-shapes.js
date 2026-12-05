@@ -1,6 +1,6 @@
 // Where every pixel goes at each stop. Each shape returns N points (x, y, z) in a space about 4 units
 // across, its numbered parts (spots: [x, y, z, radius to light up, height of the number]), plus a "tone" per point: 0 quiet, 1 bright, 2 accent, 3 accent that travels (the flight path).
-import land from './land.js?v=58';
+import land from './land.js?v=60';
 
 let seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -197,15 +197,22 @@ function college(N) {
   return Object.assign(f.dust(5.6), {spots: {program: [-1.25, -.45, 0, .9, .36], ux: [.75, .75, .1, 1.15, .68], marketing: [.75, -.75, 0, .9, -.08]}});
 }
 
-// Studio: Butterlicious, Q-Bite, the air cooler and the local businesses
+// Studio: SpikeShields up front, then Q-Bite, the air cooler, Butterlicious and the local businesses
 function studio(N) {
   const k = kit(N), {f} = k;
-  k.lathe([[0, 0], [.24, 0], [.26, .06], [.26, .76], [.2, .9], [.09, .98], [.09, 1.12], [.12, 1.12], [.12, 1.28], [0, 1.28]], -1.45, -1.05, .2, k.n(.09), [.22, .56]);
-  k.lathe([[0, 0], [.29, 0], [.3, .04], [.3, .3], [.32, .31], [.32, .45], [0, .45]], -.88, -1.05, .45, k.n(.065), [.08, .22]);
-  k.lathe([[0, 0], [.17, 0], [.18, .22], [.19, .23], [.19, .32], [0, .32]], -.47, -1.05, .2, k.n(.03), [.05, .14]);
-  k.art(260, 40, g => text(g, 'BUTTERLICIOUS', 130, 21, 29), k.n(.06), .0049, -1.1, -1.27, .6);
+  // the featured storefront, biggest and placed first so it gets all of its dots
+  k.art(260, 190, g => {
+    browser(g, 260, 190); text(g, 'SPIKESHIELDS', 130, 56, 33, true); fill(g, 70, 78, 120, 4);
+    g.beginPath(); g.moveTo(40, 98); g.lineTo(100, 98); g.lineTo(88, 170); g.lineTo(52, 170); g.closePath(); g.stroke();
+    disc(g, 70, 134, 13, true);
+    fill(g, 124, 104, 110, 7); fill(g, 124, 120, 84, 6); fill(g, 124, 134, 96, 6); fill(g, 124, 152, 74, 20, true);
+  }, k.n(.27), .0063, -.98, .42, .15, .16);
+  // Butterlicious, a smaller set
+  k.lathe([[0, 0], [.15, 0], [.16, .04], [.16, .47], [.12, .56], [.055, .61], [.055, .69], [.075, .69], [.075, .79], [0, .79]], -1.38, -1.05, .3, k.n(.045), [.14, .35]);
+  k.lathe([[0, 0], [.18, 0], [.19, .03], [.19, .19], [.2, .2], [.2, .28], [0, .28]], -.99, -1.05, .48, k.n(.035), [.05, .14]);
+  k.lathe([[0, 0], [.11, 0], [.11, .14], [.12, .15], [.12, .2], [0, .2]], -.68, -1.05, .3, k.n(.017), [.03, .09]);
   // Q-Bite storefront
-  k.art(220, 190, g => { rect(g, 6, 8, 208, 176, 6); text(g, 'Q-BITE', 110, 36, 34, true); fill(g, 6, 62, 208, 3); for (let i = 0; i < 8; i++) { g.beginPath(); g.arc(19 + i * 26, 66, 13, 0, Math.PI); g.stroke(); if (i % 2 === 0) fill(g, 7 + i * 26, 62, 24, 6, true); } rect(g, 22, 96, 104, 58, 4); fill(g, 22, 125, 104, 2); for (let i = 0; i < 3; i++) disc(g, 42 + i * 32, 114, 8); rect(g, 146, 92, 52, 92, 3); disc(g, 156, 140, 3, true); }, k.n(.19), .0064, -.12, .55, -.35);
+  k.art(220, 190, g => { rect(g, 6, 8, 208, 176, 6); text(g, 'Q-BITE', 110, 36, 34, true); fill(g, 6, 62, 208, 3); for (let i = 0; i < 8; i++) { g.beginPath(); g.arc(19 + i * 26, 66, 13, 0, Math.PI); g.stroke(); if (i % 2 === 0) fill(g, 7 + i * 26, 62, 24, 6, true); } rect(g, 22, 96, 104, 58, 4); fill(g, 22, 125, 104, 2); for (let i = 0; i < 3; i++) disc(g, 42 + i * 32, 114, 8); rect(g, 146, 92, 52, 92, 3); disc(g, 156, 140, 3, true); }, k.n(.11), .0044, .38, .62, -.4);
   // air cooler with its fan
   k.box(.8, -.55, .1, .56, .98, .36, k.n(.07), 1, .86);
   for (const r of [.2, .12]) k.ring(.8, -.3, .3, r, 0, k.n(.018), 1, r);
@@ -216,7 +223,7 @@ function studio(N) {
   // the local businesses
   ['KLAVER', 'G&J', 'SOLAREZ'].forEach((s, i) => k.art(130, 70, g => { rect(g, 3, 3, 124, 64, 7); disc(g, 18, 18, 6, true); text(g, s, 65, 36, 23); fill(g, 34, 54, 62, 3); }, k.n(.036), .0058, 1.52, .98 - i * .46, 0, -.28));
   k.floor(-1.12, 4.2, 1.4, k.n(.03));
-  return Object.assign(f.dust(5.6), {spots: {butter: [-1.05, -.55, .3, .85, .38], qbite: [-.12, .6, -.35, .85, 1.32], cooler: [.8, -.55, .15, .7, .1], small: [1.52, .52, 0, .75, 1.36]}});
+  return Object.assign(f.dust(5.6), {spots: {spike: [-.98, .42, .15, .9, 1.2], qbite: [.38, .62, -.4, .55, .1], cooler: [.8, -.55, .15, .7, .1], butter: [-1.05, -.7, .35, .55, -.2], small: [1.52, .52, 0, .75, 1.36]}});
 }
 
 // Toronto: skyline and CN Tower behind, a furniture shoot in front

@@ -1,8 +1,8 @@
 // "How I got here": one cloud of pixels that rearranges itself into each place on Rohit's journey.
 // Facts come from his résumé and project pages. three.js and the map load only when the section is near.
-import {projects} from './projects.js?v=58';
+import {projects} from './projects.js?v=60';
 
-const V = '?v=58';
+const V = '?v=60';
 // `shape` picks the pixel scene built for that milestone
 const stops = [
   {shape: 0, tab: 'Design school', year: '2015', when: '2015 – 2019', where: 'Ahmedabad, India', title: 'Learning to see', big: '2015',
@@ -36,15 +36,16 @@ const stops = [
     work: ['teach-slc', 'city-of-kingston']},
   {shape: 6, tab: 'My studio', year: '2024', when: '2024 onward', where: 'Ontario', title: 'One person, whole pipeline', big: '2024',
     role: 'Freelance UX, web and brand designer',
-    text: 'From the first conversation to the launched site: brand, packaging, interface and front-end code.',
-    points: ['Butterlicious: identity, packaging and online store', 'Q-Bite and Cambreeze India: websites', 'Small businesses across cleaning, concrete and more'],
-    facts: [['63%', 'more customers in Butterlicious’s first month']],
+    text: 'I’ve worked with more than 50 clients in this time, taking projects from the first conversation to the launched site. The one I’d show you first is SpikeShields.',
+    points: ['SpikeShields: Shopify storefront, designed and hand-coded, with its AI product imagery', 'Websites including Q-Bite and Cambreeze India', 'Brand and web work across skincare, cleaning, concrete and more'],
+    facts: [['50+', 'clients worked with']],
     gave: 'Owning a project from first idea to launch.',
-    spots: {butter: ['Butterlicious', 'A skincare brand built end to end: identity, packaging, 3D renders and storefront.', 'butterlicious'],
+    spots: {spike: ['SpikeShields', 'The whole storefront for a Canadian drink-spiking detection sticker, designed and coded in Shopify, plus the AI imagery that sells it.', 'spikeshields'],
       qbite: ['Q-Bite', 'A website for a Kingston restaurant: menu, hours and ordering links.', 'qbite'],
       cooler: ['Cambreeze India', 'UI/UX redesign and front-end for an air cooler manufacturer.', 'cambreeze-india'],
+      butter: ['Butterlicious', 'A skincare brand: identity, packaging, 3D renders and storefront.', 'butterlicious'],
       small: ['Local businesses', 'Brand and web work for Klaver Concrete, G&J Cleaning and Solarez Cleaning Services.']},
-    work: ['butterlicious', 'qbite', 'cambreeze-india']},
+    star: 'spikeshields', work: ['spikeshields', 'qbite', 'cambreeze-india']},
   {shape: 7, tab: 'Leon’s', year: '2026', when: '2026 – now', where: 'Toronto', title: 'Leon’s: design, built in code', big: 'LEON’S',
     role: 'Multimedia Designer: design, code and automation',
     text: 'Leon’s is one of Canada’s best-known furniture retailers. My work at its head office is rooted in design, but much of it is code: I develop tools and build automations around the creative work.',
@@ -92,7 +93,7 @@ function write() {
   // the proof: what came of it, what it left him with, and the work itself
   proof.innerHTML = `<dl class="jr-facts">${s.facts.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl>
     <p class="jr-gave">${s.gave}</p>
-    ${work.length ? `<div class="jr-work">${work.map(p => `<a href="#case/${p.slug}" data-case="${p.slug}"><img src="${p.cover}" alt="" loading="lazy"><span>${p.name}</span></a>`).join('')}</div>` : ''}
+    ${work.length ? `<div class="jr-work">${work.map(p => `<a href="#case/${p.slug}" data-case="${p.slug}"${p.slug === s.star ? ' class="star"' : ''}><img src="${p.cover}" alt="" loading="lazy"><span>${p.slug === s.star ? '<em>Featured</em> ' : ''}${p.name}</span></a>`).join('')}</div>` : ''}
     ${s.end ? `<div class="jr-end"><a class="go" href="#contact">Start a conversation</a><a href="../Rohit_Kumar_Resume.pdf" target="_blank" rel="noopener">R&eacute;sum&eacute;</a><a href="https://www.linkedin.com/in/irk215/" target="_blank" rel="noopener">LinkedIn</a></div>` : ''}`;
   place();
   card.scrollTop = 0;
