@@ -122,3 +122,8 @@ dialog::backdrop{background:#05040cb8;backdrop-filter:blur(10px)}
   .bar .radio-next,.dock .radio-next{display:none!important}
   .radio-next.fab{display:inline-flex;position:fixed;z-index:30;right:70px;bottom:calc(18px + env(safe-area-inset-bottom));width:38px;height:38px;background:var(--fade);box-shadow:0 8px 24px #0004}
 }
+
+.grid+.more{display:block;margin:28px auto 0;padding:15px 30px;border:1px solid var(--bone);border-radius:99px;background:var(--bone);color:var(--bg);font-weight:700;font-size:15px;cursor:pointer;transition:background .3s,border-color .3s,color .3s,translate .35s var(--ease)}
+.grid+.more:hover,.grid+.more:focus-visible{background:var(--hot);border-color:var(--hot);color:#0b0b0c;translate:0 -3px}
+.grid+.more[hidden]{display:none}
+.explorer{padding-top:7vh}

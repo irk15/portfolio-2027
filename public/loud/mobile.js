@@ -29,19 +29,3 @@ const mark = () => {
   $$('a', tabs).forEach(a => a.dataset.to === here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
 };
 addEventListener('scroll', mark, {passive: true}); mark();
-
-// projects: two to a row, a handful first
-const grid = $('.grid'), more = document.createElement('button');
-more.type = 'button'; more.className = 'more';
-grid.after(more);
-const FIRST = 8;
-let all = false;
-function trim() {
-  const live = $$('.tile', grid).filter(t => !t.hidden);
-  live.forEach((t, i) => t.classList.toggle('later', !all && i >= FIRST));
-  more.hidden = live.length <= FIRST;
-  more.textContent = all ? 'Show fewer' : `Show all ${live.length} projects`;
-}
-more.addEventListener('click', () => { all = !all; trim(); if (!all) $('#projects').scrollIntoView(); });
-$('.filters').addEventListener('click', () => { all = false; trim(); });
-trim();

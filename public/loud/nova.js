@@ -1,5 +1,5 @@
 // Colour, living background, category explorer, case studies, quick menu.
-import {projects} from './projects.js?v=43';
+import {projects} from './projects.js?v=45';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -14,6 +14,12 @@ grid.innerHTML = projects.map(p => `<button type="button" class="tile" data-slug
   <span class="info"><span><small>${p.cat} / ${p.year}</small><b>${p.name}</b></span><span class="go" aria-hidden="true">&#8599;</span></span></button>`).join('');
 const tiles = $$('.tile', grid);
 const cats = ['All', ...Object.keys(colors)];
+// a handful first, so the page stays short; the rest on request
+const more = document.createElement('button'), phone = matchMedia('(max-width:1000px)'), wide = matchMedia('(min-width:1301px)');
+more.type = 'button'; more.className = 'more';
+grid.after(more);
+let all = false;
+const first = () => phone.matches ? 4 : wide.matches ? 5 : 6;
 filters.innerHTML = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="false" style="--c:${colors[c] || 'var(--hot)'}"><i></i>${c}<sup>${c === 'All' ? projects.length : projects.filter(p => p.cat === c).length}</sup></button>`).join('');
 let current = 'All';
 function show(cat, animate = true) {
@@ -21,10 +27,15 @@ function show(cat, animate = true) {
   const before = new Map(tiles.filter(t => !t.hidden).map(t => [t, t.getBoundingClientRect()]));
   $$('button', filters).forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
   tiles.forEach(t => t.hidden = cat !== 'All' && t.dataset.cat !== cat);
+  const matching = tiles.filter(t => !t.hidden);
+  matching.forEach((t, i) => t.hidden = !all && i >= first());
   const live = tiles.filter(t => !t.hidden);
+  more.hidden = matching.length <= first();
+  more.textContent = all ? 'Show fewer' : `View all ${matching.length} ${cat === 'All' ? '' : cat + ' '}projects`;
+  more.setAttribute('aria-expanded', all);
   // rows of two wide cards alternate with rows of three; a lone leftover goes wide
   live.forEach((t, i) => t.classList.toggle('wide', i % 5 < 2 || (i === live.length - 1 && i % 5 === 2)));
-  $('#result').textContent = `${live.length} projects in ${cat}`;
+  $('#result').textContent = `Showing ${live.length} of ${matching.length} projects in ${cat}`;
   if (!animate || calm) return;
   live.forEach((t, i) => {
     const a = before.get(t), b = t.getBoundingClientRect();
@@ -32,7 +43,9 @@ function show(cat, animate = true) {
       {duration: 600, delay: a ? 0 : i * 45, easing: 'cubic-bezier(.2,.8,.15,1)', fill: 'backwards'});
   });
 }
-filters.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.cat); });
+filters.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { all = false; show(b.dataset.cat); } });
+more.addEventListener('click', () => { all = !all; show(current); if (!all) $('#projects').scrollIntoView(); });
+for (const q of [phone, wide]) q.addEventListener('change', () => show(current, false));
 show('All', false);
 
 if (fine && !calm) tiles.forEach(t => {

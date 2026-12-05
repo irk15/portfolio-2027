@@ -3,9 +3,7 @@
 export async function createStage(THREE, shapes, root, canvas, stops, {calm, onSpot}) {
   const small = matchMedia('(max-width:1000px)').matches;
   const N = small ? 17000 : 40000;
-  const logo = new Image(); logo.src = 'img/rk.png';
-  await logo.decode();
-  const sets = shapes.build(N, logo);
+  const sets = shapes.build(N, stops.map(s => s.shape));
 
   const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: false, powerPreference: 'high-performance'});
   const dpr = Math.min(devicePixelRatio, 2);
@@ -92,8 +90,8 @@ export async function createStage(THREE, shapes, root, canvas, stops, {calm, onS
     camera.aspect = w / h; camera.updateProjectionMatrix();
     u.aspect.value = w / h;
     const phone = matchMedia('(max-width:1000px)').matches;
-    const left = phone ? 6 : Math.min(430, w * .4) - 10, right = phone ? w - 6 : w - 14;
-    const top = phone ? 92 : 34, bottom = phone ? 92 + h * .4 : h - 96;
+    const left = phone ? 6 : Math.min(500, w * .42) - 10, right = phone ? w - 6 : w - 14;
+    const top = phone ? 92 : 34, bottom = phone ? 92 + h * .4 : h - Math.min(270, h * .34);
     const unit = h / (2 * Math.tan(19 * Math.PI / 180) * 6.2);              // pixels per world unit
     const s = Math.min(1.22, (right - left) / unit / 4.5, (bottom - top) / unit / 3.1);
     home = {x: ((left + right) / 2 - w / 2) / unit, y: (h / 2 - (top + bottom) / 2) / unit, s};
@@ -178,12 +176,13 @@ export async function createStage(THREE, shapes, root, canvas, stops, {calm, onS
     u.push.value += (targetPush - u.push.value) * Math.min(1, dt * 8);
     kick = Math.max(0, kick - dt * 2.4);
     if (!held) { spin += vSpin; vSpin *= .93; spin *= 1 - dt * .55; tilt *= 1 - dt * .8; }
-    const sway = calm ? 0 : Math.sin(time * .32) * (current === sets.length - 1 ? .32 : .2) * (1 - u.lit.value);
+    const sway = calm ? 0 : Math.sin(time * .32) * (stops[current]?.end ? .26 : .2) * (1 - u.lit.value);
     u.lit.value += ((focus ? 1 : 0) - u.lit.value) * Math.min(1, dt * 6);
     if (focus) { spin *= 1 - dt * 3; tilt *= 1 - dt * 3; }
     group.position.set(home.x, home.y, 0);
-    group.scale.setScalar(home.s * (1 + Math.sin(kick * Math.PI) * .05));
-    group.rotation.set(tilt + (current === 4 || current === 7 ? .1 : 0), spin + sway, 0);
+    const arrive = 1 - Math.pow(1 - progress, 3);
+    group.scale.setScalar(home.s * (.72 + .28 * arrive) * (1 + Math.sin(kick * Math.PI) * .05));
+    group.rotation.set(tilt + ([4, 7].includes(stops[current]?.shape) ? .1 : 0), spin + sway, 0);
     renderer.render(scene, camera);
     pin();
   }

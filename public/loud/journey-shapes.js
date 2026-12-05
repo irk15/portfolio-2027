@@ -1,6 +1,6 @@
 // Where every pixel goes at each stop. Each shape returns N points (x, y, z) in a space about 4 units
 // across, its numbered parts (spots: [x, y, z, radius to light up, height of the number]), plus a "tone" per point: 0 quiet, 1 bright, 2 accent, 3 accent that travels (the flight path).
-import land from './land.js?v=43';
+import land from './land.js?v=45';
 
 let seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -156,35 +156,6 @@ function ahmedabad(N) {
   return Object.assign(f.dust(5.6), {spots: {study: [.65, .05, .15, 1.0, .88], craft: [1.7, .95, 0, .6, 1.38], city: [...place(onGlobe(...AHMEDABAD, R * 1.12)), .7]}});
 }
 
-// Pune: packs, the press sheets and the shop shelf
-function pune(N) {
-  const k = kit(N), {f} = k;
-  const pack = (x, w, h, d, name, z) => {
-    k.box(x, -1.05 + h / 2, z, w, h, d, k.n(.04), 1, .86);
-    k.art(100, 140, g => { text(g, name, 50, 26, 21); disc(g, 50, 76, 27, true); g.beginPath(); g.arc(50, 76, 36, 0, 7); g.stroke(); fill(g, 20, 120, 60, 5); fill(g, 30, 130, 40, 3); }, k.n(.062), w / 108, x, -1.05 + h / 2, z + d / 2 + .02);
-  };
-  pack(-.85, .55, .92, .26, 'SNACK', .35);
-  pack(-.22, .48, 1.12, .22, 'SWEET', .1);
-  k.art(90, 120, g => { g.beginPath(); g.moveTo(14, 8); g.lineTo(76, 8); g.lineTo(84, 114); g.lineTo(6, 114); g.closePath(); g.stroke(); fill(g, 14, 16, 62, 4); text(g, 'MIX', 45, 52, 24, true); for (let i = 0; i < 14; i++) disc(g, 20 + (i % 7) * 8, 82 + (i / 7 | 0) * 12, 3); }, k.n(.05), .0068, .36, -.65, .45);
-  // sheets hanging to dry
-  k.path([[-1.95, 1.3, -.4], [.55, 1.3, -.4]], k.n(.018), 1);
-  ['OFFER', 'NEW', 'TASTE'].forEach((s, i) => k.art(80, 108, g => {
-    rect(g, 4, 8, 72, 96, 2); fill(g, 34, 0, 12, 14, true); text(g, s, 40, 32, 17, i === 1); disc(g, 40, 62, 17, i !== 1); fill(g, 16, 88, 48, 4);
-    for (const x of [11, 69]) { stroke(g, [[x - 5, 98], [x + 5, 98]]); stroke(g, [[x, 93], [x, 103]]); }
-  }, k.n(.05), .0073, -1.62 + i * .85, .88, -.4, (i - 1) * -.12));
-  // press with rollers
-  k.box(-1.72, -.78, .15, .62, .46, .6, k.n(.045), 1, .85);
-  for (const y of [-.46, -.3]) for (let i = 0; i < k.n(.012); i++) { const a = rnd() * 6.283; f.add([-1.72 + jit(.56), y + Math.sin(a) * .07, .15 + Math.cos(a) * .07], y > -.4 ? 2 : 1); }
-  k.path([[-1.5, -.7, .47], [-1.2, -.92, .75], [-1.65, -.92, .75]], k.n(.012), 2);
-  // shop shelf
-  for (let i = 0; i < 4; i++) k.box(1.45, -1.02 + i * .52, -.05, 1.0, .035, .36, k.n(.014), 1, .9);
-  for (const x of [.95, 1.95]) k.path([[x, -1.05, .12], [x, .78, .12]], k.n(.012), 1);
-  for (let row = 0; row < 3; row++) for (let i = 0; i < 4; i++) { const h = .22 + ((row + i) % 3) * .06; k.box(1.1 + i * .235, -1 + row * .52 + h / 2, -.02, .15, h, .15, k.n(.0085), (row + i) % 4 === 0 ? 2 : 1, .85); }
-  k.art(150, 40, g => { rect(g, 3, 3, 144, 34, 8); text(g, 'IN STORE', 75, 21, 20, true); }, k.n(.025), .0067, 1.45, .98, .1);
-  k.floor(-1.08, 4.2, 1.4, k.n(.035));
-  return Object.assign(f.dust(5.6), {spots: {packs: [-.35, -.45, .4, .8, .22], print: [-1.72, -.5, .3, .6, -.08], campaign: [1.45, .05, 0, .85, 1.24]}});
-}
-
 // TCS: layers of enterprise screens, and the team they ran through
 function screens(N) {
   const k = kit(N), {f} = k;
@@ -198,28 +169,6 @@ function screens(N) {
   nodes.forEach(([s, x], i) => { k.art(120, 44, g => { rect(g, 3, 3, 114, 38, 18); text(g, s, 60, 23, 19, i === 0); }, k.n(.026), .0052, x, -1.18, .46); k.line([x, -1.05, .45], [.12, -.3, -.3], k.n(.006), 0); });
   k.floor(-1.45, 4.2, 1.6, k.n(.025));
   return Object.assign(f.dust(5.6), {spots: {email: [-1.45, .12, .3, .75, .98], renewal: [1.4, .1, .35, .75, .96], bank: [.12, .75, -.4, .8, 1.24], kerala: [0, -1.18, .45, .95, -.9]}});
-}
-
-// The move: two points on the globe and a plane on the way between them
-function move(N) {
-  const k = kit(N), lat = MID[0] - 24, lon = MID[1];
-  const base = globe(N, lat, lon, {arc: true});
-  const a = onGlobe(...AHMEDABAD, 1), b = onGlobe(...KINGSTON, 1), w = Math.acos(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]), R = 1.28;
-  const arc = t => face([0, 1, 2].map(i => (a[i] * Math.sin((1 - t) * w) + b[i] * Math.sin(t * w)) / Math.sin(w) * R * (1.01 + Math.sin(t * Math.PI) * .3)), lat, lon);
-  const at = arc(.56), next = arc(.6);
-  const len = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
-  const fwd = len(next.map((v, i) => v - at[i]));
-  const side = len([-fwd[1], fwd[0], 0]);
-  const P = (u, v) => [0, 1, 2].map(i => at[i] + fwd[i] * u + side[i] * v + (i === 2 ? .12 : 0));
-  // the plane overwrites the first slice of dust
-  const plane = kit(N * .06 | 0);
-  const outline = [[.3, 0], [.22, .045], [.06, .05], [-.1, .3], [-.16, .3], [-.07, .05], [-.2, .045], [-.28, .13], [-.32, .13], [-.29, 0], [-.32, -.13], [-.28, -.13], [-.2, -.045], [-.07, -.05], [-.16, -.3], [-.1, -.3], [.06, -.05], [.22, -.045]].map(p => P(...p));
-  plane.path(outline, (N * .042) | 0, 1, true);
-  plane.line(P(-.28, 0), P(.28, 0), (N * .012) | 0, 2);
-  const p = plane.f.dust(.1), count = (N * .054) | 0;
-  base.pos.set(p.pos.subarray(0, count * 3), (N - count) * 3);
-  base.tone.set(p.tone.subarray(0, count), N - count);
-  return Object.assign(base, {spots: {from: [...face(onGlobe(...AHMEDABAD, 1.36), lat, lon), .45], flight: [...P(0, 0), .55], to: [...face(onGlobe(...KINGSTON, 1.36), lat, lon), .45]}});
 }
 
 // College: the building, the UX double diamond and the marketing funnel
@@ -246,26 +195,6 @@ function college(N) {
   k.art(130, 100, g => { rect(g, 3, 3, 124, 94, 8); disc(g, 30, 32, 14, true); fill(g, 54, 22, 60, 6); fill(g, 54, 35, 44, 4); for (let i = 0; i < 3; i++) fill(g, 18, 60 + i * 12, 94 - i * 16, 4); }, k.n(.04), .0062, -1.45, .8, .1, .25);
   k.floor(-1.45, 4.2, 1.4, k.n(.025));
   return Object.assign(f.dust(5.6), {spots: {program: [-1.25, -.45, 0, .9, .36], ux: [.75, .75, .1, 1.15, .68], marketing: [.75, -.75, 0, .9, -.08]}});
-}
-
-// Field work: ice cream, a student support page, and a street of rentals
-function field(N) {
-  const k = kit(N), {f} = k;
-  k.lathe([[0, 0], [.27, 0], [.36, .68], [.39, .69], [.39, .76]], -1.4, -1.05, .2, k.n(.12), [.22, .46]);
-  for (const [dx, dy, r, t] of [[-.13, .88, .22, 1], [.15, .9, .2, 1], [0, 1.15, .2, 2]]) for (let i = 0; i < k.n(.033); i++) { const y = rnd() * 2 - 1, q = Math.sqrt(1 - y * y), a = rnd() * 6.283; f.add([-1.4 + dx + q * Math.cos(a) * r, -1.05 + dy + y * r, .2 + q * Math.sin(a) * r], t); }
-  k.art(200, 34, g => text(g, 'OAT & MILL', 100, 18, 27), k.n(.036), .0049, -1.4, -1.25, .55);
-  k.art(260, 190, g => { browser(g, 260, 190); text(g, 'Teach@SLC', 76, 46, 22, true); rect(g, 150, 36, 94, 19, 9); disc(g, 232, 45, 4); for (let i = 0; i < 3; i++) { rect(g, 16 + i * 80, 68, 68, 54, 6); disc(g, 50 + i * 80, 87, 10, i === 1); fill(g, 28 + i * 80, 106, 44, 4); } for (let i = 0; i < 4; i++) { fill(g, 18, 138 + i * 12, 150, 4); stroke(g, [[228, 136 + i * 12], [234, 142 + i * 12], [240, 136 + i * 12]]); } }, k.n(.2), .0063, -.05, .42, -.2);
-  // rental houses
-  [[.85, .38, .5], [1.35, .46, .66], [1.85, .36, .44]].forEach(([x, w, h], i) => {
-    k.box(x, -1.05 + h / 2, -.15, w, h, .34, k.n(.03), 1, .9);
-    k.path([[x - w / 2 - .04, -1.05 + h, .05], [x, -1.05 + h + .24, .05], [x + w / 2 + .04, -1.05 + h, .05]], k.n(.016), i === 1 ? 2 : 1);
-    k.box(x, -.92, .03, .1, .24, .01, k.n(.005), 2, 1);
-  });
-  k.art(110, 40, g => { rect(g, 3, 3, 104, 34, 4); text(g, 'FOR RENT', 55, 21, 18, true); }, k.n(.022), .0052, 1.35, -1.22, .4);
-  // survey and the questions it asked
-  k.art(110, 140, g => { rect(g, 5, 14, 100, 122, 8); fill(g, 36, 6, 38, 14, true); for (let i = 0; i < 4; i++) { rect(g, 16, 38 + i * 23, 13, 13, 2); if (i % 2 === 0) stroke(g, [[18, 45 + i * 23], [22, 50 + i * 23], [32, 36 + i * 23]], true); fill(g, 38, 42 + i * 23, 54, 4); } }, k.n(.07), .0063, 1.58, .55, .15, -.3);
-  k.floor(-1.08, 4.2, 1.4, k.n(.03));
-  return Object.assign(f.dust(5.6), {spots: {oat: [-1.4, -.4, .2, .75, .38], teach: [-.05, .5, -.2, .85, 1.18], city: [1.58, .6, .15, .6, 1.4], housing: [1.35, -.7, 0, .75, -.15]}});
 }
 
 // Studio: Butterlicious, Q-Bite, the air cooler and the local businesses
@@ -325,22 +254,8 @@ function toronto(N) {
   return Object.assign(f.dust(5.6), {spots: {sofa: [-.75, -.85, .75, .75, -.36], shoot: [.42, -.5, .8, .5, -.08], reel: [1.34, -.4, .65, .7, .18], city: [.5, .85, -.8, 1.0, 1.2]}});
 }
 
-// Next: his own mark, a letter and a blank page
-function mark(N, logo) {
-  const k = kit(N), {f} = k;
-  const pts = ink(180, 174, g => g.drawImage(logo, 0, 0, 180, 174));
-  for (let i = 0; i < k.n(.56) && pts.length; i++) {
-    const [x, y] = pts[(rnd() * pts.length) | 0], back = rnd() < .22;
-    f.add([(x + jit(1) - 90) * .0108 + (back ? .07 : 0), -(y + jit(1) - 87) * .0108 - (back ? .07 : 0) + .1, back ? -.2 : .1 + jit(.04)], back ? 2 : 1);
-  }
-  k.ring(0, -.95, 0, 1.35, .6, k.n(.05), 2);
-  k.ring(0, -1.05, 0, 1.75, .8, k.n(.04), 0);
-  k.art(110, 76, g => { rect(g, 3, 3, 104, 70, 6); stroke(g, [[5, 7], [55, 44], [105, 7]], true); stroke(g, [[5, 70], [40, 34]]); stroke(g, [[105, 70], [70, 34]]); }, k.n(.08), .0066, -1.65, .25, .3, .35);
-  k.art(120, 156, g => { g.setLineDash([8, 7]); rect(g, 3, 3, 114, 150, 4); g.setLineDash([]); stroke(g, [[46, 64], [74, 64]], true); stroke(g, [[60, 50], [60, 78]], true); text(g, 'YOUR', 60, 104, 20); text(g, 'PROJECT', 60, 128, 20); }, k.n(.14), .0064, 1.65, .15, .3, -.35);
-  return Object.assign(f.dust(6), {spots: {hello: [-1.65, .25, .3, .65, .7], project: [1.65, .15, .3, .75, .82]}});
-}
-
-export function build(N, logo) {
+export function build(N, want) {
   seed = 7;
-  return [ahmedabad(N), pune(N), screens(N), move(N), college(N), field(N), studio(N), toronto(N), mark(N, logo)];
+  const scenes = {0: ahmedabad, 2: screens, 4: college, 6: studio, 7: toronto};
+  return want.map(i => scenes[i](N));
 }
