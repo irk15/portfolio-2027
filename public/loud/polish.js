@@ -32,8 +32,8 @@ let seen; try { seen = sessionStorage.getItem('loud-in'); sessionStorage.setItem
 if (!calm && !seen && !location.hash) {
   const el = add('div', 'loader', '<span>sharpening pixels...</span><b>0</b>'), n = $('b', el), t0 = performance.now();
   const done = () => { el.classList.add('done'); setTimeout(() => el.remove(), 1000); };
-  (function count(now) { const k = Math.max(0, Math.min(1, (now - t0) / 1100)); n.textContent = Math.round(100 * k * k * (3 - 2 * k)); if (k < 1) requestAnimationFrame(count); else done(); })(t0);
-  setTimeout(done, 2500);
+  (function count(now) { const k = Math.max(0, Math.min(1, (now - t0) / 450)); n.textContent = Math.round(100 * k * k * (3 - 2 * k)); if (k < 1) requestAnimationFrame(count); else done(); })(t0);
+  setTimeout(done, 1200);
 }
 
 const clock = $('.clock');

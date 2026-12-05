@@ -1,13 +1,12 @@
-/* Capabilities: eight cards dealt into a fanned hand. Every card shows all of its information;
+/* Capabilities: four cards dealt into a fanned hand. Every card shows all of its information;
    skills.js puts each one on springs, so they lean toward the pointer, bounce, and can be thrown. */
 .skills{display:block!important;padding-top:12vh;padding-bottom:14vh}
 .skhead{display:grid;justify-items:center;text-align:center;gap:14px;max-width:none;margin:0 auto 7vh}
 .skhead h2{font-size:clamp(46px,6.4vw,108px)}
 .skhead h2 span,.skhead h2 em{display:inline-block}
 
-.deck{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:72px clamp(18px,1.6vw,28px);max-width:1180px;margin:0 auto;padding:40px 16px 34px}
-@media (min-width:1001px){.sk{grid-column:span 2}.sk:nth-of-type(4){grid-column:2/4}.sk:nth-of-type(5){grid-column:4/6}}
-@media (max-width:1300px) and (min-width:1001px){.deck{grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px}.sk:nth-of-type(n){grid-column:span 2}.sk:nth-of-type(5){grid-column:2/4}}
+.deck{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:72px clamp(18px,1.6vw,28px);max-width:1320px;margin:0 auto;padding:40px 16px 34px}
+@media (max-width:1450px) and (min-width:1001px){.deck{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}}
 .nudge{position:absolute;right:2%;top:-30px;rotate:-4deg;color:var(--hot);font-size:clamp(18px,1.6vw,26px);pointer-events:none}
 
 .sk{--tone:var(--hot);--ink:#0b0b0c;position:relative;display:flex;flex-direction:column;gap:14px;margin:0!important;padding:12px 12px 22px;border-radius:24px;
@@ -116,27 +115,20 @@
 .game .hp i{left:1px;top:1px;bottom:1px;width:70%;background:var(--tone);animation:hp 5s steps(6) infinite}
 @keyframes hp{0%{width:90%}50%{width:35%}100%{width:90%}}
 
-/* 05 3D & XR: an AR viewfinder locks onto a spinning object */
-.xr{perspective:460px}
+/* 04 also carries the AR viewfinder that locks onto the cube */
 .xr .corner{inset:14px}
 .xr .corner i{width:18px;height:18px;border:2px solid var(--tone)}
 .xr .corner i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}.xr .corner i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
 .xr .corner i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}.xr .corner i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
 .sk.lift .xr .corner{animation:lock .6s cubic-bezier(.34,1.9,.5,1)}
 @keyframes lock{0%{inset:4px;opacity:.4}100%{inset:14px;opacity:1}}
-.xr .gyro{left:50%;top:44%;width:74px;height:74px;margin:-37px 0 0 -37px;transform-style:preserve-3d;animation:gyro 9s linear infinite}
-.xr .gyro i{inset:0;border-radius:50%;border:2px solid var(--tone);box-shadow:0 0 12px color-mix(in srgb,var(--tone) 60%,transparent)}
-.xr .gyro i:nth-child(2){transform:rotateY(60deg)}.xr .gyro i:nth-child(3){transform:rotateY(120deg)}
-.xr .gyro b{inset:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--tone) 45%,#6a5200);transform:rotateY(0)}
-@keyframes gyro{from{transform:rotateX(18deg) rotateY(0)}to{transform:rotateX(18deg) rotateY(360deg)}}
-.sk.lift .xr .gyro{animation-duration:2.4s}
-.xr .shadow{left:50%;bottom:20%;width:70px;height:12px;margin-left:-35px;border-radius:50%;background:radial-gradient(#0009,transparent 70%);animation:shad 3s ease-in-out infinite}
-@keyframes shad{50%{scale:.8;opacity:.6}}
 .xr .scan{left:14px;right:14px;top:14px;height:2px;background:linear-gradient(90deg,transparent,var(--tone),transparent);box-shadow:0 0 12px var(--tone);animation:scan 2.6s ease-in-out infinite alternate}
 @keyframes scan{to{top:calc(100% - 16px)}}
 .xr .pin{right:24px;top:22px;font:600 10px/1 T,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tone);padding-left:12px}
 .xr .pin i{left:0;top:1px;width:7px;height:7px;border-radius:50%;background:var(--tone);animation:blinkdot 1s steps(1) infinite}
 @keyframes blinkdot{50%{opacity:0}}
+.game.xr .hp{left:30px;top:26px}
+.game.xr .floor{bottom:-30%}
 
 .skills .deckline{max-width:34em;margin:5vh auto 0;text-align:center;color:var(--mute);font-size:16px;line-height:1.6;text-transform:none}
 

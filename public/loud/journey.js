@@ -1,8 +1,8 @@
 // "How I got here": one cloud of pixels that rearranges itself into each place on Rohit's journey.
 // Facts come from his résumé and project pages. three.js and the map load only when the section is near.
-import {projects} from './projects.js?v=34';
+import {projects} from './projects.js?v=36';
 
-const V = '?v=34';
+const V = '?v=36';
 const stops = [
   {tab: 'Ahmedabad', when: '2015 – 2019', where: 'Ahmedabad, India', title: 'Learning to see', big: '2015',
     role: 'Bachelor of Design, Visual Communication',
@@ -165,5 +165,5 @@ const near = new IntersectionObserver(es => {
     .then(([T, shapes, stage]) => stage.createStage(T, shapes, root, $('canvas'), stops, {calm, onSpot: explain}))
     .then(s => { scene = s; s.show(at); root.classList.add('live'); })
     .catch(err => { console.warn('journey stage unavailable', err); root.classList.add('flat'); });
-}, {rootMargin: '900px'});
+}, {rootMargin: '50% 0px'});
 near.observe(root);

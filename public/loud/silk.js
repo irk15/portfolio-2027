@@ -34,7 +34,7 @@ void main(){
   vec3 pale=mix(vec3(.855,.855,.85),vec3(.965,.965,.957),smoothstep(.05,.85,lit))+vec3(.05)*shine*(.4+near);
   pale=mix(pale,vec3(1.,.66,.52),rim*.16);
   vec3 col=mix(dark,pale,light);
-  col+=(hash(gl_FragCoord.xy+fract(time)*61.)-.5)*mix(.022,.012,light);
+  col+=(hash(gl_FragCoord.xy+fract(time)*61.)-.5)*mix(.014,.008,light);
   gl_FragColor=vec4(col,1.);
 }`;
 
@@ -63,7 +63,7 @@ function start() {
   function size() {
     if (innerWidth === width && Math.abs(innerHeight - height) < 160) return; // ignore mobile toolbar jitter
     width = innerWidth; height = innerHeight;
-    const q = Math.min(small ? .75 : .7, 1200 / width);
+    const q = Math.min(small ? .7 : .55, 760 / width);
     canvas.width = Math.round(width * q); canvas.height = Math.round(height * q);
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
@@ -90,12 +90,22 @@ function start() {
   paint();
   if (calm) return;
 
+  // no point painting what nobody can see: the 3D journey and an open project both cover it
+  let covered = false;
+  const journey = document.getElementById('journey'), project = document.querySelector('dialog.case');
+  const check = () => {
+    const r = journey.getBoundingClientRect();
+    covered = (r.top <= 0 && r.bottom >= innerHeight) || project.open;
+  };
+  setInterval(check, 250);
+
   let then = performance.now();
   requestAnimationFrame(function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min((now - then) / 1000, .1);
-    if (small && dt < .03) return;     // 30 frames a second is plenty on a phone
+    if (dt < .031) return;             // slow folds look the same at 30 frames a second
     then = now;
+    if (covered) return;
     clock += dt;
     // with nothing pointing at it, the light wanders on its own
     const [tx, ty] = target || [.5 + .32 * Math.sin(clock * .21), .55 + .28 * Math.cos(clock * .29)];

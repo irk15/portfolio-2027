@@ -1,6 +1,6 @@
 // Rohit looking around. img/me.mp4 is a slow loop cut from his own footage; the top half holds the
 // colour and the bottom half the matte, so a tiny shader can drop him onto either theme.
-const V = '?v=34';
+const V = '?v=36';
 const lines = {
   start: "hey, I'm Rohit", about: 'hi! scroll on', skills: 'design + code = me', work: 'have a look',
   words: 'kind words', contact: "let's talk"
@@ -45,9 +45,8 @@ export function createMe(host) {
   const gl = !matchMedia('(prefers-reduced-motion: reduce)').matches && cv.getContext('webgl', {premultipliedAlpha: true});
   if (gl && shader(gl)) {
     const video = document.createElement('video');
-    video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'auto';
+    video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'none';
     video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
-    video.src = `img/me.mp4${V}`;
     video.className = 'reel';          // phones want it in the page, even though only the canvas is seen
     video.setAttribute('aria-hidden', 'true');
     host.append(video);
@@ -65,6 +64,8 @@ export function createMe(host) {
     // only run while he can be seen
     const sync = () => {
       const on = seen && !document.hidden && getComputedStyle(host).visibility !== 'hidden';
+      // the footage is only fetched once the visitor heads his way, so the first screen stays light
+      if (!video.src && (on || scrollY > 60)) { video.preload = 'auto'; video.src = `img/me.mp4${V}`; }
       if (on && video.paused) video.play().then(() => { raf ||= requestAnimationFrame(draw); }).catch(() => {});
       else if (!on && !video.paused) video.pause();
     };

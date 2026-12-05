@@ -37,6 +37,6 @@ requestAnimationFrame(function loop() {
   me.style.transform = `translate3d(${home.x}px,${home.y + (1 - k) * 90}px,0)`;
   me.style.setProperty('--say', clamp((k - .85) / .15));
   me.style.opacity = seen;
-  me.style.visibility = seen > 0 ? '' : 'hidden';
+  me.style.visibility = seen > 0 ? 'visible' : 'hidden';
 });
 measure();
