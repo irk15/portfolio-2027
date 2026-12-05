@@ -9,22 +9,23 @@
 <meta name="description" content="Rohit Kumar, a Toronto multidisciplinary designer who codes: brand, packaging, Shopify and web, UX, motion, AI video, real-time 3D, WebXR and automation.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/loud.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=29">
-<link rel="stylesheet" href="polish.css?v=29">
-<link rel="stylesheet" href="nova.css?v=29">
-<link rel="stylesheet" href="mono.css?v=29">
-<link rel="stylesheet" href="skills.css?v=29">
-<link rel="stylesheet" href="journey.css?v=29">
-<link rel="stylesheet" href="hero.css?v=29">
-<link rel="stylesheet" href="mobile.css?v=29" media="(max-width:1000px)">
-<script type="module" src="app.js?v=29"></script>
-<script type="module" src="journey.js?v=29"></script>
-<script type="module" src="polish.js?v=29"></script>
-<script type="module" src="nova.js?v=29"></script>
-<script type="module" src="smoke.js?v=29"></script>
-<script type="module" src="music.js?v=29"></script>
-<script type="module" src="mobile.js?v=29"></script>
-<script type="module" src="hero.js?v=29"></script>
+<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="polish.css?v=30">
+<link rel="stylesheet" href="nova.css?v=30">
+<link rel="stylesheet" href="mono.css?v=30">
+<link rel="stylesheet" href="skills.css?v=30">
+<link rel="stylesheet" href="journey.css?v=30">
+<link rel="stylesheet" href="hero.css?v=30">
+<link rel="stylesheet" href="mobile.css?v=30" media="(max-width:1000px)">
+<script type="module" src="app.js?v=30"></script>
+<script type="module" src="journey.js?v=30"></script>
+<script type="module" src="polish.js?v=30"></script>
+<script type="module" src="nova.js?v=30"></script>
+<script type="module" src="smoke.js?v=30"></script>
+<script type="module" src="music.js?v=30"></script>
+<script type="module" src="mobile.js?v=30"></script>
+<script type="module" src="hero.js?v=30"></script>
+<script type="module" src="play.js?v=30"></script>
 </head>
 <body>
 <canvas id="aurora" aria-hidden="true"></canvas>
@@ -54,25 +55,38 @@
 
 <main>
 <section id="hello" class="hero">
-  <h1 aria-label="Rohit Kumar"><span data-split>Rohit</span> <em data-split>Kumar</em></h1>
-  <div class="stagebar">
-    <div class="view" role="group" aria-label="Hero view"><button type="button" data-view="design" aria-pressed="true">Design</button><button type="button" data-view="code" aria-pressed="false">Code</button></div>
-    <p class="hand tip">move over me to see how it&rsquo;s built</p>
+  <div class="play">
+    <div class="cell design">
+      <div class="toy" role="img" aria-label="Design"></div>
+      <p class="cap"><a href="#skills">Brand, packaging and UX research</a><span class="hand">pull any point</span></p>
+    </div>
+    <div class="cell code">
+      <div class="toy"><span class="typed" aria-hidden="true"><b></b><i></i></span><input type="text" maxlength="9" aria-label="Code. Type your own word" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+      <p class="css"></p>
+      <p class="cap"><a href="#skills">Websites, Shopify and automation</a><span class="hand">type, or drag a number</span></p>
+    </div>
+    <div class="cell animate">
+      <div class="toy" role="img" aria-label="Animate"></div>
+      <p class="cap"><a href="#skills">Motion, advertising and AI video</a><span class="hand">throw a letter</span></p>
+    </div>
+    <div class="cell solid">
+      <div class="toy" role="img" aria-label="Build in 3D"></div>
+      <p class="cap"><a href="#skills">Real-time 3D, games and WebXR</a><span class="hand">spin it</span></p>
+    </div>
   </div>
-  <div class="pitch">
-    <p class="hand">I design it, then I make it move</p>
-    <p class="role">Multidisciplinary designer who codes. Brand, web, UX, motion and real-time 3D, from Toronto.</p>
+  <div class="strip">
+    <h1 class="lead">A multidisciplinary designer who codes, in Toronto.</h1>
+    <a class="latest" href="#case/spikeshields" data-case="spikeshields"><img src="img/work/spikeshields-cover.webp" alt=""><span><b>SpikeShields</b>Latest work</span></a>
     <p class="acts"><a class="go" href="#work">See my work</a><a href="#contact">Say hello</a></p>
   </div>
-  <a class="latest" href="#case/spikeshields" data-case="spikeshields"><img src="img/work/spikeshields-cover.webp" alt=""><span><b>SpikeShields</b>Latest: Shopify store and AI creative</span></a>
-  <div class="me-home"></div>
-  <div class="under"><a class="hand" href="#about">&darr; go further</a><i class="stroke"></i><div class="socials"></div></div>
+  <div class="under"><div class="socials"></div></div>
 </section>
 
 <section id="about" class="pad statement">
   <h2><span data-split>Pretty is easy.</span><em data-split>Useful is the job.</em></h2>
   <i class="stroke"></i>
   <p class="caps">Eight years across packaging, UX research, brand, web, motion, AI video and real-time 3D.</p>
+  <div class="me-home"></div>
   <ul class="stats">
     <li><b data-count="8">8</b><span>years<br>designing</span></li>
     <li><b data-count="40">40</b><span>live builds<br>on GitHub</span></li>

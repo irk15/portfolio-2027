@@ -1,4 +1,4 @@
-import {createMe} from './me.js?v=29';
+import {createMe} from './me.js?v=30';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -38,7 +38,7 @@ $('.fan').innerHTML = [
 
 // the menu travels: top bar -> side panel, driven by scroll position
 const wide = matchMedia('(min-width:1001px)');
-const heroSide = $$('.pitch, .latest, .under, .stagebar');
+const heroSide = $$('.play, .strip');
 const fly = $('.fly'), flyers = $$('a', fly), from = $$('.bar nav a'), to = $$('.dock nav a');
 const mascot = createMe($('.pixel'));
 let path = [];
@@ -134,8 +134,8 @@ requestAnimationFrame(function loop(now) {
   // t: 0 at the top, 1 once the menu has landed. away: 1 when the contact screen takes over
   const t = clamp(y / (hero.offsetHeight * .85));
   const away = clamp((vh * .75 - contact.getBoundingClientRect().top) / (vh * .35));
-  // clear the hero's photo and links out of the menu's way
-  const clearing = wide.matches ? 1 - clamp(t / .3) : 1;
+  // clear the hero out of the menu's way
+  const clearing = wide.matches ? 1 - clamp((t - .2) / .55) : 1;
   heroSide.forEach(el => { el.style.opacity = clearing; el.style.visibility = clearing ? '' : 'hidden'; });
   const alpha = clamp((t - .55) / .45) * (1 - away);
   dock.style.opacity = alpha;

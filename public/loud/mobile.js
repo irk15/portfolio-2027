@@ -1,10 +1,10 @@
-// The phone experience: Rohit on the first screen, a thumb-reach tab bar, and long lists folded up.
+// The phone experience: the playable words first, a thumb-reach tab bar, and long lists folded up.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const narrow = matchMedia('(max-width:1000px)');
 
 // one figure, two homes
 const me = $('.pixel');
-// phones: under the name. Desktop: a free layer that travels from the hero into the side panel (hero.js).
+// phones: he shows up in About, after the first scroll. Desktop: a free layer that rises into the side panel (hero.js).
 const place = () => { me.classList.toggle('travel', !narrow.matches); if (narrow.matches) { me.removeAttribute('style'); $('.me-home').append(me); } else document.body.append(me); };
 narrow.addEventListener('change', place); place();
 
@@ -29,16 +29,6 @@ const mark = () => {
   $$('a', tabs).forEach(a => a.dataset.to === here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
 };
 addEventListener('scroll', mark, {passive: true}); mark();
-
-// first screen: say what he does and give the thumb two ways in
-const intro = document.createElement('div');
-intro.className = 'intro';
-intro.innerHTML = '<a class="go" href="#work">See my work</a><a href="#contact">Say hello</a>';
-const what = document.createElement('p');
-what.className = 'what';
-what.textContent = 'Designer who codes, based in Toronto';
-$('.hero h1').after(what);
-$('.hero').append(intro);
 
 // contact: a real "write to me" button and the social links, which leave the first screen on phones
 const ask = $('.ask');
