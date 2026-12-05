@@ -30,13 +30,6 @@ const mark = () => {
 };
 addEventListener('scroll', mark, {passive: true}); mark();
 
-// contact: a real "write to me" button and the social links, which leave the first screen on phones
-const ask = $('.ask');
-const extra = document.createElement('div');
-extra.className = 'reach';
-extra.innerHTML = `<a class="write" href="mailto:rohit.socialenza@gmail.com">Write to me</a><div class="socials">${$('.under .socials').innerHTML}</div>`;
-$('.mail', ask).after(extra);
-
 // projects: two to a row, a handful first
 const grid = $('.grid'), more = document.createElement('button');
 more.type = 'button'; more.className = 'more';

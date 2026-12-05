@@ -85,8 +85,8 @@
 
 /* 03 motion: an easing curve, a ball riding it, and a playhead over keyframes */
 .motion svg{inset:12px 14px 34px;width:calc(100% - 28px);height:calc(100% - 46px);overflow:visible}
-.motion .grid{fill:none;stroke:#ffffff26;stroke-width:1}
-:root[data-theme=light] .motion .grid{stroke:#0002}
+.motion .axis{fill:none;stroke:#ffffff26;stroke-width:1}
+:root[data-theme=light] .motion .axis{stroke:#0002}
 .motion .curve{fill:none;stroke:var(--tone);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:260;animation:draw 3s ease-in-out infinite alternate}
 @keyframes draw{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
 .motion .ball{left:14px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--bone);box-shadow:0 0 18px var(--tone);

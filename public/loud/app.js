@@ -111,14 +111,6 @@ const cards = $$('a', ribbon);
 let focused = null;
 cards.forEach((c, i) => { c.onfocus = () => { if (c.matches(':focus-visible')) { focused = i; ribbon.scrollLeft = 0; } }; c.onblur = () => focused = null; });
 
-// contact wall
-const wall = $('.wall'), pan = {x: 0, y: 0};
-const tiles = ['butterlicious-3', 'chill-tub-2', 'grande-2', 'lego', 'cambreeze-1', 'pokemon', '36-days-of-type-2', 'leons', 'q-bite-1', 'finofo', 'chill-tub-3', 'blackmirror', 'butter-6', 'cheetos-fifa-1', 'loblaws-2', 'grande-1', 'butterlicious-4', '36-days-of-type-1', 'chill-tub-4', 'butterlicious-1'];
-const COLS = 8, ROWS = 6, W = 282, H = 212;
-wall.innerHTML = Array.from({length: COLS * ROWS}, (_, i) => `<img src="${img(tiles[(i * 7) % tiles.length])}" alt="" loading="lazy" draggable="false">`).join('');
-const walls = $$('img', wall);
-draggable($('.contact'), (dx, dy) => { pan.x += dx; pan.y += dy; });
-
 // scroll-driven parts
 const dock = $('.dock'), hero = $('.hero'), contact = $('.contact');
 let mx = 0, my = 0;
@@ -153,16 +145,6 @@ requestAnimationFrame(function loop(now) {
       const k = mod(i - (focused ?? spin + y / 600) + n / 2, n) - n / 2;
       c.style.transform = `translate3d(${k * gap}px,0,${k * k * 22}px) rotateY(${-k * 11}deg)`;
       c.style.visibility = Math.abs(k) > 3.4 ? 'hidden' : '';
-    });
-  }
-
-  // endless wall
-  const cr = contact.getBoundingClientRect();
-  if (cr.top < vh && cr.bottom > 0) {
-    if (!calm) { pan.x -= dt * 14; pan.y -= dt * 7; }
-    walls.forEach((t, i) => {
-      const col = i % COLS, row = Math.floor(i / COLS);
-      t.style.transform = `translate3d(${mod(col * W + pan.x, COLS * W) - W}px,${mod(row * H + pan.y + (col % 2) * 60, ROWS * H) - H}px,0)`;
     });
   }
 

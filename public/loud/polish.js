@@ -54,8 +54,8 @@ addEventListener('pointermove', e => {
   mx = e.clientX; my = e.clientY;
   if (!cursor) return;
   cursor.classList.add('on');
-  const t = e.target.closest?.('.track a,.ribbon a,.ribbon,.contact,.sk');
-  const text = !t || e.target.closest('button,.ask a,.up') ? '' : t.matches('.sk') ? (t.classList.contains('held') ? 'Wheee' : 'Grab') : t.matches('.contact,.ribbon') ? 'Drag' : 'View';
+  const t = e.target.closest?.('.track a,.ribbon a,.ribbon,.sk');
+  const text = !t || e.target.closest('button,.ask a,.up') ? '' : t.matches('.sk') ? (t.classList.contains('held') ? 'Wheee' : 'Grab') : t.matches('.ribbon') ? 'Drag' : 'View';
   cursor.textContent = text; cursor.classList.toggle('label', !!text);
 });
 document.addEventListener('pointerleave', () => cursor?.classList.remove('on'));
@@ -68,7 +68,7 @@ if (fine) {
   addEventListener('scroll', () => peek.classList.remove('show'), {passive: true});
 }
 if (fine && !calm) {
-  $$('.circled,.theme,.ask .mail').forEach(el => {
+  $$('.circled,.theme').forEach(el => {
     el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.translate = `${(e.clientX - r.left - r.width / 2) * .22}px ${(e.clientY - r.top - r.height / 2) * .3}px`; });
     el.addEventListener('pointerleave', () => el.style.translate = '');
   });
