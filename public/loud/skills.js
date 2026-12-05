@@ -6,7 +6,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wide = matchMedia('(min-width:1001px)');
 const deck = $('.deck');
 const cards = $$('.sk', deck);
-cards.forEach((el, i) => el.style.setProperty('--n', i));
+cards.forEach((el, i) => { el.style.setProperty('--n', i); $$('.tags li', el).forEach((li, k) => li.style.setProperty('--k', k)); });
 
 const S = cards.map((el, i) => ({
   el, i, x: 0, y: 0, r: 0, s: 1, rx: 0, ry: 0,
@@ -27,8 +27,8 @@ function measure() {
   });
   [...rows.values()].forEach(row => row.forEach((c, j) => {
     const half = (row.length - 1) / 2, p = half ? (j - half) / half : 0;
-    c.rest.r = p * 5.5;     // outer cards tip outward
-    c.rest.y = p * p * 28;  // and drop, so the row reads as a held hand
+    c.rest.r = p * 4;     // outer cards tip outward
+    c.rest.y = p * p * 22;  // and drop, so the row reads as a held hand
     c.rest.x = 0;
   }));
 }

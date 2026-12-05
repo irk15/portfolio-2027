@@ -35,8 +35,8 @@ h2{font-size:clamp(44px,13.5vw,96px)}
 .deck::-webkit-scrollbar{display:none}
 .nudge{display:none}
 .sk{flex:0 0 min(80%,330px);scroll-snap-align:center;cursor:default;touch-action:auto;user-select:auto;-webkit-user-select:auto;transform-origin:50% 100%;transition:border-color .35s,box-shadow .35s}
-.sk h3{font-size:24px}
-.sk small{font-size:14px!important}
+.sk h3{font-size:26px}
+.stage{height:170px}
 .skills .deckline{margin-top:6px;text-align:left;font-size:15px}
 .sk.boing{animation:boing .7s cubic-bezier(.3,1.6,.5,1)}
 @keyframes boing{0%{scale:1}25%{scale:.94 1.04}55%{scale:1.04 .97}100%{scale:1}}
