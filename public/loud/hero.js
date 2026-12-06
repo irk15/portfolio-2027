@@ -2,7 +2,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wide = matchMedia('(min-width:1001px)');
-const hero = $('.hero'), me = $('.pixel'), slot = $('.pixel-slot'), dock = $('.dock'), contact = $('.contact');
+const hero = $('.hero'), me = $('.pixel'), slot = $('.pixel-slot'), dock = $('.dock'), contact = $('.contact'), catBtn = $('.catmode');
 const RATIO = 554 / 740;
 const clamp = n => Math.max(0, Math.min(1, n));
 const smooth = n => n * n * (3 - 2 * n);
@@ -36,9 +36,17 @@ requestAnimationFrame(function loop() {
   if (k === 1 && !landed) measure();      // the panel may have settled since we last looked
   landed = k === 1;
   const seen = k * (1 - away);
-  me.style.transform = `translate3d(${home.x}px,${home.y + (1 - k) * 90}px,0)`;
+  const y = home.y + (1 - k) * 90;
+  me.style.transform = `translate3d(${home.x}px,${y}px,0)`;
   me.style.setProperty('--say', clamp((k - .85) / .15));
   me.style.opacity = seen;
   me.style.visibility = seen > 0 ? 'visible' : 'hidden';
+  // the cat toggle rides along in the figure's own corner, a layer above him so its clicks land
+  if (catBtn) {
+    const w = parseFloat(me.style.width) || 0, h = parseFloat(me.style.height) || 0;
+    catBtn.style.transform = `translate3d(${home.x + w - 10}px,${y + h - 44}px,0) translate(-100%,0)`;
+    catBtn.style.opacity = seen;
+    catBtn.style.visibility = seen > .05 ? 'visible' : 'hidden';
+  }
 });
 measure();
