@@ -83,3 +83,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(
 @keyframes sway{from{translate:-.35% 0}to{translate:.35% 0}}
 @keyframes lean{from{rotate:-.3deg}to{rotate:.3deg}}
 @media (prefers-reduced-motion:reduce){.pixel .figure img,.pixel .figure canvas{animation:none}}
+
+/* header: title, time and buttons share one centre line */
+.bar{align-items:center}
+.bar .tag .where{margin-left:16px;padding-left:28px}
+.bar .pill{height:38px;box-sizing:border-box;display:inline-flex;align-items:center;margin-top:0;margin-bottom:0;align-self:center}
+@media (max-width:1000px){.bar{align-items:start}.bar .pill{height:auto;align-self:start}}
