@@ -1,6 +1,6 @@
 // Rohit looking around. img/me.mp4 is a slow loop cut from his own footage; the top half holds the
 // colour and the bottom half the matte, so a tiny shader can drop him onto either theme.
-const V = '?v=67';
+const V = '?v=68';
 const lines = {
   start: "hey, I'm Rohit", about: 'hi! scroll on', skills: 'design + code = me', work: 'have a look',
   words: 'kind words', contact: "let's talk"
@@ -30,10 +30,12 @@ function shader(gl) {
   return true;
 }
 
+const reels = {me: 'img/me.mp4', cat: 'img/me-cat.mp4'};
+
 export function createMe(host) {
   host.innerHTML = `<p class="say hand"></p><span class="stage"><span class="figure"><img src="img/me.webp${V}" alt="Rohit"><canvas width="554" height="740" aria-hidden="true"></canvas></span></span>`;
   const say = host.querySelector('.say'), cv = host.querySelector('canvas'), figure = host.querySelector('.figure');
-  let section = '', poke = 0, busy;
+  let section = '', poke = 0, busy, reel = 'me';
   const speak = text => { say.textContent = text; say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop'); };
   host.addEventListener('click', () => {
     if (matchMedia('(hover:none)').matches) host.classList.toggle('colour');   // a mouse gets colour on hover instead
@@ -43,6 +45,7 @@ export function createMe(host) {
 
   // The still picture stays unless the video is really playing (reduced motion, no WebGL, autoplay blocked).
   const gl = !matchMedia('(prefers-reduced-motion: reduce)').matches && cv.getContext('webgl', {premultipliedAlpha: true});
+  let toggleCat = null;
   if (gl && shader(gl)) {
     const video = document.createElement('video');
     video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'none';
@@ -65,7 +68,7 @@ export function createMe(host) {
     const sync = () => {
       const on = seen && !document.hidden && getComputedStyle(host).visibility !== 'hidden';
       // the footage is only fetched once the visitor heads his way, so the first screen stays light
-      if (!video.src && (on || scrollY > 60)) { video.preload = 'auto'; video.src = `img/me.mp4${V}`; }
+      if (!video.src && (on || scrollY > 60)) { video.preload = 'auto'; video.src = `${reels[reel]}${V}`; }
       if (on && video.paused) video.play().then(() => { raf ||= requestAnimationFrame(draw); }).catch(() => {});
       else if (!on && !video.paused) video.pause();
     };
@@ -74,6 +77,18 @@ export function createMe(host) {
     addEventListener('scroll', sync, {passive: true});
     setInterval(sync, 700);            // the side panel fades in and out without telling us
     addEventListener('pointerdown', sync, {passive: true});   // phones in low-power mode need a touch first
+
+    // swap the reel without losing the shader: pause, point at the other file, pick up where sync() left off
+    toggleCat = on => {
+      const next = on ? 'cat' : 'me';
+      if (next === reel) return;
+      reel = next;
+      const wasPlaying = !video.paused;
+      video.pause(); video.removeAttribute('src'); video.load();
+      drawn = -1; host.classList.remove('ready');
+      video.preload = 'auto'; video.src = `${reels[reel]}${V}`;
+      if (wasPlaying) video.play().then(() => { raf ||= requestAnimationFrame(draw); }).catch(() => {});
+    };
   }
 
   return {
@@ -81,6 +96,7 @@ export function createMe(host) {
       if (name === section) return;
       section = name;
       if (!busy) speak(lines[name] || lines.start);
-    }
+    },
+    toggleCat(on) { toggleCat?.(on); }
   };
 }

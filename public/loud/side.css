@@ -38,6 +38,12 @@
     .stat .cap-lines{font-size:15px}
   }
   .stat .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+  /* a small toggle that sits over his arm, so the cat is one click away */
+  .catmode{position:absolute;z-index:3;right:10px;bottom:72px;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card,var(--bg));font-size:12px;font-weight:700;letter-spacing:.02em;white-space:nowrap;pointer-events:auto;transition:translate .25s var(--ease),border-color .3s,background .3s,color .3s}
+  .catmode b{font-size:15px;line-height:1;font-style:normal}
+  .catmode:hover{translate:0 -2px;border-color:var(--bone)}
+  .catmode[aria-pressed="true"]{background:var(--hot);border-color:var(--hot);color:#0b0b0c}
 }
 @media (min-width:1001px) and (max-height:660px){.stat .num{font-size:40px}.cap-lines{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.aura *,.reel-d>span,.stat *{animation:none!important;transition:none!important}}

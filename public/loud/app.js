@@ -1,5 +1,5 @@
-import {createMe} from './me.js?v=67';
-import {createSide} from './side.js?v=67';
+import {createMe} from './me.js?v=68';
+import {createSide} from './side.js?v=68';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -156,6 +156,17 @@ requestAnimationFrame(function loop(now) {
   if (hud.textContent !== readout) hud.textContent = readout;
   requestAnimationFrame(loop);
 });
+
+// cat toggle: swap his looping reel for the one where the cat's in his arms
+const catBtn = $('.catmode');
+if (catBtn) {
+  catBtn.addEventListener('click', () => {
+    const on = catBtn.getAttribute('aria-pressed') !== 'true';
+    catBtn.setAttribute('aria-pressed', String(on));
+    catBtn.querySelector('span').textContent = on ? 'Back to Rohit' : 'See the cat';
+    mascot.toggleCat(on);
+  });
+}
 
 let hide;
 addEventListener('click', async e => {
