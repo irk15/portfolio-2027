@@ -69,7 +69,7 @@ root.innerHTML = `
   <p class="jr-big" aria-hidden="true"></p>
   <i class="jr-burst" aria-hidden="true"></i>
   <canvas aria-hidden="true"></canvas>
-  <header class="jr-head"><h2>How I got here</h2><p>Drag to turn it. Run your cursor through the pixels. Tap a number to light up that part.</p></header>
+  <header class="jr-head"><h2>How I got here</h2><p>Drag to turn it. Run your cursor through the pixels. Tap a dot to light up that part.</p></header>
   <div class="jr-card" aria-live="polite"></div>
   <div class="jr-proof"></div>
   <div class="jr-note" hidden></div>
