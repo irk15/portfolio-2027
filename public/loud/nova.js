@@ -1,5 +1,5 @@
 // Colour, living background, category explorer, case studies, quick menu.
-import {projects} from './projects.js?v=66';
+import {projects} from './projects.js?v=67';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -17,7 +17,7 @@ const tiles = $$('.tile', grid);
 const groups = {'Branding & Packaging': ['Branding'], 'Web & UX': ['Web', 'UX'], 'Motion & Advertising': ['Motion', 'Advertising'], '3D, Games & Apps': ['3D & Code', 'Games', 'Apps & AI']};
 const cats = ['All', ...Object.keys(groups)];
 const within = (kind, group) => group === 'All' || groups[group].includes(kind);
-// a handful first, so the page stays short; the rest on request
+// under All, a handful first so the page stays short; a chosen category shows everything in it
 const more = document.createElement('button'), phone = matchMedia('(max-width:1000px)'), wide = matchMedia('(min-width:1301px)');
 more.type = 'button'; more.className = 'more';
 grid.after(more);
@@ -31,10 +31,11 @@ function show(cat, animate = true) {
   $$('button', filters).forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
   tiles.forEach(t => t.hidden = !within(t.dataset.cat, cat));
   const matching = tiles.filter(t => !t.hidden);
-  matching.forEach((t, i) => t.hidden = !all && i >= first());
+  const short = cat === 'All' && !all;
+  matching.forEach((t, i) => t.hidden = short && i >= first());
   const live = tiles.filter(t => !t.hidden);
-  more.hidden = matching.length <= first();
-  more.textContent = all ? 'Show fewer' : `View all ${matching.length} ${cat === 'All' ? '' : cat + ' '}projects`;
+  more.hidden = cat !== 'All' || matching.length <= first();
+  more.textContent = all ? 'Show fewer' : `View all ${matching.length} projects`;
   more.setAttribute('aria-expanded', all);
   // rows of two wide cards alternate with rows of three; a lone leftover goes wide
   live.forEach((t, i) => t.classList.toggle('wide', i % 5 < 2 || (i === live.length - 1 && i % 5 === 2)));
