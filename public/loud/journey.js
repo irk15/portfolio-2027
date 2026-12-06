@@ -145,9 +145,7 @@ let visible = false, then = 0;
 new IntersectionObserver(es => { visible = es.at(-1).intersectionRatio > .5; }, {threshold: [0, .5, .8]}).observe(root);
 setInterval(() => {
   const now = performance.now(), dt = Math.min(.5, (now - then) / 1000); then = now;
-  // on a phone the chapters now flow to whatever length they need, so an
-  // untouched auto-advance would shift the page under a reader's thumb mid-read
-  if (!auto || !visible || !scene || document.hidden || narrow.matches || card.dataset.held || proof.dataset.held || document.querySelector('dialog[open]')) return;
+  if (!auto || !visible || !scene || document.hidden || card.dataset.held || proof.dataset.held || document.querySelector('dialog[open]')) return;
   clock += dt;
   tabs[at].style.setProperty('--p', Math.min(1, clock / HOLD));
   if (clock >= HOLD) {
