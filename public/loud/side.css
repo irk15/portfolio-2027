@@ -22,7 +22,7 @@
   /* the figure now takes the whole slot; the count sits over his lower-left corner,
      lifted off the picture by its own soft scrim so it stays legible either way */
   .stat{display:flex;position:absolute;z-index:2;left:-4px;right:auto;bottom:4px;top:auto;height:auto;max-width:72%;margin:0;align-items:flex-end;gap:10px;line-height:1.25;padding:14px 16px 10px 20px;pointer-events:none}
-  .stat::after{content:"";position:absolute;z-index:-1;inset:-10% -14% -10% -18%;background:radial-gradient(ellipse at 20% 85%,rgba(0,0,0,.72) 0%,rgba(0,0,0,.4) 48%,transparent 78%)}
+  .stat::after{content:"";position:absolute;z-index:-1;inset:-10% -14% -10% -18%;background:radial-gradient(ellipse at 20% 85%,color-mix(in srgb,var(--bg) 82%,transparent) 0%,color-mix(in srgb,var(--bg) 52%,transparent) 48%,transparent 78%)}
   .stat .num{display:flex;font:900 clamp(32px,min(3.4vw,5.6vh),54px)/1 L,Impact,sans-serif;color:var(--bone)}
   .reel-d{display:block;height:1em;overflow:hidden}
   .reel-d>span{display:block;translate:0 0;transition:translate .9s cubic-bezier(.2,.9,.2,1)}
