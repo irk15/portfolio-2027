@@ -1,8 +1,8 @@
 // "How I got here": one cloud of pixels that rearranges itself into each place on Rohit's journey.
 // Facts come from his résumé and project pages. three.js and the map load only when the section is near.
-import {projects} from './projects.js?v=76';
+import {projects} from './projects.js?v=77';
 
-const V = '?v=76';
+const V = '?v=77';
 // `shape` picks the pixel scene built for that milestone
 const stops = [
   {shape: 0, tab: 'Design school', year: '2015', when: '2015 – 2019', where: 'Ahmedabad, India', title: 'Learning to see', big: '2015',
@@ -166,21 +166,35 @@ root.addEventListener('pointerdown', e => { if (e.target.closest('canvas,.jr-car
       if (i !== at) go(i, true);
     }
   });
-  // scrolling over the timeline walks through the chapters; anywhere else the page scrolls as normal
-  let lastStep = 0, acc = 0;
+  // scrolling over the timeline glides through the chapters; anywhere else the page scrolls as normal
+  const navEl = $('.jr-nav'), last = stops.length - 1;
+  let pos = 0, cur = 0, raf = 0, idle = 0;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const paint = () => {
+    navEl.classList.add('sm');
+    tabs.forEach((t, k) => { const bar = t.firstElementChild; bar.style.setProperty('--f', clamp(cur - k + 1, 0, 1)); bar.style.setProperty('--o', k < Math.round(cur) ? .45 : 1); });
+  };
+  const tick = () => {
+    cur += (pos - cur) * .14;
+    if (Math.abs(pos - cur) < .002) cur = pos;
+    paint();
+    const r = Math.round(cur);
+    if (r !== at) go(r, true);
+    if (cur !== pos || idle) raf = requestAnimationFrame(tick);
+    else { raf = 0; navEl.classList.remove('sm'); }
+  };
   root.addEventListener('wheel', e => {
     if (e.ctrlKey || !inZone(e)) return;
     const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     if (!d) return;
-    const dir = d > 0 ? 1 : -1, to = at + dir;
-    if (to < 0 || to >= stops.length) { acc = 0; return; }   // at either end: let the page carry on
+    if (!raf && !idle) pos = cur = at;
+    if ((pos <= 0 && d < 0) || (pos >= last && d > 0)) return;   // at either end: let the page carry on
     e.preventDefault();
-    const now = performance.now();
-    acc += d;
-    if (now - lastStep < 480 || Math.abs(acc) < 30) return;
-    lastStep = now; acc = 0;
-    go(to, true);
-    chip.classList.remove('hop'); void chip.offsetWidth; chip.classList.add('hop');
+    auto = false;
+    pos = clamp(pos + d * .006, 0, last);
+    clearTimeout(idle);
+    idle = setTimeout(() => { idle = 0; pos = Math.round(pos); if (!raf) raf = requestAnimationFrame(tick); }, 170);
+    if (!raf) raf = requestAnimationFrame(tick);
   }, {passive: false});
   root.addEventListener('pointerleave', () => { if (!dragging) root.classList.remove('scrub'); });
   root.addEventListener('pointerdown', e => {
