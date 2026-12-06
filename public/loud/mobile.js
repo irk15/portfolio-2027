@@ -3,21 +3,9 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const narrow = matchMedia('(max-width:1000px)');
 
 // one figure, two homes
-const me = $('.pixel'), catBtn = $('.catmode');
+const me = $('.pixel');
 // phones: he shows up in About, after the first scroll. Desktop: a free layer that rises into the side panel (hero.js).
-// the cat toggle travels with him: it must share his stacking context (a sibling of <body>) or his
-// higher z-index (he's drawn on top as he flies in) would silently swallow its clicks.
-const place = () => {
-  me.classList.toggle('travel', !narrow.matches);
-  if (narrow.matches) {
-    me.removeAttribute('style');
-    $('.me-home').append(me);
-    if (catBtn) { catBtn.removeAttribute('style'); $('.me-home').append(catBtn); }
-  } else {
-    document.body.append(me);
-    if (catBtn) document.body.append(catBtn);
-  }
-};
+const place = () => { me.classList.toggle('travel', !narrow.matches); if (narrow.matches) { me.removeAttribute('style'); $('.me-home').append(me); } else document.body.append(me); };
 narrow.addEventListener('change', place); place();
 
 // tab bar
