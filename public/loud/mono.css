@@ -68,7 +68,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(
 .dockname b{font:inherit}
 .bar .tag{display:flex;align-items:center;gap:12px}
 .bar .tag .rk{--rk:34px}
-.bar .tag span:last-child{display:block}
+.bar .tag span{display:block}
+.bar .tag .where{margin-left:16px;padding-left:28px;border-left:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.bar .tag .where b{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+@media (max-width:1000px){.bar .tag .where{display:none}}
 /* tall screens have room for the menu in one column, closing the gap above him */
 @media (min-height:880px) and (min-width:1001px){.dock nav{grid-template-columns:1fr;gap:6px!important}}
 @media (max-height:800px) and (min-width:1001px){.dock>p,.dock .socials{display:none}.pixel .say{font-size:15px}}
