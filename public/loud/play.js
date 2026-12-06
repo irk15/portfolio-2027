@@ -1,5 +1,5 @@
 // The first screen: four words that each behave like the thing they name, and can be grabbed.
-import {GLYPHS, CAP} from './glyphs.js?v=80';
+import {GLYPHS, CAP} from './glyphs.js?v=81';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -306,6 +306,6 @@ let then = performance.now();
 requestAnimationFrame(function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min((now - then) / 1000, .033); then = now;
-  if (scrollY > hero.offsetHeight || document.querySelector('dialog[open]')) return;
+  if (!play.offsetParent || scrollY > hero.offsetHeight || document.querySelector('dialog[open]')) return;
   design(dt, now); code(dt, now); animate(dt, now); solid(dt, now);
 });

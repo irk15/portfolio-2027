@@ -1,7 +1,7 @@
 // Mobile-only hero (concept B): role word reel + the morphing 3D particle stage.
 const narrow = matchMedia('(max-width:1000px)');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const V = '?v=1';
+const V = '?v=81';
 
 if (narrow.matches) {
   const reel = document.querySelector('.reel-in');
