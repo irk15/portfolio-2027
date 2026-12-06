@@ -1,13 +1,17 @@
-// Live radio: real stations streaming right now (pop hits and movie soundtracks).
-// Silent until asked. Stations come from the free Radio Browser directory
-// (radio-browser.info); if it can't be reached, a short built-in list is used.
+// Live radio: real stations streaming right now (pop hits, movie soundtracks,
+// and retro Bollywood from India). Silent until asked. Stations come from the
+// free Radio Browser directory (radio-browser.info); if it can't be reached,
+// a short built-in list is used.
 const MIRRORS = ['de1', 'nl1', 'at1', 'fi1', 'de2'].map(h => `https://${h}.api.radio-browser.info`);
 const SEARCHES = [
+  {name: 'retro bollywood', countrycode: 'IN'},
   {tag: 'soundtrack'},
+  {tag: 'bollywood', countrycode: 'IN'},
   {tag: 'top 40', countrycode: 'US'},
   {tag: 'top 40', countrycode: 'CA'},
   {tag: 'hits', language: 'english'},
-  {tag: 'movies'}
+  {tag: 'movies'},
+  {name: 'purane gaane', countrycode: 'IN'}
 ];
 // Last-resort stations if the directory is down.
 const FALLBACK = [
