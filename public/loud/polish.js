@@ -36,8 +36,8 @@ if (!calm && !seen && !location.hash) {
   setTimeout(done, 1200);
 }
 
-const clock = $('.clock');
-const time = () => clock.textContent = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Toronto', hour: '2-digit', minute: '2-digit', hour12: false}).format(new Date());
+const clocks = $$('.clock,.clock2');
+const time = () => { const t = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Toronto', hour: '2-digit', minute: '2-digit', hour12: false}).format(new Date()); clocks.forEach(c => c.textContent = t); };
 time(); setInterval(time, 15000);
 
 add('div', 'grain');
