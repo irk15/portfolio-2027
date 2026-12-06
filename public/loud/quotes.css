@@ -40,12 +40,13 @@
   .kwall figure:hover mark{background-size:100% 2px}
   .kwall figure.held{cursor:grabbing;scale:1.05;rotate:var(--sway,0deg);transition:translate 0s,rotate .2s,scale .2s,box-shadow .2s}
 }
-/* wide screens: one row, stepped */
-@media (min-width:1600px){
-  .kwall{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1500px;gap:18px;padding-bottom:36px}
-  .kwall figure{min-height:min(450px,52vh);gap:18px}
+/* desktop: one row, stepped -- regardless of zoom level, not just very wide windows */
+@media (min-width:1001px){
+  .kwall{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1500px;gap:clamp(12px,1.4vw,18px);padding-bottom:36px}
+  .kwall figure{min-height:min(450px,52vh);gap:14px;padding:clamp(16px,1.6vw,22px) clamp(18px,1.8vw,24px)}
   .kwall figure:nth-child(even){--drop:36px}
-  .kwall .big{font-size:clamp(34px,2.4vw,46px);margin-top:6px}
+  .kwall .big{font-size:clamp(22px,1.9vw,46px);margin-top:6px}
+  .kwall blockquote{font-size:clamp(12.5px,.95vw,15px)}
 }
 @media (min-width:1001px) and (max-width:1599px) and (max-height:800px){
   .words{gap:14px;padding-top:2vh;padding-bottom:1vh}
