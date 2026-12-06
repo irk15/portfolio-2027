@@ -23,12 +23,10 @@
 .dock .foot{display:flex;gap:8px;flex:none}.dock .foot .mail{flex:1;min-width:0;font-size:12px;padding:12px}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
-/* side panel spacing: let the extra room spread across the whole column, not just sit above the photo */
-.dock{gap:14px;justify-content:space-between}
-.dock nav{gap:9px 14px!important;margin-top:2px}
+/* side panel spacing */
+.dock{gap:14px}
+.dock nav{gap:8px!important}
 .dock nav a{line-height:1.2}
-.dock>p{margin-top:-2px}
-.dock .socials{margin-top:-2px}
 .fly a::after{bottom:-4px}
 .dock::before{content:"";position:absolute;left:-24px;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--line) 12% 88%,transparent)}
 .pixel .say{font-size:19px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:3px 14px 5px;min-height:0}
