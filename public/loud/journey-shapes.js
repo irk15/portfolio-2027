@@ -1,6 +1,6 @@
 // Where every pixel goes at each stop. Each shape returns N points (x, y, z) in a space about 4 units
 // across, its numbered parts (spots: [x, y, z, radius to light up, height of the number]), plus a "tone" per point: 0 quiet, 1 bright, 2 accent, 3 accent that travels (the flight path).
-import land from './land.js?v=78';
+import land from './land.js?v=79';
 
 let seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
