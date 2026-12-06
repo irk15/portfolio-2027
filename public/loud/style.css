@@ -29,8 +29,9 @@ nav a:hover,nav a.on,nav a.on i{color:var(--acid)}
 .dock.show{opacity:1;transform:none;pointer-events:auto}
 .dockname{font-size:clamp(26px,min(3.4vw,4.6vh),54px);white-space:nowrap}
 .dock p{font-size:clamp(11px,1.5vh,13px);line-height:1.5}
-.dock .dsub{opacity:.9}
-.dock .dtag{display:flex;align-items:center}
+.dock .dtop{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.dock .dsub{opacity:.9;font-size:clamp(15px,2vh,20px);line-height:1.45}
+.dock .dtag{display:flex;align-items:center;margin:0}
 .dock .dtag b{font-family:L,Impact,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(13px,1.7vh,16px);color:var(--bone);line-height:1.1}
 .dock .dtag b i{font-style:normal;color:var(--hot);margin:0 .32em;font-weight:700}
 .dock .dwhere{display:flex;align-items:center;gap:9px;padding-top:9px;border-top:1px solid var(--line)}
