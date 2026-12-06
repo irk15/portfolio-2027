@@ -18,7 +18,7 @@ export const projects = [
   "problem": "SpikeShields solves a frightening, sensitive problem with a tiny product. The site had to explain a colour-change test in seconds, feel trustworthy rather than alarming, convert on a phone in a dark bar, and look unmistakably Canadian.",
   "process": "Designed and hand-coded the storefront section by section in Shopify Liquid, HTML, CSS and JavaScript: product hero with pack builder and subscribe option, a sticky-scroll How It Works, Why SpikeShields cards, a product details accordion, a looping Customer Love carousel, FAQ, Bulk Orders and contact pages. Built a pink-to-lavender design system with glassmorphism and scroll reveals, then locked a separate mobile type scale and tuned performance for phones (no backdrop-filter on mobile, videos lazy-loaded on scroll, animations off on touch). Wired up GA4 and Google Search Console. On the creative side, directed GPT Image lifestyle and bundle shots (Starter, Venue, Event) with Canadian cues and animated the sticker reacting with Kling.",
   "outcome": "A live, conversion-focused Shopify store with a consistent brand system, fast mobile pages, analytics in place, and a reusable library of on-brand AI product imagery, built and maintained end to end by one person.",
-  "cover": "img/work/spikeshields-cover.webp?v=67",
+  "cover": "img/work/spikeshields-cover.webp?v=68",
   "gallery": [
    {
     "src": "img/work/spikeshields-1.webp",
@@ -145,7 +145,7 @@ export const projects = [
   "problem": "Push browser-native WebGL 2 performance without heavy frameworks or build bottlenecks while delivering both a tactile automotive customization studio and responsive arcade-sim driving physics.",
   "process": "Engineered modular ES-module systems for vehicle dynamics (tyre slip curves, weight transfer, downforce, slipstream), inverse-kinematics bike riders fitted to Ducati grips and pegs, custom paint finishes, lighting moods, and three racing tracks (Neon Downtown, Sunset Coast, Harbor Docks).",
   "outcome": "Shipped a zero-build Three.js experience supporting Race (up to 7 AI rivals), Time Trial ghosts, Drift Attack, and photo mode, live on GitHub Pages.",
-  "cover": "img/work/shot-apex.webp",
+  "cover": "img/work/hero-apex-garage.webp",
   "gallery": [],
   "links": [
    [
@@ -175,7 +175,7 @@ export const projects = [
   "problem": "Build an atmospheric, high-fps open-world neighborhood in the browser with expressive cel-shaded visuals, real traversal physics, and online room play.",
   "process": "Combined custom ink-outline cel shaders, rigged Mixamo characters with blended mocap/procedural poses, BIXI and vehicle driving physics, dynamic day/golden-hour/night lighting, and MQTT/peer-to-peer multiplayer.",
   "outcome": "Shipped an expansive multi-version 3D urban sandbox playable via keyboard, touch, or gamepad on GitHub Pages.",
-  "cover": "img/work/shot-plateau.webp",
+  "cover": "img/work/hero-plateau-montreal.webp",
   "gallery": [],
   "links": [
    [
@@ -297,7 +297,7 @@ export const projects = [
   "problem": "Bring the feel of 8-bit side-scrolling shooters into a modern, good-looking browser game that runs on desktop and phones without an install.",
   "process": "Built jungle storm, scorched canyon and frozen outpost levels, a helicopter boss, props, grenades, lives and difficulty tiers, plus co-op rooms with join codes, all split into clean modules (characters, levels, net, props).",
   "outcome": "A playable game live on GitHub Pages: share a link, start a room, play together.",
-  "cover": "img/work/gh-iron-jungle.webp",
+  "cover": "img/work/hero-iron-jungle.webp",
   "gallery": [],
   "links": [
    [
@@ -327,7 +327,7 @@ export const projects = [
   "problem": "Make quick, social games that feel physical and fair over the internet, straight from a link.",
   "process": "Wrote the physics and simulation, the networking layer with room codes, practice modes against bots, graphics quality settings and audio for both games.",
   "outcome": "Two multiplayer games live on GitHub Pages, playable with friends in seconds.",
-  "cover": "img/work/gh-bumper-brawl.webp",
+  "cover": "img/work/hero-arcade-multiplayer.webp",
   "gallery": [
    {
     "src": "img/work/gh-air-hockey.webp",
@@ -367,7 +367,7 @@ export const projects = [
   "problem": "Model a whole city that still runs smoothly in a browser tab and in a VR headset, without flicker or popping.",
   "process": "Rebuilt the real 55-degree street grid with district-styled buildings, Mount Royal, the Old Port, bridges and the REM, signalised traffic and pedestrians, seasons, weather and night lights. Added a Quest 3 mode with teleport, wrist menu and map tablet.",
   "outcome": "A living, explorable city on GitHub Pages, on desktop and in VR.",
-  "cover": "img/work/gh-montreal.webp",
+  "cover": "img/work/hero-montreal-island.webp",
   "gallery": [],
   "links": [
    [
@@ -396,7 +396,7 @@ export const projects = [
   "problem": "Combine a cinematic 3D world with a dense, readable strategy interface.",
   "process": "Built districts, income and influence systems, operations and objectives around a live 3D city, with a full HUD, minimap and radio.",
   "outcome": "A playable strategy experience, and the base for later Quest 3 and dashboard work.",
-  "cover": "img/work/gh-vice-city.webp",
+  "cover": "img/work/hero-vice-city.webp",
   "gallery": [],
   "links": [
    [
@@ -426,7 +426,7 @@ export const projects = [
   "problem": "Show how real estate can be sold as an experience instead of a photo gallery.",
   "process": "Designed the interior, lighting presets from sunrise to deep night, a guided tour mode and a skyline full of moving traffic, then built VR versions with room-by-room walking.",
   "outcome": "A real-estate demo used to pitch high-end Toronto property websites.",
-  "cover": "img/work/gh-skyline-penthouse.webp",
+  "cover": "img/work/hero-skyline-penthouse.webp",
   "gallery": [],
   "links": [
    [
@@ -456,7 +456,7 @@ export const projects = [
   "problem": "Bring illustration-level charm to real-time 3D, with characters, motion and light that reward a closer look.",
   "process": "Built Cala Rosa with nineteen moving townsfolk and three lighting moods, Harbour Atelier with a working lighthouse, Tiny Town with trams and people, and a red-brick residence with opening doors and day-to-dusk light.",
   "outcome": "Four interactive pieces live on GitHub Pages.",
-  "cover": "img/work/gh-cala-rosa.webp",
+  "cover": "img/work/hero-living-miniatures.webp",
   "gallery": [
    {
     "src": "img/work/gh-harbour.webp",
@@ -599,7 +599,7 @@ export const projects = [
   "problem": "People in a hard moment drop off when an app asks too many questions.",
   "process": "Designed short flows, calming voices and ambient sound, a 60-second reset, and a private, offline-first PWA with help always one tap away.",
   "outcome": "A live, installable app on GitHub Pages.",
-  "cover": "img/work/gh-inner-weather.webp",
+  "cover": "img/work/hero-lightly.webp",
   "gallery": [],
   "links": [
    [
@@ -628,7 +628,7 @@ export const projects = [
   "problem": "Exam practice material rarely sounds like the real test, and switching between apps to translate breaks focus.",
   "process": "Built exercise sections A and B, captioned audio, tap-to-translate lines, saved phrases and settings in an installable, offline-friendly app.",
   "outcome": "A daily study tool live on GitHub Pages.",
-  "cover": "img/work/gh-tef-oral.webp",
+  "cover": "img/work/hero-tef-oral-studio.webp",
   "gallery": [],
   "links": [
    [
