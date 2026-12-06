@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="contact.css?v=81">
 <link rel="stylesheet" href="quotes.css?v=81">
 <link rel="stylesheet" href="side.css?v=81">
+<link rel="stylesheet" href="pager.css?v=1">
 <link rel="stylesheet" href="mobile.css?v=81" media="(max-width:1000px)">
 <link rel="stylesheet" href="hero-b.css?v=3" media="(max-width:1000px)">
 <link rel="stylesheet" href="world.css?v=81">
@@ -40,6 +41,7 @@
 <script type="module" src="skills.js?v=81"></script>
 <script type="module" src="contact.js?v=81"></script>
 <script type="module" src="quotes.js?v=81"></script>
+<script type="module" src="pager.js?v=1"></script>
 </head>
 <body>
 <canvas id="aurora" aria-hidden="true"></canvas>
@@ -127,6 +129,8 @@
   <div class="under"><div class="socials"></div></div>
 </section>
 
+<div id="stage">
+<nav class="pg-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></nav>
 <section id="about" class="pad statement">
   <h2><span data-split>Pretty is easy.</span><em data-split>Useful is the job.</em></h2>
   <i class="stroke"></i>
@@ -241,6 +245,7 @@
   </div>
   <a class="hand up" href="#hello">back to top</a>
 </section>
+</div>
 </main>
 <button class="music fab" type="button"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Radio</span></button>
 <div id="toast" role="status" aria-live="polite"></div>

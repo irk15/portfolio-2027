@@ -119,10 +119,13 @@ let then = performance.now();
 requestAnimationFrame(function loop(now) {
   const dt = Math.min((now - then) / 1000, .05); then = now;
   const y = scrollY, vh = innerHeight;
+  // pager.js locks scroll at 0 once past the hero, so drive the menu-fly/dock math from
+  // "fully landed, not fading for contact" directly instead of from the (now frozen) scrollY
+  const locked = document.body.classList.contains('pg-live');
 
   // t: 0 at the top, 1 once the menu has landed. away: 1 when the contact screen takes over
-  const t = clamp(y / (hero.offsetHeight * .85));
-  const away = clamp((vh * .75 - contact.getBoundingClientRect().top) / (vh * .35));
+  const t = locked ? 1 : clamp(y / (hero.offsetHeight * .85));
+  const away = locked ? 0 : clamp((vh * .75 - contact.getBoundingClientRect().top) / (vh * .35));
   // clear the hero out of the menu's way
   const clearing = wide.matches ? 1 - clamp((t - .2) / .55) : 1;
   heroSide.forEach(el => { el.style.opacity = clearing; el.style.visibility = clearing ? '' : 'hidden'; });
@@ -147,7 +150,8 @@ requestAnimationFrame(function loop(now) {
 
   // nav state and corner readout
   let current = '';
-  for (const [id] of sections) if (document.getElementById(id).getBoundingClientRect().top < vh * .5) current = id;
+  if (locked) current = document.body.dataset.pgPage || '';
+  else for (const [id] of sections) if (document.getElementById(id).getBoundingClientRect().top < vh * .5) current = id;
   $$('nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + current));
   mascot.section(current || 'start');
   const pct = Math.round(y / Math.max(1, document.documentElement.scrollHeight - vh) * 100);

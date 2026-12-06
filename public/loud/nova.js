@@ -101,7 +101,7 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-case
 
 /* quick menu: Ctrl or Cmd + K */
 const pal = $('.palette'), input = $('input', pal), list = $('ul', pal);
-const jump = id => () => document.getElementById(id).scrollIntoView();
+const jump = id => () => { if (!window.__pagerGo?.(id)) document.getElementById(id).scrollIntoView(); };
 const actions = [
   ...[['About', 'about'], ['How I got here', 'journey'], ['Skills', 'skills'], ['Work', 'work'], ['Project index', 'projects'], ['Words', 'words'], ['Contact', 'contact']].map(([t, id]) => [t, 'Section', jump(id)]),
   ['Radio on / off', 'Action', () => $('.music').click()],

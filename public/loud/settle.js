@@ -1,7 +1,9 @@
-// each full-screen section settles dead centre in the window when scrolling stops, with a slow eased glide
+// the hero settles dead centre in the window when scrolling stops, with a slow eased glide.
+// everything after it (about onward) is owned by pager.js now, which locks the scroll and
+// swaps sections itself, so this no longer needs to watch for them.
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const narrow = matchMedia('(max-width:1000px)');
-const ids = ['hello', 'about', 'journey', 'skills', 'words'];
+const ids = ['hello'];
 const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
 let quiet = 0, busy = false, raf = 0;
 
