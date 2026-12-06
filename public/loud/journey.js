@@ -1,8 +1,8 @@
 // "How I got here": one cloud of pixels that rearranges itself into each place on Rohit's journey.
 // Facts come from his résumé and project pages. three.js and the map load only when the section is near.
-import {projects} from './projects.js?v=77';
+import {projects} from './projects.js?v=78';
 
-const V = '?v=77';
+const V = '?v=78';
 // `shape` picks the pixel scene built for that milestone
 const stops = [
   {shape: 0, tab: 'Design school', year: '2015', when: '2015 – 2019', where: 'Ahmedabad, India', title: 'Learning to see', big: '2015',
@@ -209,6 +209,23 @@ root.addEventListener('pointerdown', e => { if (e.target.closest('canvas,.jr-car
 }
 write();
 tabs[0].setAttribute('aria-current', 'step');
+
+// when the section is nearly on screen and scrolling stops, settle it dead centre in the window
+if (!calm) {
+  let quiet = 0, busy = false;
+  const settle = () => {
+    if (narrow.matches || busy || document.querySelector('dialog[open]') || root.matches(':focus-within') && document.activeElement?.matches('input,textarea')) return;
+    const r = root.getBoundingClientRect(), vh = innerHeight;
+    const shown = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    if (shown < Math.min(r.height, vh) * .6) return;           // mostly elsewhere: leave the visitor alone
+    const off = r.top + r.height / 2 - vh / 2;                 // how far its centre is from the window's centre
+    if (Math.abs(off) < 3) return;
+    busy = true;
+    scrollBy({top: off, behavior: 'smooth'});
+    setTimeout(() => { busy = false; }, 900);
+  };
+  addEventListener('scroll', () => { clearTimeout(quiet); quiet = setTimeout(settle, 140); }, {passive: true});
+}
 
 // plays by itself while it is on screen, until the visitor takes over
 let visible = false, then = 0;
