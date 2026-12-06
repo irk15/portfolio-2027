@@ -16,17 +16,14 @@ function measure() {
   const r = slot.getBoundingClientRect();
   dock.style.translate = was;
   const fw = r.width + 50;
-  // the number-and-caption above his head needs a minimum amount of room; when the window
-  // is short, shrink him (instead of the fixed 10% cut) just enough to keep that room clear
-  const MIN_ROOM = 70;
-  const h0 = Math.min(r.height, fw * 1.19) * .9;                    // the usual, generous size
+  // the count now rides low, over his feet, so he no longer needs room kept clear
+  // above his head for a caption -- only the halo's own overshoot still needs it
+  const HALO_ROOM = 18;
+  const h0 = Math.min(r.height, fw * 1.19) * .97;                   // the usual, generous size
   const ringExtra = .53 * h0 * RATIO - .27 * h0;                    // space the halo pokes above him
-  const h = Math.max(h0 * .55, Math.min(h0, r.height - MIN_ROOM - ringExtra - 6));
+  const h = Math.max(h0 * .75, Math.min(h0, r.height - HALO_ROOM - ringExtra));
   home = {x: r.left - 20 + (fw - h * RATIO) / 2, y: r.bottom - h};
   me.style.width = `${h * RATIO}px`; me.style.height = `${h}px`;
-  // what is left above the halo around his head belongs to the rolling figure
-  const room = r.height - h - (.53 * h * RATIO - .27 * h) - 6;
-  slot.style.setProperty('--room', `${Math.max(MIN_ROOM, room)}px`);
 }
 addEventListener('resize', measure);
 wide.addEventListener('change', () => requestAnimationFrame(measure));
