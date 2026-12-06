@@ -18,7 +18,7 @@ function measure() {
   const fw = r.width + 50;
   // the number-and-caption above his head needs a minimum amount of room; when the window
   // is short, shrink him (instead of the fixed 10% cut) just enough to keep that room clear
-  const MIN_ROOM = 92;
+  const MIN_ROOM = 70;
   const h0 = Math.min(r.height, fw * 1.19) * .9;                    // the usual, generous size
   const ringExtra = .53 * h0 * RATIO - .27 * h0;                    // space the halo pokes above him
   const h = Math.max(h0 * .55, Math.min(h0, r.height - MIN_ROOM - ringExtra - 6));
