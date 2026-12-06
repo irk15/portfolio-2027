@@ -1,0 +1,33 @@
+/* Mobile-only hero, concept B: work leads, then the pitch. Desktop is untouched.
+   (.heroB's default display:none lives in hero.css, which always loads --
+   this file is itself gated to max-width:1000px via its <link media>.) */
+@media (max-width:1000px){
+  .hero{height:auto;min-height:0;padding:76px 0 28px;overflow:visible;display:flex;flex-direction:column;gap:22px}
+  .hero .play,.hero .strip{display:none}
+  .heroB{display:flex;flex-direction:column;gap:14px}
+
+  .bdeck{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:0 calc(var(--edge)*-1);padding:0 var(--edge);scrollbar-width:none}
+  .bdeck::-webkit-scrollbar{display:none}
+  .bcard{position:relative;flex:none;width:76%;max-width:300px;aspect-ratio:4/5;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:var(--card)}
+  .bcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .bcard::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 55%)}
+  .bcard .btag{position:relative;z-index:1;display:block;margin:12px 0 0 14px;font:600 10px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:.85}
+  .bcard b{position:absolute;z-index:1;left:14px;bottom:12px;right:14px;font:700 15px/1.2 T,system-ui,sans-serif;color:#fff}
+
+  .bdots{display:flex;justify-content:center;gap:6px}
+  .bdots i{width:5px;height:5px;border-radius:50%;background:var(--line);transition:background .25s,width .25s}
+  .bdots i.on{background:var(--hot);width:14px;border-radius:3px}
+
+  .bcontent{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:4px var(--edge) 0}
+  .beyebrow{margin:0;color:var(--mute);font:600 11px system-ui;letter-spacing:.1em;text-transform:uppercase}
+  .hero h1.blead{margin:0;font-size:30px;line-height:1.08;white-space:normal;text-shadow:none}
+  .hero h1.blead>*{display:inline}
+  .brole{color:var(--hot)}
+  .breel{display:inline-block;height:1em;overflow:hidden;vertical-align:top;text-align:left}
+  .reel-in{display:block;translate:0 0;transition:translate .5s cubic-bezier(.2,.9,.2,1)}
+  .breel b{display:block;height:1em;line-height:1;font:inherit;color:inherit}
+  .bsub{margin:0;max-width:34ch;color:var(--mute);font:400 14.5px/1.5 T,system-ui,sans-serif}
+  .bcontent .acts{display:flex;gap:10px;width:100%;max-width:380px;margin-top:4px}
+  .bcontent .acts a{flex:1;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.breel b{transition:none}}
