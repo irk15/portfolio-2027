@@ -1,8 +1,8 @@
 // "How I got here": one cloud of pixels that rearranges itself into each place on Rohit's journey.
 // Facts come from his résumé and project pages. three.js and the map load only when the section is near.
-import {projects} from './projects.js?v=74';
+import {projects} from './projects.js?v=75';
 
-const V = '?v=74';
+const V = '?v=75';
 // `shape` picks the pixel scene built for that milestone
 const stops = [
   {shape: 0, tab: 'Design school', year: '2015', when: '2015 – 2019', where: 'Ahmedabad, India', title: 'Learning to see', big: '2015',
@@ -73,6 +73,7 @@ root.innerHTML = `
   <div class="jr-card" aria-live="polite"></div>
   <div class="jr-proof"></div>
   <div class="jr-note" hidden></div>
+  <span class="jr-drag" aria-hidden="true"><i>&larr;</i>Drag<i>&rarr;</i></span>
   <div class="jr-nav">
     <button type="button" class="jr-arrow" data-step="-1" aria-label="Previous milestone">&larr;</button>
     <ol>${stops.map((s, i) => `<li><button type="button" data-go="${i}"><i></i><strong>${s.year}</strong><b>${s.tab}</b><small>${s.when}</small></button></li>`).join('')}</ol>
@@ -137,6 +138,45 @@ root.addEventListener('keydown', e => {
 });
 for (const el of [card, note, proof]) { el.addEventListener('pointerenter', () => el.dataset.held = 1); el.addEventListener('pointerleave', () => delete el.dataset.held); }
 root.addEventListener('pointerdown', e => { if (e.target.closest('canvas,.jr-card,.jr-proof,.jr-spot')) auto = false; });
+// near the timeline the cursor turns into a "Drag" chip: press and slide along the bar to move between chapters
+{
+  const chip = $('.jr-drag'), strip = $('.jr-nav ol');
+  let dragging = false, moved = false, x0 = 0;
+  const inZone = e => {
+    if (e.pointerType === 'touch' || narrow.matches) return false;
+    const r = strip.getBoundingClientRect();
+    return e.clientX >= r.left - 8 && e.clientX <= r.right + 8 && e.clientY >= r.top - 30 && e.clientY <= r.bottom + 6;
+  };
+  const nearest = x => {
+    let best = 0, gap = 1e9;
+    tabs.forEach((t, i) => { const r = t.getBoundingClientRect(), d = Math.abs(x - (r.left + r.width / 2)); if (d < gap) { gap = d; best = i; } });
+    return best;
+  };
+  const park = e => {
+    const r = root.getBoundingClientRect();
+    chip.style.transform = `translate(${e.clientX - r.left}px,${e.clientY - r.top}px) translate(-50%,-50%)`;
+  };
+  root.addEventListener('pointermove', e => {
+    const on = dragging || inZone(e);
+    root.classList.toggle('scrub', on);
+    if (on) park(e);
+    if (dragging) {
+      if (Math.abs(e.clientX - x0) > 4) moved = true;
+      const i = nearest(e.clientX);
+      if (i !== at) go(i, true);
+    }
+  });
+  root.addEventListener('pointerleave', () => { if (!dragging) root.classList.remove('scrub'); });
+  root.addEventListener('pointerdown', e => {
+    if (e.button || !inZone(e) || e.target.closest('.jr-arrow')) return;
+    e.stopPropagation(); e.preventDefault();
+    dragging = true; moved = false; x0 = e.clientX; root.classList.add('grab');
+    root.setPointerCapture?.(e.pointerId);
+    go(nearest(e.clientX), true);
+  }, true);
+  const end = () => { dragging = false; root.classList.remove('grab'); };
+  root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+}
 write();
 tabs[0].setAttribute('aria-current', 'step');
 

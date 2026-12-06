@@ -164,3 +164,13 @@
 
 /* no markers or project labels over the timeline drawings */
 .jr-spot{display:none!important}
+
+/* taller stage on a wide screen so the chapter and the drawing can breathe */
+@media (min-width:1001px){#journey{height:max(114svh,900px)}}
+/* drag chip that replaces the cursor beside the timeline */
+.jr-drag{position:absolute;left:0;top:0;z-index:6;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:var(--hot);color:#0b0b0c;font:800 12.5px/1 system-ui;letter-spacing:.02em;pointer-events:none;opacity:0;scale:.6;transition:opacity .2s,scale .3s cubic-bezier(.34,1.8,.5,1);box-shadow:0 10px 26px -8px #0008;will-change:transform}
+.jr-drag i{font-style:normal;font-size:14px}
+#journey.scrub .jr-drag{opacity:1;scale:1}
+#journey.grab .jr-drag{scale:.9}
+#journey.scrub,#journey.scrub *{cursor:none!important}
+@media (max-width:1000px){.jr-drag{display:none}}
