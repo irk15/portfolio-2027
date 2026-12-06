@@ -24,8 +24,8 @@
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
 /* side panel spacing */
-.dock{gap:14px}
-.dock nav{gap:8px!important}
+.dock{gap:clamp(10px,1.8vh,16px)}
+.dock nav{gap:clamp(8px,1.6vh,12px) 16px!important}
 .dock nav a{line-height:1.2}
 .fly a::after{bottom:-4px}
 .dock::before{content:"";position:absolute;left:-24px;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--line) 12% 88%,transparent)}

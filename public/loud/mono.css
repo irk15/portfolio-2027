@@ -55,8 +55,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(
 .pixel.colour .figure{filter:none}
 
 /* a tighter panel head leaves the height to the figure */
-.dock{gap:10px}
-.dock nav{display:grid!important;grid-template-columns:1fr 1fr;gap:6px 10px!important}
+.dock{gap:clamp(8px,1.8vh,16px)}
+.dock nav{display:grid!important;grid-template-columns:1fr 1fr;gap:clamp(8px,1.6vh,14px) 16px!important}
 .dock .foot{flex-wrap:nowrap}
 .dock .foot .mail{flex:1 1 0;min-width:0;font-size:11px;padding:10px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dock .foot .music.round,.dock .foot .theme.round{flex:0 0 38px;width:38px}
@@ -73,8 +73,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(
 .bar .tag .where b{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 @media (max-width:1000px){.bar .tag .where{display:none}}
 /* tall screens have room for the menu in one column, closing the gap above him */
-@media (min-height:880px) and (min-width:1001px){.dock nav{grid-template-columns:1fr;gap:6px!important}}
-@media (max-height:800px) and (min-width:1001px){.dock>p,.dock .socials{display:none}.pixel .say{font-size:15px}}
+@media (min-width:1001px) and (max-height:800px){.pixel .say{font-size:15px}}
 @media (min-width:1001px){.tabs,.reach,.more,.me-home,.intro,.what{display:none!important}}
 
 /* he is never frozen: breathing and a slow shift of weight, on top of the footage, at screen frame rate */

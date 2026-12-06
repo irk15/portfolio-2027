@@ -25,12 +25,12 @@ nav{display:flex;gap:6px 26px;flex-wrap:wrap}
 nav a{font-size:21px}
 nav a i{font-style:normal;font-size:13px;color:var(--mute);margin-right:6px}
 nav a:hover,nav a.on,nav a.on i{color:var(--acid)}
-.dock{position:fixed;translate:0 0;top:34px;right:30px;bottom:24px;width:calc(var(--side) - 50px);z-index:20;display:flex;flex-direction:column;gap:18px;opacity:0;transform:translateX(40px);pointer-events:none;transition:.5s var(--ease)}
+.dock{position:fixed;translate:0 0;top:34px;right:30px;bottom:24px;width:calc(var(--side) - 50px);z-index:20;display:flex;flex-direction:column;gap:clamp(10px,2vh,18px);opacity:0;transform:translateX(40px);pointer-events:none;transition:.5s var(--ease)}
 .dock.show{opacity:1;transform:none;pointer-events:auto}
-.dockname{font-size:clamp(34px,3.4vw,54px);white-space:nowrap}
-.dock p{font-size:13px;line-height:1.5}
+.dockname{font-size:clamp(26px,min(3.4vw,4.6vh),54px);white-space:nowrap}
+.dock p{font-size:clamp(11px,1.5vh,13px);line-height:1.5}
 .dock nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.dock nav a{font-size:19px}
+.dock nav a{font-size:clamp(15px,2vh,19px)}
 .dock figure{flex:1;min-height:0;overflow:hidden}
 .dock figure img,.face img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.15)}
 .socials{display:flex;gap:6px 14px;flex-wrap:wrap}
@@ -122,7 +122,7 @@ h3 i{font-style:normal;font-size:.4em;color:var(--acid);margin-right:.5em}
   .track a{width:80vw}
   .drag{left:22px}.up{right:22px}
 }
-@media (max-height:700px) and (min-width:1001px){.dock{gap:10px}.dock figure{display:none}.dock .mail{margin-top:auto}}
+@media (max-height:700px) and (min-width:1001px){.dock .mail{margin-top:auto}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
 /* menu that travels from the top bar into the side panel */
@@ -170,5 +170,5 @@ h3 i{font-style:normal;font-size:.4em;color:var(--acid);margin-right:.5em}
 @keyframes hop{35%{transform:translateY(-16px) scale(1.03)}70%{transform:translateY(2px)}}
 .hop .sparks text{animation:spark .9s ease-out}
 @keyframes spark{0%{opacity:0;transform:translateY(14px)}30%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
-@media (max-height:600px) and (min-width:1001px){.pixel .say{display:none}.dock p{display:none}}
+@media (max-height:560px) and (min-width:1001px){.pixel .say{display:none}}
 @media (prefers-reduced-motion:reduce){.pixel *,.pixel{animation:none!important}}
