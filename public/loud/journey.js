@@ -1,8 +1,8 @@
 // "How I got here": one cloud of pixels that rearranges itself into each place on Rohit's journey.
 // Facts come from his résumé and project pages. three.js and the map load only when the section is near.
-import {projects} from './projects.js?v=79';
+import {projects} from './projects.js?v=80';
 
-const V = '?v=79';
+const V = '?v=80';
 // `shape` picks the pixel scene built for that milestone
 const stops = [
   {shape: 0, tab: 'Design school', year: '2015', when: '2015 – 2019', where: 'Ahmedabad, India', title: 'Learning to see', big: '2015',
@@ -209,33 +209,6 @@ root.addEventListener('pointerdown', e => { if (e.target.closest('canvas,.jr-car
 }
 write();
 tabs[0].setAttribute('aria-current', 'step');
-
-// when the section is nearly on screen and scrolling stops, settle it dead centre in the window
-if (!calm) {
-  let quiet = 0, busy = false;
-  const settle = () => {
-    if (narrow.matches || busy || document.querySelector('dialog[open]') || root.matches(':focus-within') && document.activeElement?.matches('input,textarea')) return;
-    const r = root.getBoundingClientRect(), vh = innerHeight;
-    const shown = Math.min(r.bottom, vh) - Math.max(r.top, 0);
-    if (shown < Math.min(r.height, vh) * .6) return;           // mostly elsewhere: leave the visitor alone
-    const off = r.top + r.height / 2 - vh / 2;                 // how far its centre is from the window's centre
-    if (Math.abs(off) < 3) return;
-    busy = true;
-    // a slow, eased glide of our own: the browser's built-in smooth scroll is too quick to read as an animation
-    const from = scrollY, dist = off, ms = Math.min(1500, 800 + Math.abs(dist) * 1.4), t0 = performance.now();
-    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // easeInOutCubic
-    const stop = () => { cancelAnimationFrame(raf); busy = false; removeEventListener('wheel', stop); removeEventListener('touchstart', stop); removeEventListener('keydown', stop); removeEventListener('pointerdown', stop); };
-    const step = now => {
-      const t = Math.min(1, (now - t0) / ms);
-      scrollTo({top: from + dist * ease(t), behavior: 'instant'});
-      if (t < 1) raf = requestAnimationFrame(step);
-      else setTimeout(stop, 120);
-    };
-    let raf = requestAnimationFrame(step);
-    addEventListener('wheel', stop, {passive: true}); addEventListener('touchstart', stop, {passive: true}); addEventListener('keydown', stop); addEventListener('pointerdown', stop);
-  };
-  addEventListener('scroll', () => { clearTimeout(quiet); quiet = setTimeout(settle, 140); }, {passive: true});
-}
 
 // plays by itself while it is on screen, until the visitor takes over
 let visible = false, then = 0;
