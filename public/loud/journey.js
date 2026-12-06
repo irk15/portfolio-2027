@@ -1,8 +1,8 @@
 // "How I got here": one cloud of pixels that rearranges itself into each place on Rohit's journey.
 // Facts come from his résumé and project pages. three.js and the map load only when the section is near.
-import {projects} from './projects.js?v=75';
+import {projects} from './projects.js?v=76';
 
-const V = '?v=75';
+const V = '?v=76';
 // `shape` picks the pixel scene built for that milestone
 const stops = [
   {shape: 0, tab: 'Design school', year: '2015', when: '2015 – 2019', where: 'Ahmedabad, India', title: 'Learning to see', big: '2015',
@@ -73,7 +73,7 @@ root.innerHTML = `
   <div class="jr-card" aria-live="polite"></div>
   <div class="jr-proof"></div>
   <div class="jr-note" hidden></div>
-  <span class="jr-drag" aria-hidden="true"><i>&larr;</i>Drag<i>&rarr;</i></span>
+  <span class="jr-drag" aria-hidden="true"><svg viewBox="0 0 16 24" width="14" height="21"><rect x="1.5" y="1.5" width="13" height="21" rx="6.5" fill="none" stroke="currentColor" stroke-width="2"/><rect class="wh" x="6.8" y="5" width="2.4" height="5" rx="1.2" fill="currentColor"/></svg><b>Scroll me!</b></span>
   <div class="jr-nav">
     <button type="button" class="jr-arrow" data-step="-1" aria-label="Previous milestone">&larr;</button>
     <ol>${stops.map((s, i) => `<li><button type="button" data-go="${i}"><i></i><strong>${s.year}</strong><b>${s.tab}</b><small>${s.when}</small></button></li>`).join('')}</ol>
@@ -166,6 +166,22 @@ root.addEventListener('pointerdown', e => { if (e.target.closest('canvas,.jr-car
       if (i !== at) go(i, true);
     }
   });
+  // scrolling over the timeline walks through the chapters; anywhere else the page scrolls as normal
+  let lastStep = 0, acc = 0;
+  root.addEventListener('wheel', e => {
+    if (e.ctrlKey || !inZone(e)) return;
+    const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (!d) return;
+    const dir = d > 0 ? 1 : -1, to = at + dir;
+    if (to < 0 || to >= stops.length) { acc = 0; return; }   // at either end: let the page carry on
+    e.preventDefault();
+    const now = performance.now();
+    acc += d;
+    if (now - lastStep < 480 || Math.abs(acc) < 30) return;
+    lastStep = now; acc = 0;
+    go(to, true);
+    chip.classList.remove('hop'); void chip.offsetWidth; chip.classList.add('hop');
+  }, {passive: false});
   root.addEventListener('pointerleave', () => { if (!dragging) root.classList.remove('scrub'); });
   root.addEventListener('pointerdown', e => {
     if (e.button || !inZone(e) || e.target.closest('.jr-arrow')) return;
