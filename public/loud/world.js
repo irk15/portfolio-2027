@@ -16,6 +16,13 @@ if (root) {
   const nav = root.querySelector('.w-nav'), card = root.querySelector('.w-card'), tip = root.querySelector('.w-tip'), canvas = root.querySelector('canvas');
   nav.innerHTML = AREAS.map((a, i) => `<button type="button" data-i="${i}" aria-pressed="false">${a.key}</button>`).join('');
   let started = false;
+  // the four buttons melt away as the page scrolls, so they never sit on top of the next section
+  const fade = () => {
+    const f = Math.max(0, Math.min(1, 1 - scrollY / (innerHeight * .2)));
+    nav.style.opacity = f; nav.style.translate = `0 ${(1 - f) * 18}px`; nav.style.pointerEvents = f < .25 ? 'none' : '';
+    nav.style.visibility = f === 0 ? 'hidden' : '';
+  };
+  addEventListener('scroll', fade, {passive: true}); fade();
   const start = () => {
     if (started || !wide.matches) return;
     started = true;
