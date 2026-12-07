@@ -15,7 +15,7 @@
   .w-low>*{pointer-events:auto}
   .w-main{transition:opacity .5s,translate .6s var(--ease)}
   .world.is-focus .w-main{opacity:0;translate:0 24px;pointer-events:none}
-  .hero .w-lead{margin:0 0 18px;max-width:11em;font-size:clamp(30px,3.3vw,58px);line-height:.92;white-space:normal;text-transform:uppercase;text-wrap:balance;text-shadow:none}
+  .hero .w-lead{margin:0 0 18px;max-width:12.5em;font-size:clamp(36px,4.3vw,74px);line-height:.92;white-space:normal;text-transform:uppercase;text-wrap:balance;text-shadow:none}
   .w-main .acts{display:flex;gap:10px;margin:0}
   .w-card{position:absolute;left:0;bottom:0;max-width:380px}
   .w-card[hidden]{display:none}

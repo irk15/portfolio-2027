@@ -39,7 +39,7 @@ if (root) {
     const scene = new T.Scene();
     scene.fog = new T.Fog(C.bg, 15, 38);
     const camera = new T.PerspectiveCamera(40, 1, .1, 80);
-    const world = new T.Group(); scene.add(world);
+    const world = new T.Group(); world.scale.setScalar(.82); scene.add(world);
 
     /* ----- materials: faces hide what is behind them, edges draw the form ----- */
     const mats = [];
