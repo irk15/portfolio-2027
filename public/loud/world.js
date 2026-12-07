@@ -37,7 +37,7 @@ if (root) {
     const renderer = new T.WebGLRenderer({canvas, alpha: true, antialias: true, powerPreference: 'high-performance'});
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
     const scene = new T.Scene();
-    scene.fog = new T.Fog(C.bg, 15, 48);
+    scene.fog = new T.Fog(C.bg, 15, 38);
     const camera = new T.PerspectiveCamera(40, 1, .1, 80);
     const world = new T.Group(); world.scale.setScalar(.82); scene.add(world);
 
@@ -78,32 +78,8 @@ if (root) {
       world.add(pts); return pts;
     })();
 
-    const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
-
-    /* ----- a skyline in the distance: a loose, low-poly stand-in for Toronto, there purely to make the
-       small world of districts read as sitting inside a bigger city - not an interactive model ----- */
-    const skylineMat = new T.LineBasicMaterial({color: C.mute, transparent: true, opacity: .4});
-    const skyline = new T.Group(); world.add(skyline);
-    {
-      const used = []; const tooClose = (a, minGap) => used.some(u => Math.abs(((u - a + Math.PI) % (Math.PI * 2)) - Math.PI) < minGap);
-      for (let i = 0; i < 46; i++) {
-        let a; let tries = 0; do { a = rnd() * Math.PI * 2; tries++; } while (tooClose(a, .07) && tries < 12);
-        used.push(a);
-        const r = 20 + rnd() * 11, w = .9 + rnd() * 1.6, h = 3 + rnd() * 10.5;
-        const b = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(w, h, w)), skylineMat);
-        b.position.set(Math.cos(a) * r, h / 2 - 1.25, Math.sin(a) * r);
-        skyline.add(b);
-      }
-      // a CN-Tower-like landmark, set apart from the four districts so it never overlaps their ring
-      const tower = new T.Group();
-      const shaft = new T.LineSegments(new T.EdgesGeometry(new T.CylinderGeometry(.22, .42, 10.5, 10)), skylineMat); shaft.position.y = 4;
-      const pod = new T.LineSegments(new T.EdgesGeometry(new T.CylinderGeometry(1.05, .85, .6, 14)), skylineMat); pod.position.y = 7.4;
-      const spire = new T.LineSegments(new T.EdgesGeometry(new T.ConeGeometry(.07, 3.2, 8)), skylineMat); spire.position.y = 10.8;
-      tower.add(shaft, pod, spire); tower.position.set(Math.cos(.15) * 27, -1.25, Math.sin(.15) * 27);
-      skyline.add(tower);
-    }
-
     /* ----- the four districts ----- */
+    const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
     const builders = [
       // BRAND: a fan of cards, a bottle and a box
       (M) => {
@@ -253,7 +229,7 @@ if (root) {
     const recolor = () => {
       pal(); scene.fog.color.copy(C.bg);
       mats.forEach(m => m.fill.color.copy(C.face));
-      lineMat.color.copy(C.mute); dust.material.color.copy(C.mute); skylineMat.color.copy(C.mute);
+      lineMat.color.copy(C.mute); dust.material.color.copy(C.mute);
     };
     new MutationObserver(() => requestAnimationFrame(recolor)).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 
