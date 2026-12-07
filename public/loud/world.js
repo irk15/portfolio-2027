@@ -7,7 +7,7 @@ const V = '?v=81';
 
 const AREAS = [
   {key: 'Brand', name: 'Brand & packaging', cat: 'Branding & Packaging', line: 'Identities, packaging and print that hold together from the shelf to the screen.'},
-  {key: 'Web / Code', name: 'Web & UX', cat: 'Web & UX', line: 'Research-led interfaces, designed and hand-coded, from Shopify stores to custom sites.'},
+  {key: 'Web / Code', name: 'Web & UX', cat: 'Web & UX', line: 'Research-led interfaces, designed and brought to life through hand-written coding, from Shopify stores to custom sites.', hi: 'coding'},
   {key: 'Motion', name: 'Motion & advertising', cat: 'Motion & Advertising', line: 'Ads, AI video and motion systems, cut to fit every screen.'},
   {key: '3D', name: '3D, games & apps', cat: '3D, Games & Apps', line: 'Real-time worlds, WebXR and playable tools that run right in the browser.'}
 ];
@@ -184,7 +184,12 @@ if (root) {
       nav.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
       if (i >= 0) {
         card.querySelector('h2').textContent = AREAS[i].name;
-        card.querySelector('p').textContent = AREAS[i].line;
+        const p = card.querySelector('p'), a = AREAS[i];
+        p.textContent = a.line;
+        if (a.hi) {
+          const idx = a.line.toLowerCase().indexOf(a.hi.toLowerCase());
+          if (idx >= 0) p.innerHTML = a.line.slice(0, idx) + '<mark>' + a.line.slice(idx, idx + a.hi.length) + '</mark>' + a.line.slice(idx + a.hi.length);
+        }
         card.hidden = false; card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
       } else card.hidden = true;
       tip.style.opacity = 0;
