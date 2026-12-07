@@ -3,7 +3,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const narrow = matchMedia('(max-width:1000px)');
 const ids = ['hello', 'about', 'journey', 'skills', 'words'];
 const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
-let quiet = 0, busy = false, raf = 0;
+let quiet = 0, busy = false, raf = 0, snapped = null;
 
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // easeInOutCubic
 const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
@@ -31,10 +31,20 @@ function settle() {
     const r = el.getBoundingClientRect(), seen = Math.min(r.bottom, vh) - Math.max(r.top, 0);
     if (seen > most) { most = seen; best = el; }
   }
-  if (!best || !secs.includes(best)) return;
+  if (!best || !secs.includes(best)) { snapped = null; return; }
   const r = best.getBoundingClientRect();
-  if (r.height > vh + 8) return;                                  // taller than the window: scroll it freely
-  if (most < r.height * .6) return;                               // mostly elsewhere: leave the visitor alone
+  if (most < Math.min(r.height, vh) * .6) return;                 // mostly elsewhere: leave the visitor alone
+  const tooTall = r.height > vh + 8;
+  if (tooTall) {
+    if (best === snapped) return;                                 // already snapped into it once: scroll it freely from here
+    const off = r.top > 0 ? r.top : (r.bottom < vh ? r.bottom - vh : null);
+    if (off === null) { snapped = best; return; }                  // already spans the whole window: nothing to do
+    snapped = best;
+    if (Math.abs(off) < 3) return;
+    glide(off);
+    return;
+  }
+  snapped = null;
   const off = r.top + r.height / 2 - vh / 2;
   if (Math.abs(off) < 3) return;
   glide(off);
