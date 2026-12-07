@@ -31,18 +31,17 @@ function settle() {
   if (busy || narrow.matches || document.querySelector('dialog[open]') || document.activeElement?.matches('input,textarea,select')) return;
   const vh = innerHeight;
 
-  // sections taller than the window: caught the moment a fair chunk of the arriving edge is in view,
-  // not by winning an area contest against a neighbour, so a fast scroll can't blow past the window
-  // for it entirely before things go quiet
+  // sections taller than the window: caught the moment a fair chunk of it is in view, from either
+  // direction, but always lined up on its own top edge - so its heading is never the part left cropped,
+  // whichever way the visitor scrolled in from
   for (const el of secs) {
     const r = el.getBoundingClientRect();
     if (r.height <= vh + 8) continue;
     if (r.bottom <= 0 || r.top >= vh) { if (el === snapped) snapped = null; continue; } // fully out of view: free to re-arm
     if (el === snapped) continue;                                 // already snapped into it this pass: let it scroll freely
-    let off = null;
-    if (r.top > 0 && r.top < vh * .65) off = r.top;               // arriving from above, over a third in view
-    else if (r.bottom < vh && r.bottom > vh * .35) off = r.bottom - vh; // arriving from below
-    if (off === null) continue;
+    const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    if (visible < vh * .35) continue;                             // not enough of it showing yet either way
+    const off = r.top;
     snapped = el;
     if (Math.abs(off) < 3) return;
     glide(off, el);
