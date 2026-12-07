@@ -7,20 +7,25 @@ let quiet = 0, busy = false, raf = 0, snapped = null;
 
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // easeInOutCubic
 const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
-function stop() {
-  cancelAnimationFrame(raf); busy = false;
-  events.forEach(n => removeEventListener(n, stop));
-}
-function glide(dist) {
+// `markEl`, when given, is what settle() just marked as `snapped`: if the glide gets cut short by the
+// visitor's own continued scrolling before it reaches the end, that mark is undone so the section gets
+// a fair shot at catching them again instead of silently giving up on them for the rest of this pass
+function glide(dist, markEl) {
   busy = true;
+  let done = false;
   const from = scrollY, ms = Math.min(1500, 800 + Math.abs(dist) * 1.4), t0 = performance.now();
+  const cancel = () => {
+    cancelAnimationFrame(raf); busy = false;
+    if (!done && markEl && snapped === markEl) snapped = null;
+    events.forEach(n => removeEventListener(n, cancel));
+  };
   const step = now => {
     const t = Math.min(1, (now - t0) / ms);
     scrollTo({top: from + dist * ease(t), behavior: 'instant'});
-    if (t < 1) raf = requestAnimationFrame(step); else setTimeout(stop, 120);
+    if (t < 1) raf = requestAnimationFrame(step); else { done = true; setTimeout(cancel, 120); }
   };
   raf = requestAnimationFrame(step);
-  events.forEach(n => addEventListener(n, stop, {passive: true}));
+  events.forEach(n => addEventListener(n, cancel, {passive: true}));
 }
 function settle() {
   if (busy || narrow.matches || document.querySelector('dialog[open]') || document.activeElement?.matches('input,textarea,select')) return;
@@ -40,7 +45,7 @@ function settle() {
     if (off === null) continue;
     snapped = el;
     if (Math.abs(off) < 3) return;
-    glide(off);
+    glide(off, el);
     return;
   }
 
