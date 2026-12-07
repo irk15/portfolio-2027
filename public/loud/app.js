@@ -1,4 +1,4 @@
-import './settle.js?v=82';
+import './settle.js?v=83';
 import {createMe} from './me.js?v=81';
 import {createSide} from './side.js?v=81';
 

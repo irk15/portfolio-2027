@@ -25,26 +25,34 @@ function glide(dist) {
 function settle() {
   if (busy || narrow.matches || document.querySelector('dialog[open]') || document.activeElement?.matches('input,textarea,select')) return;
   const vh = innerHeight;
-  // the section holding most of the window
+
+  // sections taller than the window: caught the moment a fair chunk of the arriving edge is in view,
+  // not by winning an area contest against a neighbour, so a fast scroll can't blow past the window
+  // for it entirely before things go quiet
+  for (const el of secs) {
+    const r = el.getBoundingClientRect();
+    if (r.height <= vh + 8) continue;
+    if (r.bottom <= 0 || r.top >= vh) { if (el === snapped) snapped = null; continue; } // fully out of view: free to re-arm
+    if (el === snapped) continue;                                 // already snapped into it this pass: let it scroll freely
+    let off = null;
+    if (r.top > 0 && r.top < vh * .65) off = r.top;               // arriving from above, over a third in view
+    else if (r.bottom < vh && r.bottom > vh * .35) off = r.bottom - vh; // arriving from below
+    if (off === null) continue;
+    snapped = el;
+    if (Math.abs(off) < 3) return;
+    glide(off);
+    return;
+  }
+
+  // otherwise: the section holding most of the window settles dead centre
   let best = null, most = 0;
   for (const el of document.querySelectorAll('main section, body > section, .hero, .marquee')) {
     const r = el.getBoundingClientRect(), seen = Math.min(r.bottom, vh) - Math.max(r.top, 0);
     if (seen > most) { most = seen; best = el; }
   }
-  if (!best || !secs.includes(best)) { snapped = null; return; }
+  if (!best || !secs.includes(best) || best.getBoundingClientRect().height > vh + 8) return;
   const r = best.getBoundingClientRect();
-  if (most < Math.min(r.height, vh) * .6) return;                 // mostly elsewhere: leave the visitor alone
-  const tooTall = r.height > vh + 8;
-  if (tooTall) {
-    if (best === snapped) return;                                 // already snapped into it once: scroll it freely from here
-    const off = r.top > 0 ? r.top : (r.bottom < vh ? r.bottom - vh : null);
-    if (off === null) { snapped = best; return; }                  // already spans the whole window: nothing to do
-    snapped = best;
-    if (Math.abs(off) < 3) return;
-    glide(off);
-    return;
-  }
-  snapped = null;
+  if (most < r.height * .6) return;                               // mostly elsewhere: leave the visitor alone
   const off = r.top + r.height / 2 - vh / 2;
   if (Math.abs(off) < 3) return;
   glide(off);
