@@ -29,6 +29,10 @@ jobs:
         run: npm ci
       - name: Build site
         run: npm run build
+      - name: Make the loud site the root site
+        run: |
+          cp -r public/loud/. dist/
+          rm -rf dist/assets dist/loud
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
