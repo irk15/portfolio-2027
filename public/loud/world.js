@@ -7,7 +7,7 @@ const V = '?v=81';
 
 const AREAS = [
   {key: 'Brand', name: 'Brand & packaging', cat: 'Branding & Packaging', line: 'Identities, packaging and print that hold together from the shelf to the screen.'},
-  {key: 'Web', name: 'Web & UX', cat: 'Web & UX', line: 'Research-led interfaces, designed and hand-coded, from Shopify stores to custom sites.'},
+  {key: 'Web / Code', name: 'Web & UX', cat: 'Web & UX', line: 'Research-led interfaces, designed and hand-coded, from Shopify stores to custom sites.'},
   {key: 'Motion', name: 'Motion & advertising', cat: 'Motion & Advertising', line: 'Ads, AI video and motion systems, cut to fit every screen.'},
   {key: '3D', name: '3D, games & apps', cat: '3D, Games & Apps', line: 'Real-time worlds, WebXR and playable tools that run right in the browser.'}
 ];

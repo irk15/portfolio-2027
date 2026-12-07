@@ -28,7 +28,7 @@
   .w-card .acts button:hover{translate:0 -3px;border-color:var(--bone)}
   .w-card .acts button.go{background:var(--hot);border-color:var(--hot);color:#0b0b0c}
   .w-nav{display:flex;gap:8px;margin-left:auto}
-  .w-nav button{padding:11px 18px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);font-weight:700;font-size:14px;color:var(--bone);transition:background .25s,color .25s,border-color .25s,translate .3s var(--ease)}
+  .w-nav button{padding:13px 22px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);font-weight:700;font-size:16px;color:var(--bone);transition:background .25s,color .25s,border-color .25s,translate .3s var(--ease)}
   .w-nav button.on,.w-nav button:hover{border-color:var(--hot);translate:0 -3px}
   .w-nav button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#0b0b0c}
   .world.flat .w-hint{display:none}
