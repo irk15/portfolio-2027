@@ -3,9 +3,12 @@ export const projects = [
  {
   "slug": "spikeshields",
   "name": "SpikeShields",
-  "title": "SpikeShields — Shopify Storefront & AI Creative for a Canadian Safety Product",
+  "title": "SpikeShields — Brand System, Packaging, 3D & Shopify Storefront",
   "year": "2026",
-  "cat": "Web",
+  "cat": "Branding",
+  "also": ["Web"],
+  "label": "Brand, pack, 3D, web",
+  "deck": "case/spikeshields.html",
   "role": "Lead Designer, Shopify Developer & AI Content Producer",
   "tools": [
    "Shopify Liquid",
@@ -18,7 +21,7 @@ export const projects = [
   "problem": "SpikeShields solves a frightening, sensitive problem with a tiny product. The site had to explain a colour-change test in seconds, feel trustworthy rather than alarming, convert on a phone in a dark bar, and look unmistakably Canadian.",
   "process": "Designed and hand-coded the storefront section by section in Shopify Liquid, HTML, CSS and JavaScript: product hero with pack builder and subscribe option, a sticky-scroll How It Works, Why SpikeShields cards, a product details accordion, a looping Customer Love carousel, FAQ, Bulk Orders and contact pages. Built a pink-to-lavender design system with glassmorphism and scroll reveals, then locked a separate mobile type scale and tuned performance for phones (no backdrop-filter on mobile, videos lazy-loaded on scroll, animations off on touch). Wired up GA4 and Google Search Console. On the creative side, directed GPT Image lifestyle and bundle shots (Starter, Venue, Event) with Canadian cues and animated the sticker reacting with Kling.",
   "outcome": "A live, conversion-focused Shopify store with a consistent brand system, fast mobile pages, analytics in place, and a reusable library of on-brand AI product imagery, built and maintained end to end by one person.",
-  "cover": "img/work/spikeshields-cover.webp?v=81",
+  "cover": "img/work/hero-spikeshields.webp",
   "gallery": [
    {
     "src": "img/work/spikeshields-1.webp",
@@ -36,9 +39,12 @@ export const projects = [
  {
   "slug": "butterlicious",
   "name": "Butterlicious",
-  "title": "Butterlicious — Brand Identity, Packaging & E-Commerce",
+  "title": "Butterlicious — Brand Identity, Packaging, 3D & E-Commerce",
   "year": "2025",
   "cat": "Branding",
+  "also": ["Web"],
+  "label": "Brand, pack, 3D, web",
+  "deck": "case/butterlicious.html",
   "role": "Creative Director",
   "tools": [
    "Illustrator",
@@ -51,17 +57,12 @@ export const projects = [
   "problem": "Butterlicious needed a cohesive, ground-up identity and e-commerce presence for its natural, handmade skincare line in Canada — one that felt nourishing, playful, and premium across physical packaging and digital checkout.",
   "process": "Built the visual system around warm buttery tones, soft creams, earthy neutrals, and gentle pastels. Produced 3D product visualizations alongside packaging layouts, then designed and developed the responsive Webflow storefront featuring Cloud Butter, Youthful Oil, African Black Soap, and Body Scrub.",
   "outcome": "Delivered a unified brand identity, packaging system, 3D product imagery, and a live e-commerce website that carries a consistent tactile aesthetic from bottle label to checkout.",
-  "cover": "img/work/butterlicious-cover.webp",
+  "cover": "img/work/hero-butterlicious.webp",
   "gallery": [
    {
     "src": "img/work/butterlicious-2.webp",
     "alt": "Butterlicious hero brand showcase and product staging",
     "caption": "Brand atmosphere & product staging"
-   },
-   {
-    "src": "img/work/butterlicious-1.webp",
-    "alt": "Butterlicious logo and primary packaging mark",
-    "caption": "Identity & label architecture"
    },
    {
     "src": "img/work/butterlicious-3.webp",

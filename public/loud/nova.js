@@ -1,5 +1,5 @@
 // Colour, living background, category explorer, case studies, quick menu.
-import {projects} from './projects.js?v=81';
+import {projects} from './projects.js?v=87';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -9,27 +9,29 @@ const colors = Object.fromEntries(['Web', 'Branding', 'UX', 'Advertising', 'Moti
 
 /* category explorer */
 const grid = $('.grid'), filters = $('.filters');
-grid.innerHTML = projects.map(p => `<button type="button" class="tile" data-slug="${p.slug}" data-cat="${p.cat}" style="--c:${colors[p.cat]}">
+grid.innerHTML = projects.map(p => `<button type="button" class="tile${p.deck ? ' has-deck' : ''}" data-slug="${p.slug}" data-cat="${p.cat}" data-also="${(p.also || []).join(',')}" style="--c:${colors[p.cat]}">
   <span class="shot"><img src="${p.cover}" alt="" loading="lazy"></span>
-  <span class="info"><span><small>${p.cat} / ${p.year}</small><b>${p.name}</b></span><span class="go" aria-hidden="true">&#8599;</span></span></button>`).join('');
+  <span class="info"><span><small>${p.label || p.cat} / ${p.year}</small><b>${p.name}</b></span><span class="go" aria-hidden="true">&#8599;</span></span></button>`).join('');
 const tiles = $$('.tile', grid);
 // four tabs, in the same order as the four disciplines; each tile keeps its own finer label
 const groups = {'Branding & Packaging': ['Branding'], 'Web & UX': ['Web', 'UX'], 'Motion & Advertising': ['Motion', 'Advertising'], '3D, Games & Apps': ['3D & Code', 'Games', 'Apps & AI']};
 const cats = ['All', ...Object.keys(groups)];
 const within = (kind, group) => group === 'All' || groups[group].includes(kind);
+// a project can sit in more than one tab, e.g. a brand that is also a web build
+const inTab = (kind, also, group) => within(kind, group) || also.some(k => within(k, group));
 // under All, a handful first so the page stays short; a chosen category shows everything in it
 const more = document.createElement('button'), phone = matchMedia('(max-width:1000px)'), wide = matchMedia('(min-width:1301px)');
 more.type = 'button'; more.className = 'more';
 grid.after(more);
 let all = false;
 const first = () => phone.matches ? 4 : wide.matches ? 5 : 6;
-filters.innerHTML = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="false" style="--c:var(--hot)"><i></i>${c}<sup>${projects.filter(p => within(p.cat, c)).length}</sup></button>`).join('');
+filters.innerHTML = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="false" style="--c:var(--hot)"><i></i>${c}<sup>${projects.filter(p => inTab(p.cat, p.also || [], c)).length}</sup></button>`).join('');
 let current = 'All';
 function show(cat, animate = true) {
   current = cat;
   const before = new Map(tiles.filter(t => !t.hidden).map(t => [t, t.getBoundingClientRect()]));
   $$('button', filters).forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
-  tiles.forEach(t => t.hidden = !within(t.dataset.cat, cat));
+  tiles.forEach(t => t.hidden = !inTab(t.dataset.cat, t.dataset.also ? t.dataset.also.split(',') : [], cat));
   const matching = tiles.filter(t => !t.hidden);
   const short = cat === 'All' && !all;
   matching.forEach((t, i) => t.hidden = short && i >= first());
@@ -81,6 +83,8 @@ function fill(i) {
 function open(slug, from) {
   const i = projects.findIndex(p => p.slug === slug);
   if (i < 0) return;
+  // projects with a full brand presentation open it instead of the short case card
+  if (projects[i].deck) { location.href = projects[i].deck; return; }
   opener = from || null;
   const img = from?.querySelector('img');
   const go = () => { if (img) img.style.viewTransitionName = ''; fill(i); if (!box.open) box.showModal(); root.style.overflow = 'hidden'; };

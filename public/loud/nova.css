@@ -127,3 +127,7 @@ dialog::backdrop{background:#05040cb8;backdrop-filter:blur(10px)}
 .grid+.more:hover,.grid+.more:focus-visible{background:var(--hot);border-color:var(--hot);color:#0b0b0c;translate:0 -3px}
 .grid+.more[hidden]{display:none}
 .explorer{padding-top:7vh}
+
+/* projects with a full brand presentation say so on the card */
+.tile.has-deck .shot{position:relative}
+.tile.has-deck .shot::after{content:"Brand presentation";position:absolute;left:14px;top:14px;padding:8px 13px;border-radius:99px;background:color-mix(in srgb,#0b0b0c 62%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:700 12px/1 system-ui,sans-serif;letter-spacing:.01em;pointer-events:none}

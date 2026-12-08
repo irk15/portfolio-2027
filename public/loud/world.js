@@ -3,7 +3,7 @@
 const wide = matchMedia('(min-width:1001px)');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const root = document.querySelector('.world');
-const V = '?v=81';
+const V = '?v=87';
 
 const AREAS = [
   {key: 'Brand', name: 'Brand & packaging', cat: 'Branding & Packaging', line: 'Identities, packaging and print that hold together from the shelf to the screen.'},
