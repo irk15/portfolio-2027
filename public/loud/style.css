@@ -68,7 +68,7 @@ h2{font-size:clamp(52px,8vw,138px)}
 .statement .stroke{width:60%}
 .stats{display:flex;flex-wrap:wrap;gap:30px clamp(30px,6vw,90px)}
 .stats li{display:flex;gap:14px;align-items:center}
-.stats b{font-size:clamp(70px,8vw,120px);color:var(--acid)}.stats b::after{content:"+"}.stats li:last-child b::after{content:""}
+.stats b{font-size:clamp(70px,8vw,120px);color:var(--acid)}.stats b::after{content:"+"}
 .stats span{color:var(--mute);text-transform:uppercase;font-size:12px}
 .skills{padding-top:10vh;padding-bottom:14vh;display:grid;gap:11vh}
 .skills article{position:relative}
