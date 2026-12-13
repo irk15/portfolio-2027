@@ -74,7 +74,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(
 @media (max-width:1000px){.bar .tag .where{display:none}}
 /* tall screens have room for the menu in one column, closing the gap above him */
 @media (min-width:1001px) and (max-height:800px){.pixel .say{font-size:15px}}
-@media (min-width:1001px){.tabs,.reach,.more,.me-home,.intro,.what{display:none!important}}
+@media (min-width:1001px){.tabs,.reach,.more,.me-home,.intro,.what,.menu-btn,.menu-sheet{display:none!important}}
 
 /* he is never frozen: breathing and a slow shift of weight, on top of the footage, at screen frame rate */
 .pixel .figure img,.pixel .figure canvas{transform-origin:50% 100%;animation:breathe 4.6s ease-in-out infinite alternate,sway 7.9s ease-in-out infinite alternate,lean 11.3s ease-in-out infinite alternate}
