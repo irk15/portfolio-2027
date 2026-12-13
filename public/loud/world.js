@@ -169,7 +169,7 @@ if (root) {
 
     function resize() {
       const w = root.clientWidth, h = root.clientHeight; if (!w || !h) return;
-      renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.5 ? 50 : 42; camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.5 ? 50 : 42; if (w / h >= 1.5 && w > 1000) camera.setViewOffset(w, h, -w * .14, 0, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix();
     }
     new ResizeObserver(resize).observe(root); resize();
 
