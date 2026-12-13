@@ -123,13 +123,13 @@
      is kept (one stat, one quote) so the sheet never needs to scroll, and
      every size still rides on svh so it holds up on any phone height. */
   #journey{height:calc(100svh - var(--tab))}
-  .jr-head{left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 14px)}
+  .jr-head{left:18px;right:18px;top:50px}
   .jr-head h2{font-size:clamp(20px,5.6svh,26px)}
   .jr-head p{font-size:11px;margin-top:4px;max-width:75%}
   .jr-big,.jr-burst{display:none}
 
   .jr-card{
-    left:0;right:0;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;max-height:40svh;
+    left:0;right:0;top:auto;bottom:calc(112px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;max-height:38svh;
     display:flex;flex-direction:column;align-items:flex-start;gap:clamp(5px,1.1svh,9px);
     padding:20px 18px 20px;border-radius:20px 20px 0 0;
     background:color-mix(in srgb,var(--bg) 95%,transparent);
@@ -157,7 +157,7 @@
   .jr-proof .jr-work,.jr-proof .jr-end{display:none}
 
   .jr-note{left:14px;right:14px;width:auto;top:auto;bottom:calc(64px + 40svh + 10px)}
-  .jr-nav{left:18px;right:18px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .jr-nav{left:18px;right:18px;bottom:calc(50px + env(safe-area-inset-bottom,0px))}
   .jr-arrow{display:none}
   .jr-nav li{min-width:68px}
   .jr-nav ol strong{font-size:18px}
