@@ -148,6 +148,5 @@
 .deck.springs .sk{opacity:0}
 .deck.springs.dealt .sk{opacity:1;transition:opacity .5s calc(var(--n,0)*70ms),border-color .35s,box-shadow .35s}
 
-.stats li:nth-child(2) b::after{content:"+"}
 .fbtns{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
 @media (prefers-reduced-motion:reduce){.sk{cursor:default}.nudge{display:none}.stage *{animation:none!important}}
