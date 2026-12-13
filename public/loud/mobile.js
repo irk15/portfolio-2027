@@ -28,4 +28,14 @@ const mark = () => {
   for (const id of ['about', 'skills', 'work', 'contact']) if (document.getElementById(id).getBoundingClientRect().top < innerHeight * .5) here = id === 'about' ? 'journey' : id;
   $$('a', tabs).forEach(a => a.dataset.to === here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
 };
-addEventListener('scroll', mark, {passive: true}); mark();
+// out of the way while you're reading down the page, back the moment you pause or scroll up,
+// so the bar isn't permanently eating a strip of a small screen
+let lastY = scrollY;
+const onScroll = () => {
+  mark();
+  const y = Math.max(0, scrollY), dy = y - lastY;
+  if (y < 24 || dy < -4) tabs.classList.remove('hide');
+  else if (dy > 4) tabs.classList.add('hide');
+  lastY = y;
+};
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
