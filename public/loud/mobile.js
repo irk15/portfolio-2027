@@ -11,7 +11,7 @@ narrow.addEventListener('change', place); place();
 // a small round button in the corner, instead of a tab bar eating a strip of the
 // screen the whole time you're reading. tap it for a full sheet with every section,
 // your current one picked out, plus the same socials/email the desktop dock shows.
-const items = [['hello', 'Home'], ['journey', 'About'], ['skills', 'Skills'], ['work', 'Work'], ['contact', 'Contact']];
+const items = [['hello', 'Home'], ['work', 'Work'], ['skills', 'Skills'], ['journey', 'Journey'], ['words', 'Words'], ['contact', 'Contact']];
 
 const btn = document.createElement('button');
 btn.className = 'menu-btn';
@@ -46,7 +46,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 // ids, which don't line up with this menu's Home/About items, so this one is separate)
 const mark = () => {
   let here = 'hello';
-  for (const id of ['skills', 'work', 'contact']) if (document.getElementById(id).getBoundingClientRect().top < innerHeight * .5) here = id;
+  for (const id of ['work', 'skills', 'journey', 'words', 'contact']) if (document.getElementById(id).getBoundingClientRect().top < innerHeight * .5) here = id;
   $$('a', menu).forEach(a => a.classList.toggle('on', a.dataset.to === here));
 };
 addEventListener('scroll', mark, {passive: true}); mark();
