@@ -4,7 +4,7 @@
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const narrow = matchMedia('(max-width:1000px)');
 const ids = ['hello', 'about', 'journey', 'skills', 'words'];
-const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
+const secs = ids.map(id => document.getElementById(id)).filter(el => el && el.offsetParent !== null);
 let quiet = 0, busy = false, raf = 0, snapped = null;
 const DWELL = 2000;    // ms the visitor must sit still on a section before it's nudged into place
 const MAX_NUDGE = .22; // never correct more than this fraction of the viewport - a real jump is left alone
