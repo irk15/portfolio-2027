@@ -2,7 +2,7 @@
    (.heroB's default display:none lives in hero.css, which always loads --
    this file is itself gated to max-width:1000px via its <link media>.) */
 @media (max-width:1000px){
-  .hero{height:auto;min-height:0;padding:76px 0 28px;overflow:visible;display:flex;flex-direction:column;gap:22px}
+  .hero{height:100svh;min-height:0;padding:76px 0 28px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:22px}
   .hero .play,.hero .strip{display:none}
   .heroB{display:flex;flex-direction:column;gap:14px}
 
