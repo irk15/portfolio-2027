@@ -29,7 +29,7 @@ $$('nav').forEach(n => n.innerHTML = sections.map(([id, t], i) => `<a href="#${i
 const socials = [['LinkedIn', 'https://www.linkedin.com/in/irk215/'], ['Behance', 'https://www.behance.net/rk215'], ['Instagram', 'https://www.instagram.com/irk215']];
 $$('.socials').forEach(n => n.innerHTML = socials.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} &#8599;</a>`).join(''));
 
-const ribbon = $('.ribbon');
+const ribbon = $('.ribbon') || document.createElement('div');
 ribbon.innerHTML = work.map(([n, f, , u]) => `<a href="${u}" target="_blank" rel="noopener" draggable="false"><img src="${img(f)}" alt="${n}" loading="lazy" decoding="async"><span>${n}</span></a>`).join('');
 
 // the menu travels: top bar -> side panel, driven by scroll position
