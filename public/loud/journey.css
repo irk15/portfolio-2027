@@ -211,3 +211,6 @@
 }
 /* the meter fills continuously while scrolling over it */
 #journey .jr-nav.sm ol i::after{transform:scaleX(var(--f,0))!important;opacity:var(--o,1)!important;transition:none!important}
+
+/* light theme: no drop shadow under the chapter sheet or the note */
+:root[data-theme=light] .jr-card,:root[data-theme=light] .jr-note{box-shadow:none!important}
