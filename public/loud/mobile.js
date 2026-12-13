@@ -46,7 +46,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 // ids, which don't line up with this menu's Home/About items, so this one is separate)
 const mark = () => {
   let here = 'hello';
-  for (const id of ['about', 'skills', 'work', 'contact']) if (document.getElementById(id).getBoundingClientRect().top < innerHeight * .5) here = id === 'about' ? 'journey' : id;
+  for (const id of ['skills', 'work', 'contact']) if (document.getElementById(id).getBoundingClientRect().top < innerHeight * .5) here = id;
   $$('a', menu).forEach(a => a.classList.toggle('on', a.dataset.to === here));
 };
 addEventListener('scroll', mark, {passive: true}); mark();

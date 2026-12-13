@@ -107,7 +107,7 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-case
 const pal = $('.palette'), input = $('input', pal), list = $('ul', pal);
 const jump = id => () => document.getElementById(id).scrollIntoView();
 const actions = [
-  ...[...(matchMedia('(max-width:1000px)').matches ? [] : [['About', 'about']]), ['How I got here', 'journey'], ['Skills', 'skills'], ['Work', 'work'], ['Project index', 'projects'], ['Words', 'words'], ['Contact', 'contact']].map(([t, id]) => [t, 'Section', jump(id)]),
+  ...[['How I got here', 'journey'], ['Skills', 'skills'], ['Work', 'work'], ['Project index', 'projects'], ['Words', 'words'], ['Contact', 'contact']].map(([t, id]) => [t, 'Section', jump(id)]),
   ['Radio on / off', 'Action', () => $('.music').click()],
   ['Next radio station', 'Action', () => window.radioNext && window.radioNext()],
   ['Switch theme', 'Action', () => $('.theme').click()],
