@@ -8,34 +8,45 @@ const me = $('.pixel');
 const place = () => { me.classList.toggle('travel', !narrow.matches); if (narrow.matches) { me.removeAttribute('style'); $('.me-home').append(me); } else document.body.append(me); };
 narrow.addEventListener('change', place); place();
 
-// tab bar
-const icons = {
-  hello: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
-  skills: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
-  work: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
-  journey: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20c1-4 4-6 7-6s6 2 7 6"/>',
-  contact: '<path d="M3 6h18v12H3zM3 7l9 7 9-7"/>'
-};
-const tabs = document.createElement('div');
-tabs.className = 'tabs';
-tabs.setAttribute('role', 'navigation');
-tabs.setAttribute('aria-label', 'Sections');
-tabs.innerHTML = [['hello', 'Home'], ['journey', 'About'], ['skills', 'Skills'], ['work', 'Work'], ['contact', 'Contact']]
-  .map(([id, t]) => `<a href="#${id}" data-to="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[id]}</svg>${t}</a>`).join('');
-document.body.append(tabs);
+// a small round button in the corner, instead of a tab bar eating a strip of the
+// screen the whole time you're reading. tap it for a full sheet with every section,
+// your current one picked out, plus the same socials/email the desktop dock shows.
+const items = [['hello', 'Home'], ['journey', 'About'], ['skills', 'Skills'], ['work', 'Work'], ['contact', 'Contact']];
+
+const btn = document.createElement('button');
+btn.className = 'menu-btn';
+btn.type = 'button';
+btn.setAttribute('aria-label', 'Open menu');
+btn.setAttribute('aria-expanded', 'false');
+btn.innerHTML = '<i></i><i></i><i></i>';
+
+const menu = document.createElement('div');
+menu.className = 'menu-sheet';
+menu.setAttribute('role', 'dialog');
+menu.setAttribute('aria-modal', 'true');
+menu.setAttribute('aria-label', 'Sections');
+menu.inert = true;
+menu.innerHTML = `
+  <nav>${items.map(([id, t], i) => `<a href="#${id}" data-to="${id}"><i>0${i + 1}</i>${t}</a>`).join('')}</nav>
+  <div class="menu-foot"><div class="socials"></div><button class="copy mail">rohit.socialenza@gmail.com</button></div>`;
+document.body.append(btn, menu);
+
+// app.js already wired up every <nav> on the page before this one existed, and
+// `.socials` the same way - so this nav and this socials row fill themselves in
+const socials = [['LinkedIn', 'https://www.linkedin.com/in/irk215/'], ['Behance', 'https://www.behance.net/rk215'], ['Instagram', 'https://www.instagram.com/irk215']];
+$('.socials', menu).innerHTML = socials.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} &#8599;</a>`).join('');
+
+const openMenu = () => { menu.classList.add('show'); menu.inert = false; btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); document.body.classList.add('menu-open'); };
+const closeMenu = () => { menu.classList.remove('show'); menu.inert = true; btn.classList.remove('on'); btn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('menu-open'); };
+btn.addEventListener('click', () => menu.classList.contains('show') ? closeMenu() : openMenu());
+menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('nav a')) closeMenu(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+// which section is current (app.js's own 'nav a.on' pass goes by its desktop section
+// ids, which don't line up with this menu's Home/About items, so this one is separate)
 const mark = () => {
   let here = 'hello';
   for (const id of ['about', 'skills', 'work', 'contact']) if (document.getElementById(id).getBoundingClientRect().top < innerHeight * .5) here = id === 'about' ? 'journey' : id;
-  $$('a', tabs).forEach(a => a.dataset.to === here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  $$('a', menu).forEach(a => a.classList.toggle('on', a.dataset.to === here));
 };
-// out of the way while you're reading down the page, back the moment you pause or scroll up,
-// so the bar isn't permanently eating a strip of a small screen
-let lastY = scrollY;
-const onScroll = () => {
-  mark();
-  const y = Math.max(0, scrollY), dy = y - lastY;
-  if (y < 24 || dy < -4) tabs.classList.remove('hide');
-  else if (dy > 4) tabs.classList.add('hide');
-  lastY = y;
-};
-addEventListener('scroll', onScroll, {passive: true}); onScroll();
+addEventListener('scroll', mark, {passive: true}); mark();

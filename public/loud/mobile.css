@@ -1,7 +1,6 @@
 /* Phones and small tablets. Loaded only below 1001px. */
-:root{--tab:calc(52px + env(safe-area-inset-bottom));--edge:18px}
+:root{--tab:env(safe-area-inset-bottom);--edge:18px}
 html{scroll-padding-top:12px}
-body{padding-bottom:var(--tab)}
 .ruler,.hud,.fly,.music.fab,.bar nav,.bar .cmd,.tag small,.hero .under,.drag,.up,.aside,.cursor,.peek{display:none!important}
 .pad{padding-left:var(--edge);padding-right:var(--edge)}
 
@@ -74,15 +73,29 @@ h2{font-size:clamp(44px,13.5vw,96px)}
 .time>a{grid-column:1/-1;justify-self:start}
 
 
-/* tab bar: compact, and steps out of the way while reading, back the moment you scroll up */
-.tabs{position:fixed;z-index:40;left:0;right:0;bottom:0;height:var(--tab);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-top:1px solid #8883;transition:translate .3s cubic-bezier(.4,0,.2,1)}
-.tabs.hide{translate:0 100%}
-.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9.5px;font-weight:600;color:var(--mute);-webkit-tap-highlight-color:transparent}
-.tabs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
-.tabs a[aria-current]{color:var(--bone)}
-.tabs a[aria-current] svg{stroke:var(--hot)}
-#toast{bottom:calc(var(--tab) + 12px);white-space:nowrap}
-.progress{z-index:41}
+/* a small floating button replaces the old full-width tab bar - it only
+   costs a 50px circle in the corner instead of a permanent strip across
+   the bottom of the screen, and it opens a full sheet with everywhere
+   you'd want to jump to */
+.menu-btn{position:fixed;z-index:46;right:var(--edge);bottom:calc(var(--edge) + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;background:var(--hot);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 14px 28px -10px #000b,0 0 0 1px #0003;-webkit-tap-highlight-color:transparent}
+.menu-btn i{display:block;width:20px;height:2px;border-radius:2px;background:#0b0b0c;transition:translate .3s var(--ease),rotate .3s var(--ease),opacity .2s}
+.menu-btn.on i:nth-child(1){translate:0 7px;rotate:45deg}
+.menu-btn.on i:nth-child(2){opacity:0}
+.menu-btn.on i:nth-child(3){translate:0 -7px;rotate:-45deg}
+
+.menu-sheet{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:32px var(--edge) calc(28px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);opacity:0;pointer-events:none;transform:scale(.96);transition:opacity .3s var(--ease),transform .35s var(--ease)}
+.menu-sheet.show{opacity:1;pointer-events:auto;transform:none}
+.menu-sheet nav{display:flex;flex-direction:column}
+.menu-sheet nav a{display:flex;align-items:baseline;gap:16px;padding:13px 2px;font:900 clamp(30px,10.5vw,46px)/1 L,Impact,sans-serif;text-transform:uppercase;color:var(--mute);border-bottom:1px solid #8883;-webkit-tap-highlight-color:transparent}
+.menu-sheet nav a:last-child{border-bottom:0}
+.menu-sheet nav a i{font-style:normal;font:700 12.5px/1 ui-monospace,monospace;color:var(--mute)}
+.menu-sheet nav a.on,.menu-sheet nav a.on i{color:var(--hot)}
+.menu-sheet .menu-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;padding-top:16px;border-top:1px solid #8884}
+.menu-sheet .socials{display:flex;gap:16px;flex-wrap:wrap}
+.menu-sheet .socials a{font-size:12.5px;font-weight:700;color:var(--mute)}
+.menu-sheet .mail{font-size:12.5px;color:var(--mute);text-align:left}
+body.menu-open{overflow:hidden}
+#toast{bottom:calc(12px + env(safe-area-inset-bottom));white-space:nowrap}
 
 /* case study fills the screen */
 dialog.case{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border-radius:0}
