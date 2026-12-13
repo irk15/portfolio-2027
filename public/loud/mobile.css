@@ -77,7 +77,7 @@ h2{font-size:clamp(44px,13.5vw,96px)}
    costs a 50px circle in the corner instead of a permanent strip across
    the bottom of the screen, and it opens a full sheet with everywhere
    you'd want to jump to */
-.menu-btn{position:fixed;z-index:46;right:var(--edge);bottom:calc(76px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;background:var(--hot);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 14px 28px -10px #000b,0 0 0 1px #0003;-webkit-tap-highlight-color:transparent}
+.menu-btn{position:fixed;z-index:46;right:var(--edge);top:calc(16px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;background:var(--hot);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 14px 28px -10px #000b,0 0 0 1px #0003;-webkit-tap-highlight-color:transparent}
 .menu-btn i{display:block;width:20px;height:2px;border-radius:2px;background:#0b0b0c;transition:translate .3s var(--ease),rotate .3s var(--ease),opacity .2s}
 .menu-btn.on i:nth-child(1){translate:0 7px;rotate:45deg}
 .menu-btn.on i:nth-child(2){opacity:0}
@@ -102,3 +102,35 @@ dialog.case{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;borde
 
 /* phones: the figure lives in the hero now, so the About section is gone */
 #about{display:none!important}
+
+/* hamburger: always top right; it replaces the two round buttons that lived there */
+.bar .theme.pill,.bar .music.pill{display:none!important}
+.menu-btn{box-shadow:none}
+.menu-btn i{width:18px}
+.menu-btn.on i:nth-child(1){translate:0 7px}.menu-btn.on i:nth-child(3){translate:0 -7px}
+
+/* menu sheet = the web side panel, on a phone */
+.menu-sheet{justify-content:flex-start;gap:20px;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) var(--edge) calc(24px + env(safe-area-inset-bottom));background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;transform:translateY(-12px)}
+.menu-sheet .mdtop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;row-gap:16px;padding:0 60px 18px 0;min-height:44px;border-bottom:1px solid var(--line)}
+.menu-sheet .mdname{grid-column:1;grid-row:1;display:flex}
+.menu-sheet .mdname .rk{--rk:38px}
+.menu-sheet .mdwhen{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin:0}
+.menu-sheet .mdtime{font:900 26px/.85 L,Impact,sans-serif;font-variant-numeric:tabular-nums;color:var(--bone)}
+.menu-sheet .mdwhen small{font:500 11px/1 T,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.menu-sheet .mdtag{grid-column:1/-1;grid-row:2;margin:0}
+.menu-sheet .mdtag b{font:900 24px/1.1 L,Impact,sans-serif;text-transform:uppercase;color:var(--bone)}
+.menu-sheet .mdtag b i{font-style:normal;color:var(--hot);margin:0 .32em;font-weight:700}
+.menu-sheet .socials{display:flex;gap:18px;flex-wrap:wrap}
+.menu-sheet .socials a{font-size:13px;font-weight:700;color:var(--bone)}
+.menu-sheet nav{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:6px}
+.menu-sheet nav a{display:block;padding:8px 0;border:0;font:900 clamp(30px,9vw,40px)/1 L,Impact,sans-serif;text-transform:uppercase;color:var(--bone)}
+.menu-sheet nav a i{font:700 12px/1 ui-monospace,monospace;color:var(--mute);margin-right:8px}
+.menu-sheet nav a.on,.menu-sheet nav a.on i{color:var(--hot)}
+.menu-sheet nav a.on{box-shadow:0 2px 0 var(--hot)}
+.menu-sheet .menu-foot{margin-top:auto;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.menu-sheet .menu-foot .mail{flex:1 1 0;min-width:0;padding:12px 14px;font-size:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--bone)}
+.menu-sheet .mbtn{flex:none;width:46px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px}
+.menu-sheet .mdot{width:14px;height:14px;border-radius:50%;background:var(--bone);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--bone)}
+.menu-sheet .mbars{display:flex;align-items:flex-end;gap:2px;height:14px}
+.menu-sheet .mbars b{display:block;width:2px;height:60%;background:var(--bone);border-radius:1px}
+.menu-sheet .mbars b:nth-child(2){height:100%}.menu-sheet .mbars b:nth-child(3){height:45%}
