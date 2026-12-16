@@ -127,32 +127,28 @@ export const projects = [
   ]
  },
  {
-  "slug": "montreal-island",
-  "name": "Montréal Island",
-  "title": "Montréal Island — City-Scale 3D & Quest 3 WebXR",
+  "slug": "toronto-live",
+  "name": "Toronto Live",
+  "title": "Toronto Live — A Real-Time 3D City",
   "year": "2026",
   "cat": "3D & Code",
   "role": "Creative Technologist",
   "tools": [
    "Three.js",
-   "WebXR",
-   "Procedural generation",
-   "Traffic simulation"
+   "Real sun and clock",
+   "Procedural city",
+   "Cinematic camera"
   ],
-  "summary": "The heart of Montréal in the browser: real street grid, about 64,000 buildings, 25+ landmarks, traffic, seasons and a Meta Quest 3 mode.",
-  "problem": "Model a whole city that still runs smoothly in a browser tab and in a VR headset, without flicker or popping.",
-  "process": "Rebuilt the real 55-degree street grid with district-styled buildings, Mount Royal, the Old Port, bridges and the REM, signalised traffic and pedestrians, seasons, weather and night lights. Added a Quest 3 mode with teleport, wrist menu and map tablet.",
-  "outcome": "A living, explorable city, on desktop and in VR.",
-  "cover": "img/work/hero-montreal-island.webp",
+  "summary": "Downtown Toronto in the browser, lit by the real sun and the real time of day, with six cinematic camera moves and landmark labels.",
+  "problem": "Make a whole city feel alive, not like a static model, and keep it smooth in a browser tab.",
+  "process": "Built the skyline, harbour, islands and street grid in Three.js, tied the sky and shadows to the live clock, and added a cinematic camera with an explore mode, time-of-day controls and landmark labels.",
+  "outcome": "A city you can fly over at dawn, noon, sunset or night.",
+  "cover": "img/work/hero-toronto-live.webp",
   "gallery": [],
   "links": [
    [
     "Open the live build",
-    "https://irk15.github.io/3D-/montreal/"
-   ],
-   [
-    "Inspect source on GitHub",
-    "https://github.com/irk15/3D-/tree/main/montreal"
+    "https://irk15.github.io/3D-/toronto-live/"
    ]
   ]
  },
