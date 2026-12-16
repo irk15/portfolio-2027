@@ -1,4 +1,4 @@
-// Curated for presentation: the strongest 18. The rest are archived in /archive/projects-removed.json
+// Curated for presentation. Removed projects are archived in /archive/projects-removed.json
 export const projects = [
  {
   "slug": "spikeshields",
@@ -249,6 +249,31 @@ export const projects = [
   ]
  },
  {
+  "slug": "pokemon-challenge",
+  "name": "Pokémon Design Challenge",
+  "title": "Pokémon Design Challenge — Interactive Web Concept",
+  "year": "2025",
+  "cat": "Web",
+  "role": "UI & Web Designer",
+  "tools": [
+   "Figma",
+   "Framer",
+   "UI Design"
+  ],
+  "summary": "Interactive Pokémon fan-challenge homepage featuring collectible cards, episode highlights, and voting flows.",
+  "problem": "Reimagine a vibrant, community-driven landing page around modern UI concepts, collectible card selection, and high user engagement.",
+  "process": "Structured the experience around modern concepts, user engagement, and showcase creativity — featuring interactive card showcases and famous episode callouts.",
+  "outcome": "Shipped a live interactive Framer prototype site demonstrating bold character-led web layout.",
+  "cover": "img/work/pokemon-cover.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Visit live concept site",
+    "https://pokechallenge.framer.website/"
+   ]
+  ]
+ },
+ {
   "slug": "loblaws-kiosk",
   "name": "Loblaws Self-Checkout Kiosk Redesign",
   "title": "Loblaws Self-Checkout Kiosk Redesign",
@@ -477,6 +502,31 @@ export const projects = [
    [
     "Watch ad reel",
     "https://drive.google.com/file/d/1QxRfcjvjlyEBuRMGQaqIuCFaeXgfXjMi/view?usp=sharing"
+   ]
+  ]
+ },
+ {
+  "slug": "finofo-explainer",
+  "name": "Finofo",
+  "title": "Finofo — Explainer Motion Video",
+  "year": "2025",
+  "cat": "Motion",
+  "role": "Motion Designer",
+  "tools": [
+   "After Effects",
+   "Illustrator",
+   "Premiere Pro"
+  ],
+  "summary": "Product explainer motion video translating Finofo financial workflows into clean animated storytelling.",
+  "problem": "Communicate product value quickly and clearly through rhythmic visual transitions and crisp UI/brand motion.",
+  "process": "Storyboarded key product beats, designed custom graphic frames, and animated typography, UI callouts, and camera pacing.",
+  "outcome": "Delivered a polished explainer video hosted for stakeholder and portfolio playback.",
+  "cover": "img/work/finofo-cover.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Watch explainer video",
+    "https://drive.google.com/file/d/1n8R5PVxZccqTZ7tN8e0luDUkDqPPnbcZ/view?usp=sharing"
    ]
   ]
  },
