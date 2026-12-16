@@ -421,6 +421,32 @@ export const projects = [
   ]
  },
  {
+  "slug": "plateau-montreal",
+  "name": "Plateau · Montréal",
+  "title": "Plateau · Montréal — Cel-Shaded 3D Game World",
+  "year": "2026",
+  "cat": "Games",
+  "role": "Creative Technologist & Game Developer",
+  "tools": [
+   "Three.js",
+   "Custom cel shaders",
+   "Mixamo",
+   "Online multiplayer"
+  ],
+  "summary": "An anime-styled, walkable Plateau-Mont-Royal: climbable staircases, BIXI bikes, drivable cars, Montréal landmarks and online missions.",
+  "problem": "Build an open-world neighbourhood with expressive, ink-outlined visuals that holds a high frame rate in a browser tab.",
+  "process": "Wrote custom cel shaders with ink outlines, rigged Mixamo characters, added bike and car driving, golden-hour and night lighting, and room-based online play.",
+  "outcome": "A playable 3D game on keyboard, touch or gamepad.",
+  "cover": "img/work/hero-plateau-montreal.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Play Plateau · Montréal",
+    "https://irk15.github.io/3D-/montreal-anime/"
+   ]
+  ]
+ },
+ {
   "slug": "uber-be-there",
   "name": "Uber · Be There",
   "title": "Uber · Be There — Code-Animated Spec Ad",
