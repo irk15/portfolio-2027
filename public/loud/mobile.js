@@ -69,3 +69,11 @@ const mark = () => {
   $$('a', menu).forEach(a => a.classList.toggle('on', a.dataset.to === here));
 };
 addEventListener('scroll', mark, {passive: true}); mark();
+
+// iOS Safari fallback: swallow the second tap of a quick double tap so it can't zoom
+let lastTap = 0;
+document.addEventListener('touchend', e => {
+  const now = Date.now();
+  if (now - lastTap < 320 && e.touches.length === 0 && !e.target.closest('input,textarea,select')) e.preventDefault();
+  lastTap = now;
+}, {passive: false});
