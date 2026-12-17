@@ -97,6 +97,107 @@ export const projects = [
   ]
  },
  {
+  "slug": "cheetos-x-fifa",
+  "name": "Cheetos × FIFA 2026",
+  "title": "Cheetos × FIFA 2026 — AI Video Spec Ad",
+  "year": "2026",
+  "cat": "Advertising",
+  "role": "Creative Director & Motion Producer",
+  "tools": [
+   "AI Video Generation",
+   "Premiere Pro",
+   "After Effects",
+   "Art Direction"
+  ],
+  "summary": "Fan-made 2026 campaign spot — \"snack different, play different.\" Fan-made concept, not commissioned by the brands.",
+  "problem": "Capture World Cup 2026 cultural hype with a high-energy, social-first vertical video concept pairing Cheetos snack attitude with football energy.",
+  "process": "Directed AI-assisted video generation, pacing, typography framing, and sound-driven cuts tailored for 9:16 vertical social feeds.",
+  "outcome": "Published as a fan-made collab spot on Instagram.",
+  "cover": "img/work/cheetos-fifa-cover.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Watch reel on Instagram",
+    "https://www.instagram.com/p/DXmjrKYEcjA/"
+   ]
+  ]
+ },
+ {
+  "slug": "leons-comfortable",
+  "name": "Leon's",
+  "title": "Leon's — That's Comfortable (2026)",
+  "year": "2026",
+  "cat": "Advertising",
+  "role": "Creative Director & Motion Producer",
+  "tools": [
+   "Premiere Pro",
+   "After Effects",
+   "Art Direction"
+  ],
+  "summary": "2026 commercial ad reel for Leon's combining product storytelling with cinematic pacing.",
+  "problem": "Translate Leon's comfort-first furniture positioning into a snappy, visually tactile 2026 ad reel.",
+  "process": "Developed visual framing, rhythm, motion transitions, and typography pacing around the campaign theme.",
+  "outcome": "Delivered the ad reel video spot showcased in the 2026 advertising collection.",
+  "cover": "img/work/leons-cover.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Watch ad reel",
+    "https://drive.google.com/file/d/1QxRfcjvjlyEBuRMGQaqIuCFaeXgfXjMi/view?usp=sharing"
+   ]
+  ]
+ },
+ {
+  "slug": "pokemon-challenge",
+  "name": "Pokémon Design Challenge",
+  "title": "Pokémon Design Challenge — Interactive Web Concept",
+  "year": "2025",
+  "cat": "Web",
+  "role": "UI & Web Designer",
+  "tools": [
+   "Figma",
+   "Framer",
+   "UI Design"
+  ],
+  "summary": "Interactive Pokémon fan-challenge homepage featuring collectible cards, episode highlights, and voting flows.",
+  "problem": "Reimagine a vibrant, community-driven landing page around modern UI concepts, collectible card selection, and high user engagement.",
+  "process": "Structured the experience around modern concepts, user engagement, and showcase creativity — featuring interactive card showcases and famous episode callouts.",
+  "outcome": "Shipped a live interactive Framer prototype site demonstrating bold character-led web layout.",
+  "cover": "img/work/pokemon-cover.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Visit live concept site",
+    "https://pokechallenge.framer.website/"
+   ]
+  ]
+ },
+ {
+  "slug": "finofo-explainer",
+  "name": "Finofo",
+  "title": "Finofo — Explainer Motion Video",
+  "year": "2025",
+  "cat": "Motion",
+  "role": "Motion Designer",
+  "tools": [
+   "After Effects",
+   "Illustrator",
+   "Premiere Pro"
+  ],
+  "summary": "Product explainer motion video translating Finofo financial workflows into clean animated storytelling.",
+  "problem": "Communicate product value quickly and clearly through rhythmic visual transitions and crisp UI/brand motion.",
+  "process": "Storyboarded key product beats, designed custom graphic frames, and animated typography, UI callouts, and camera pacing.",
+  "outcome": "Delivered a polished explainer video hosted for stakeholder and portfolio playback.",
+  "cover": "img/work/finofo-cover.webp",
+  "gallery": [],
+  "links": [
+   [
+    "Watch explainer video",
+    "https://drive.google.com/file/d/1n8R5PVxZccqTZ7tN8e0luDUkDqPPnbcZ/view?usp=sharing"
+   ]
+  ]
+ },
+ {
   "slug": "apex-garage",
   "name": "APEX // GARAGE",
   "title": "APEX // GARAGE — 3D WebGL 2 Showroom & Racing",
@@ -241,31 +342,6 @@ export const projects = [
    [
     "Redesign concept 2",
     "https://irk15.github.io/3D-/cambreeze-air/"
-   ]
-  ]
- },
- {
-  "slug": "pokemon-challenge",
-  "name": "Pokémon Design Challenge",
-  "title": "Pokémon Design Challenge — Interactive Web Concept",
-  "year": "2025",
-  "cat": "Web",
-  "role": "UI & Web Designer",
-  "tools": [
-   "Figma",
-   "Framer",
-   "UI Design"
-  ],
-  "summary": "Interactive Pokémon fan-challenge homepage featuring collectible cards, episode highlights, and voting flows.",
-  "problem": "Reimagine a vibrant, community-driven landing page around modern UI concepts, collectible card selection, and high user engagement.",
-  "process": "Structured the experience around modern concepts, user engagement, and showcase creativity — featuring interactive card showcases and famous episode callouts.",
-  "outcome": "Shipped a live interactive Framer prototype site demonstrating bold character-led web layout.",
-  "cover": "img/work/pokemon-cover.webp",
-  "gallery": [],
-  "links": [
-   [
-    "Visit live concept site",
-    "https://pokechallenge.framer.website/"
    ]
   ]
  },
@@ -473,82 +549,6 @@ export const projects = [
    [
     "Inspect source on GitHub",
     "https://github.com/irk15/3D-/tree/main/uber-ad"
-   ]
-  ]
- },
- {
-  "slug": "cheetos-x-fifa",
-  "name": "Cheetos × FIFA 2026",
-  "title": "Cheetos × FIFA 2026 — AI Video Spec Ad",
-  "year": "2026",
-  "cat": "Advertising",
-  "role": "Creative Director & Motion Producer",
-  "tools": [
-   "AI Video Generation",
-   "Premiere Pro",
-   "After Effects",
-   "Art Direction"
-  ],
-  "summary": "Fan-made 2026 campaign spot — \"snack different, play different.\" Fan-made concept, not commissioned by the brands.",
-  "problem": "Capture World Cup 2026 cultural hype with a high-energy, social-first vertical video concept pairing Cheetos snack attitude with football energy.",
-  "process": "Directed AI-assisted video generation, pacing, typography framing, and sound-driven cuts tailored for 9:16 vertical social feeds.",
-  "outcome": "Published as a fan-made collab spot on Instagram.",
-  "cover": "img/work/cheetos-fifa-cover.webp",
-  "gallery": [],
-  "links": [
-   [
-    "Watch reel on Instagram",
-    "https://www.instagram.com/p/DXmjrKYEcjA/"
-   ]
-  ]
- },
- {
-  "slug": "leons-comfortable",
-  "name": "Leon's",
-  "title": "Leon's — That's Comfortable (2026)",
-  "year": "2026",
-  "cat": "Advertising",
-  "role": "Creative Director & Motion Producer",
-  "tools": [
-   "Premiere Pro",
-   "After Effects",
-   "Art Direction"
-  ],
-  "summary": "2026 commercial ad reel for Leon's combining product storytelling with cinematic pacing.",
-  "problem": "Translate Leon's comfort-first furniture positioning into a snappy, visually tactile 2026 ad reel.",
-  "process": "Developed visual framing, rhythm, motion transitions, and typography pacing around the campaign theme.",
-  "outcome": "Delivered the ad reel video spot showcased in the 2026 advertising collection.",
-  "cover": "img/work/leons-cover.webp",
-  "gallery": [],
-  "links": [
-   [
-    "Watch ad reel",
-    "https://drive.google.com/file/d/1QxRfcjvjlyEBuRMGQaqIuCFaeXgfXjMi/view?usp=sharing"
-   ]
-  ]
- },
- {
-  "slug": "finofo-explainer",
-  "name": "Finofo",
-  "title": "Finofo — Explainer Motion Video",
-  "year": "2025",
-  "cat": "Motion",
-  "role": "Motion Designer",
-  "tools": [
-   "After Effects",
-   "Illustrator",
-   "Premiere Pro"
-  ],
-  "summary": "Product explainer motion video translating Finofo financial workflows into clean animated storytelling.",
-  "problem": "Communicate product value quickly and clearly through rhythmic visual transitions and crisp UI/brand motion.",
-  "process": "Storyboarded key product beats, designed custom graphic frames, and animated typography, UI callouts, and camera pacing.",
-  "outcome": "Delivered a polished explainer video hosted for stakeholder and portfolio playback.",
-  "cover": "img/work/finofo-cover.webp",
-  "gallery": [],
-  "links": [
-   [
-    "Watch explainer video",
-    "https://drive.google.com/file/d/1n8R5PVxZccqTZ7tN8e0luDUkDqPPnbcZ/view?usp=sharing"
    ]
   ]
  },
