@@ -1,13 +1,13 @@
-// Multicolour accent that shifts hue from section to section. The skills cards keep their own palette.
+// Accent built on Pantone 2027 Aqua Splash (#85CED1), shifting through its harmonies from section to section. The skills cards keep their own palette.
 const root = document.documentElement;
 // id: [dark fill, dark text, light fill, light text]
 const HUES = {
-  hello:   ['#5b7bff', '#5b7bff', '#9db0ff', '#2b3bd1'], // electric blue
-  work:    ['#ff5fa8', '#ff5fa8', '#ffa3cf', '#c4125f'], // hot pink
-  skills:  ['#ffb020', '#ffb020', '#ffd27a', '#a86500'], // amber
-  journey: ['#2fe0a0', '#2fe0a0', '#8ff0cb', '#087a52'], // mint green
-  words:   ['#b07bff', '#b07bff', '#d4b8ff', '#7a2bd6'], // violet
-  contact: ['#ff6a4d', '#ff6a4d', '#ffab9a', '#c2331a'], // coral
+  hello:   ['#85ced1', '#85ced1', '#85ced1', '#1f7f84'], // Aqua Splash
+  work:    ['#f09a86', '#f09a86', '#f4b9ab', '#b5472f'], // its complement, soft coral
+  skills:  ['#e8c878', '#e8c878', '#efd9a0', '#8a6a12'], // sand
+  journey: ['#5cc1c4', '#5cc1c4', '#85ced1', '#13696e'], // deep sea
+  words:   ['#b4e0cf', '#b4e0cf', '#c9ebdd', '#2f7a5e'], // sea foam
+  contact: ['#85ced1', '#85ced1', '#85ced1', '#1f7f84'], // Aqua Splash
 };
 const ids = Object.keys(HUES);
 let here = '';

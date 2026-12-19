@@ -1,10 +1,10 @@
 /* Black and white, with one electric accent that shifts hue per section kept for the things that guide the eye:
    your surname, where you are in the menu, the active control and the main link. */
-:root{--bg:#0b0b0c;--bone:#f2f2f0;--mute:#8f8f92;--acid:#f2f2f0;--hot:#6f8cff;--hot-ink:#6f8cff;--line:#ffffff21;--card:#151517;--fade:#0e0e0ff0;
+:root{--bg:#0c1319;--bone:#eaf4f4;--mute:#8a9aa2;--acid:#eaf4f4;--hot:#85ced1;--hot-ink:#85ced1;--line:#ffffff21;--card:#131c24;--fade:#0c1319f0;
   --grad:linear-gradient(var(--hot),var(--hot));
-  --m-accent:#6f8cff;--m-shell:#f2f2f0;--m-dark:#111113;--m-card:#18181a;--m-lap:#303033;--m-body:#8b8b8f;--m-warm:#c4c4c6;--m-line:#ffffff40}
-:root[data-theme=light]{--bg:#f5f5f3;--bone:#0e0e0f;--mute:#68686c;--acid:#0e0e0f;--hot:#9db0ff;--hot-ink:#2b3bd1;--line:#0e0e0f21;--card:#ffffff;--fade:#fbfbfaf0;
-  --m-accent:#2b3bd1;--m-shell:#ffffff;--m-dark:#161618;--m-card:#ffffff;--m-lap:#3a3a3d;--m-body:#a2a2a6;--m-warm:#55555a;--m-line:#0e0e0f48}
+  --m-accent:#85ced1;--m-shell:#eaf4f4;--m-dark:#111113;--m-card:#18181a;--m-lap:#303033;--m-body:#8b8b8f;--m-warm:#c4c4c6;--m-line:#ffffff40}
+:root[data-theme=light]{--bg:#eef4f4;--bone:#0f1a21;--mute:#587078;--acid:#0f1a21;--hot:#85ced1;--hot-ink:#1f7f84;--line:#0f1a2121;--card:#ffffff;--fade:#f3f8f8f0;
+  --m-accent:#1f7f84;--m-shell:#ffffff;--m-dark:#161618;--m-card:#ffffff;--m-lap:#3a3a3d;--m-body:#a2a2a6;--m-warm:#55555a;--m-line:#0e0e0f48}
 
 /* headings: white for the statement, grey for its second half */
 em{color:var(--mute)}
@@ -89,6 +89,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(
 .bar .pill{height:38px;box-sizing:border-box;display:inline-flex;align-items:center;margin-top:0;margin-bottom:0;align-self:center}
 @media (max-width:1000px){.bar{align-items:start}.bar .pill{height:auto;align-self:start}}
 
-@property --hot{syntax:"<color>";inherits:true;initial-value:#6f8cff}
-@property --hot-ink{syntax:"<color>";inherits:true;initial-value:#6f8cff}
+@property --hot{syntax:"<color>";inherits:true;initial-value:#85ced1}
+@property --hot-ink{syntax:"<color>";inherits:true;initial-value:#85ced1}
 :root{transition:--hot .7s ease,--hot-ink .7s ease}
