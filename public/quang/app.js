@@ -97,19 +97,23 @@
   /* ---------- loader: glitch counter, flips to italic at 100% ---------- */
   const loader = $('.loader'), num = $('.num', loader);
   document.body.classList.add('is-loading');
-  let n = 0;
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  scrollTo(0, 0);
+  let n = 0, gp = 0, sceneDone = false;
+  window.__setProgress = r => { gp = Math.max(gp, r); };
+  window.__sceneResolve = () => { sceneDone = true; };
+  setTimeout(() => { sceneDone = true; }, 15000);
   const finish = () => {
     loader.classList.add('done');
     document.body.classList.remove('is-loading');
     $$('.hero .rev').forEach((el, i) => setTimeout(() => el.classList.add('in'), 450 + i * 110));
     $$('[data-count]').forEach(el => setTimeout(() => countUp(el), 900));
   };
-  if (calm) { num.textContent = '100%'; finish(); }
+  if (calm) { num.textContent = '100%'; setTimeout(finish, 300); }
   else {
-    const loaded = new Promise(r => (document.readyState === 'complete' ? r() : addEventListener('load', r)));
-    let ready = false; loaded.then(() => ready = true);
     const step = () => {
-      const cap = ready ? 100 : 94;
+      const ready = sceneDone && document.readyState === 'complete';
+      const cap = ready ? 100 : Math.min(94, 8 + Math.round(gp * 86));
       n = Math.min(cap, n + (n < 60 ? 3 : n < 90 ? 2 : 1) + (Math.random() < .3 ? 2 : 0));
       num.textContent = n + '%';
       if (Math.random() < .35) { num.classList.add('glitch'); setTimeout(() => num.classList.remove('glitch'), 90); }
@@ -118,4 +122,17 @@
     };
     step();
   }
+
+  /* ---------- nav: jump into the 3D acts (viewport heights), else normal anchors ---------- */
+  $$('.bar nav a').forEach(a => a.addEventListener('click', e => {
+    const vh = a.dataset.vh;
+    if (vh && !document.documentElement.classList.contains('no-gl')) {
+      e.preventDefault(); scrollTo({top: +vh * innerHeight, behavior: 'smooth'});
+    }
+  }));
+  const tickHover = () => {
+    if (document.body.classList.contains('hovering')) cur.classList.add('big');
+    requestAnimationFrame(tickHover);
+  };
+  if (fine) tickHover();
 })();
