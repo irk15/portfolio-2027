@@ -92,3 +92,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(
 @property --hot{syntax:"<color>";inherits:true;initial-value:#4281ff}
 @property --hot-ink{syntax:"<color>";inherits:true;initial-value:#4281ff}
 :root{transition:--hot .7s ease,--hot-ink .7s ease}
+
+/* header: the time and the two pills stay together on the left, the section links on the right */
+@media (min-width:1001px){
+  .bar{justify-content:flex-start;gap:16px}
+  .bar .theme.pill{margin-left:10px}
+  .bar nav{margin-left:auto}
+}
