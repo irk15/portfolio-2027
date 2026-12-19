@@ -10,7 +10,7 @@
   .world.live canvas{opacity:1}
   .w-hint{position:absolute;right:36px;top:112px;margin:0;font:11px/1 ui-monospace,monospace;letter-spacing:.06em;color:var(--mute);pointer-events:none;transition:opacity .4s}
   .world.is-focus .w-hint{opacity:0}
-  .w-tip{position:absolute;left:0;top:0;z-index:4;padding:7px 12px;border-radius:99px;background:var(--hot);color:#0b0b0c;font:800 12px/1 system-ui;letter-spacing:.02em;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+  .w-tip{position:absolute;left:0;top:0;z-index:4;padding:7px 12px;border-radius:99px;background:var(--hot);color:var(--on-hot);font:800 12px/1 system-ui;letter-spacing:.02em;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
   .w-low{position:absolute;left:36px;right:36px;bottom:28px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;pointer-events:none}
   .w-low>*{pointer-events:auto}
   .w-main{transition:opacity .5s,translate .6s var(--ease)}
@@ -27,11 +27,11 @@
   .w-card .acts{display:flex;gap:10px;margin:0}
   .w-card .acts button{padding:12px 22px;border-radius:99px;border:1px solid color-mix(in srgb,var(--bone) 35%,transparent);background:var(--bg);color:var(--bone);font:700 14px/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap;transition:translate .25s var(--ease),border-color .25s}
   .w-card .acts button:hover{translate:0 -3px;border-color:var(--bone)}
-  .w-card .acts button.go{background:var(--hot);border-color:var(--hot);color:#0b0b0c}
+  .w-card .acts button.go{background:var(--hot);border-color:var(--hot);color:var(--on-hot)}
   .w-nav{display:flex;gap:8px;margin-left:auto}
   .w-nav button{padding:13px 22px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);font-weight:700;font-size:16px;color:var(--bone);transition:background .25s,color .25s,border-color .25s,translate .3s var(--ease)}
   .w-nav button.on,.w-nav button:hover{border-color:var(--hot);translate:0 -3px}
-  .w-nav button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#0b0b0c}
+  .w-nav button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on-hot)}
   .world.flat .w-hint{display:none}
 }
 

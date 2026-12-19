@@ -152,5 +152,3 @@
 @media (prefers-reduced-motion:reduce){.sk{cursor:default}.nudge{display:none}.stage *{animation:none!important}}
 
 /* the capability cards keep their own original palette, whatever the site accent is */
-.skills,.skhead{--hot:#ff5b2e;--hot-ink:#ff5b2e;--card:#151517}
-:root[data-theme=light] .skills,:root[data-theme=light] .skhead{--hot:#e2460f;--hot-ink:#e2460f;--card:#ffffff}

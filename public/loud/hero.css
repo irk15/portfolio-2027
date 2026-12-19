@@ -31,7 +31,7 @@
 .code .toy:focus-within{outline:1px dashed var(--hot);outline-offset:8px}
 .code .css{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--mute)}
 .code .css button{font:inherit;color:var(--bone);padding:0 4px;border-bottom:1px dashed var(--hot);cursor:ew-resize;touch-action:none;min-width:5ch}
-.code .css button:hover{background:var(--hot);color:#0b0b0c}
+.code .css button:hover{background:var(--hot);color:var(--on-hot)}
 
 /* animate: springs and onion skin */
 .animate .toy{display:flex;align-items:flex-end}
@@ -54,7 +54,7 @@
 .strip .acts{display:flex;gap:10px;margin:0}
 .acts a{padding:12px 22px;border-radius:99px;border:1px solid color-mix(in srgb,var(--bone) 35%,transparent);background:var(--bg);font-weight:700;font-size:14px;white-space:nowrap;transition:translate .25s var(--ease),border-color .25s}
 .acts a:hover{translate:0 -3px;border-color:var(--bone)}
-.acts a.go{background:var(--hot);border-color:var(--hot);color:#0b0b0c}
+.acts a.go{background:var(--hot);border-color:var(--hot);color:var(--on-hot)}
 
 @media (min-width:1001px){
   .hero{padding:108px 36px 28px;min-height:600px;gap:14px}

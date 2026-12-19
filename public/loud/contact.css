@@ -40,8 +40,8 @@
   transition:background-color .25s,color .25s,border-color .25s,scale .5s cubic-bezier(.34,2.2,.5,1),padding .3s}
 .chips button:hover{border-color:var(--hot)}
 .chips button:active{scale:.92}
-.chips button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#0b0b0c;padding-left:30px}
-.chips button::before{content:"";position:absolute;left:13px;top:50%;width:9px;height:5px;border:solid #0b0b0c;border-width:0 0 2px 2px;rotate:-45deg;translate:0 -70%;scale:0;transition:scale .35s cubic-bezier(.34,2.2,.5,1)}
+.chips button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on-hot);padding-left:30px}
+.chips button::before{content:"";position:absolute;left:13px;top:50%;width:9px;height:5px;border:solid var(--on-hot);border-width:0 0 2px 2px;rotate:-45deg;translate:0 -70%;scale:0;transition:scale .35s cubic-bezier(.34,2.2,.5,1)}
 .chips button[aria-pressed=true]::before{scale:1}
 .chips button.pop{animation:chip .55s cubic-bezier(.34,2.2,.5,1)}
 @keyframes chip{0%{scale:1}35%{scale:1.14 .9}70%{scale:.96 1.05}100%{scale:1}}
@@ -75,13 +75,13 @@
 .go{display:flex;align-items:center;gap:18px}
 .meter{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
 .meter i{display:block;height:100%;width:var(--done,0%);background:var(--hot);border-radius:inherit;transition:width .7s cubic-bezier(.34,1.6,.5,1)}
-.send{display:flex;align-items:center;gap:10px;padding:16px 26px;border-radius:99px;background:var(--hot);color:#0b0b0c;font-weight:800;font-size:16px;letter-spacing:.01em;
+.send{display:flex;align-items:center;gap:10px;padding:16px 26px;border-radius:99px;background:var(--hot);color:var(--on-hot);font-weight:800;font-size:16px;letter-spacing:.01em;
   box-shadow:0 18px 34px -16px var(--hot);transition:scale .45s cubic-bezier(.34,2,.5,1);will-change:transform}
 .send svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:translate .4s cubic-bezier(.34,2,.5,1)}
 .send:hover svg{translate:3px -3px}
 .send:active{scale:.94}
 .plane{position:fixed;z-index:80;width:34px;height:34px;pointer-events:none;color:var(--hot-ink);filter:drop-shadow(0 8px 10px #0008)}
-.plane svg{width:100%;height:100%;fill:var(--hot);stroke:#0b0b0c;stroke-width:1.2;stroke-linejoin:round}
+.plane svg{width:100%;height:100%;fill:var(--hot);stroke:var(--on-hot);stroke-width:1.2;stroke-linejoin:round}
 
 .stamp{position:absolute;right:22px;top:58px;padding:10px 14px;border:3px solid var(--hot);border-radius:10px;color:var(--hot-ink);font:900 18px/.95 L,Impact,sans-serif;text-transform:uppercase;text-align:center;
   rotate:-14deg;opacity:0;scale:2.2;pointer-events:none;transition:opacity .2s,scale .45s cubic-bezier(.3,1.7,.5,1);mix-blend-mode:normal;background:color-mix(in srgb,var(--card) 70%,transparent)}

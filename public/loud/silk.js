@@ -30,8 +30,8 @@ void main(){
   float rim=pow(max(dot(n,normalize(vec3(-.8,-.5,.4))),0.),6.);
   float near=exp(-dot(p-m,p-m)*2.4);
   vec3 hot=uhot;
-  vec3 dark=vec3(.04,.045,.055)+vec3(.095)*lit*lit+vec3(.28)*shine*(.25+.75*near)+hot*rim*.3+hot*(.018+.06*lit);
-  vec3 pale=mix(vec3(.85,.865,.89),vec3(.96,.965,.975),smoothstep(.05,.85,lit))+vec3(.05)*shine*(.4+near);
+  vec3 dark=vec3(.078,.036,.042)+vec3(.095)*lit*lit+vec3(.28)*shine*(.25+.75*near)+hot*rim*.3+hot*(.018+.06*lit);
+  vec3 pale=mix(vec3(.80,.855,.93),vec3(1.,.965,.91),smoothstep(.05,.85,lit))+vec3(.05)*shine*(.4+near);
   pale=mix(pale,mix(vec3(1.),uhot,.5),rim*.16);
   vec3 col=mix(dark,pale,light);
   col+=(hash(gl_FragCoord.xy+fract(time)*61.)-.5)*mix(.014,.008,light);
@@ -77,8 +77,8 @@ function start() {
   document.documentElement.addEventListener('pointerleave', () => target = null);
 
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-  let goal = hex(root.dataset.hot || '#ffab1a'), cur = goal.slice();
-  addEventListener('hue', () => { goal = hex(root.dataset.hot || '#ffab1a'); if (calm) { cur = goal.slice(); paint(); } });
+  let goal = hex(root.dataset.hot || '#e02a38'), cur = goal.slice();
+  addEventListener('hue', () => { goal = hex(root.dataset.hot || '#e02a38'); if (calm) { cur = goal.slice(); paint(); } });
   function paint() {
     gl.uniform2f(u.res, canvas.width, canvas.height);
     gl.uniform2f(u.at, x, y);
