@@ -1,7 +1,7 @@
 // One accent: neon red. Kept as a table so a section can get its own hue later. from section to section. The skills cards keep their own palette.
 const root = document.documentElement;
 // id: [dark fill, dark text, light fill, light text]
-const ONE = ['#4aa3ff', '#4aa3ff', '#9cc6ff', '#1763d1']; // neon red, the single accent
+const ONE = ['#4281ff', '#4281ff', '#7da3ff', '#1f45d6']; // neon red, the single accent
 const HUES = {hello: ONE, work: ONE, skills: ONE, journey: ONE, words: ONE, contact: ONE};
 const ids = Object.keys(HUES);
 let here = '';
