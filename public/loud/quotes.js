@@ -79,34 +79,28 @@ deck.parentElement.addEventListener('pointermove', e => {
   });
 });
 
-// phones: a stack. Every name and headline shows at once; a tap opens that person's full words.
+// phones: a swipeable row. Every card shows its full words; dots show where you are.
 const narrow = matchMedia('(max-width:1000px)');
-let open = 0;
-function stack() {
-  cards.forEach((c, i) => {
-    const head = $('.by', c), fold = $('.fold', c);
-    if (!narrow.matches) {
-      c.classList.remove('open'); fold.inert = false;
-      ['role', 'tabindex', 'aria-expanded'].forEach(a => head.removeAttribute(a));
-      return;
-    }
-    c.classList.toggle('open', i === open); fold.inert = i !== open;
-    head.setAttribute('role', 'button'); head.tabIndex = 0; head.setAttribute('aria-expanded', i === open);
-  });
+const dots = document.createElement('div');
+dots.className = 'kdots'; dots.setAttribute('role', 'tablist'); dots.setAttribute('aria-label', 'Choose a recommendation');
+dots.innerHTML = people.map((p, i) => `<button type="button" role="tab" aria-label="${p.name}"></button>`).join('');
+deck.after(dots);
+const dotBtns = $$('button', dots);
+function mark(i) { dotBtns.forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-selected', k === i); }); }
+function nearest() {
+  const mid = deck.scrollLeft + deck.clientWidth / 2;
+  let best = 0, gap = 1e9;
+  cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < gap) { gap = d; best = i; } });
+  return best;
 }
-function show(i) {
-  if (!narrow.matches) return;
-  open = open === i ? -1 : i; stack();    // the cross closes it again
-  if (open < 0) return;
-  // closing the card above can carry this one off the top of the screen
-  setTimeout(() => { const t = cards[i].getBoundingClientRect().top; if (t < 8) scrollBy({top: t - 16, behavior: calm ? 'auto' : 'smooth'}); }, 420);
-}
-cards.forEach((c, i) => {
-  c.addEventListener('click', e => { if (!e.target.closest('a') && (i !== open || e.target.closest('.by'))) show(i); });
-  $('.by', c).addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); } });
-});
-narrow.addEventListener('change', stack);
-stack();
+let raf = 0;
+deck.addEventListener('scroll', () => { if (!narrow.matches || raf) return; raf = requestAnimationFrame(() => { raf = 0; mark(nearest()); }); }, {passive: true});
+dotBtns.forEach((d, i) => d.addEventListener('click', () => {
+  const c = cards[i];
+  deck.scrollTo({left: c.offsetLeft - (deck.clientWidth - c.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth'});
+}));
+narrow.addEventListener('change', () => { deck.scrollLeft = 0; mark(0); });
+mark(0);
 
 // the deal
 if (!calm) {
@@ -118,7 +112,7 @@ if (!calm) {
     const phone = narrow.matches;
     cards.forEach((c, i) => {
       const dx = phone ? 0 : deck.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2);
-      const dy = phone ? 60 + i * 24 : deck.clientHeight / 2 - (c.offsetTop + c.offsetHeight / 2) + 60;
+      const dy = phone ? 40 : deck.clientHeight / 2 - (c.offsetTop + c.offsetHeight / 2) + 60;
       c.animate([{translate: `${dx}px ${dy}px`, rotate: `${(i - 1.5) * (phone ? 0 : 9)}deg`, opacity: 0}, {opacity: 1, offset: .35}, {}],
         {duration: 950, delay: i * 130, easing: 'cubic-bezier(.2,.8,.15,1)', fill: 'backwards'});
     });
