@@ -1,6 +1,6 @@
-import './settle.js?v=106';
-import {createMe} from './me.js?v=106';
-import {createSide} from './side.js?v=106';
+import './settle.js?v=107';
+import {createMe} from './me.js?v=107';
+import {createSide} from './side.js?v=107';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
