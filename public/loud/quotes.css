@@ -82,13 +82,13 @@
   .open .by b{padding-top:0}
   .open .by span{display:block}
   .kwall .big{margin:-24px 0 0 66px;padding-right:40px;font-size:16px;line-height:1.2;color:var(--mute);pointer-events:none}
-  .kwall .open .big{margin:24px 0 0;padding:0;font-size:27px;line-height:1.05;color:var(--hot)}
+  .kwall .open .big{margin:24px 0 0;padding:0;font-size:27px;line-height:1.05;color:var(--hot-ink)}
   .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
   .fold>div{display:block;min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .4s}
   .open .fold{grid-template-rows:1fr}
   .open .fold>div{visibility:visible;transition:none}
   .kwall blockquote{padding-top:16px;font-size:15.5px;line-height:1.7}
-  .kwall mark{color:var(--hot);background:none}
+  .kwall mark{color:var(--hot-ink);background:none}
   .kwall a{display:inline-block;margin:20px 0 2px}
   .kwall-note{display:none}
 }

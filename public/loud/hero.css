@@ -48,7 +48,7 @@
 .solid .body{position:relative;display:inline-block;transform-style:preserve-3d;height:.8em}
 .solid .body span{display:block;line-height:.8;position:absolute;left:0;top:0;transform:translateZ(calc((11px - var(--z) * 1px) * var(--thick,3.4)));color:color-mix(in srgb,var(--bone) 30%,var(--bg))}
 .solid .body span.front{position:relative;color:var(--bone)}
-.solid .body span.back{color:var(--hot)}
+.solid .body span.back{color:var(--hot-ink)}
 
 .hero h1.lead{margin:0;font:600 clamp(15px,1.25vw,20px)/1.4 T,system-ui,sans-serif;text-transform:none;white-space:normal;text-shadow:none;max-width:24ch;text-wrap:balance}
 .strip .acts{display:flex;gap:10px;margin:0}

@@ -17,7 +17,7 @@
 .jr-card.in>*{animation:jrin .7s var(--ease) backwards}
 .jr-card.in>:nth-child(2){animation-delay:.06s}.jr-card.in>:nth-child(3){animation-delay:.1s}.jr-card.in>:nth-child(4){animation-delay:.14s}.jr-card.in>:nth-child(5){animation-delay:.2s}.jr-card.in>:nth-child(6){animation-delay:.26s}.jr-card.in>:nth-child(7){animation-delay:.3s}
 @keyframes jrin{from{opacity:0;filter:blur(6px)}}
-.jr-when{font-weight:700;color:var(--hot);font-size:14px}
+.jr-when{font-weight:700;color:var(--hot-ink);font-size:14px}
 .jr-when span{color:var(--mute);font-weight:500;margin-left:12px}
 .jr-card h3{font-size:clamp(30px,2.8vw,44px);margin:6px 0 8px;line-height:1}
 .jr-role{font-weight:700;font-size:14px;margin-bottom:8px}
@@ -48,7 +48,7 @@
 .jr-nav ol b{font-size:16px;line-height:1}
 .jr-nav ol small{font-size:10.5px;white-space:nowrap;text-transform:none;letter-spacing:0}
 .jr-arrow{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #8886;font-size:17px}
-.jr-arrow:hover{border-color:var(--hot);color:var(--hot)}
+.jr-arrow:hover{border-color:var(--hot);color:var(--hot-ink)}
 .jr-nav ol,.jr-card ul{list-style:none}
 /* numbered points pinned to things in the scene */
 .jr-spot{position:absolute;z-index:2;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;padding:0;border:0;background:none;opacity:0;pointer-events:none;transition:opacity .4s}
@@ -56,7 +56,7 @@
 .jr-card{text-shadow:0 0 10px var(--bg),0 0 4px var(--bg)}.jr-end{text-shadow:none}
 .jr-spot i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--bone);border:2px solid var(--hot);font:800 12px/1 system-ui;font-style:normal;box-shadow:0 4px 14px #0006}
 .jr-spot.on i{animation:jrpulse 2.6s ease-out infinite;animation-delay:calc(var(--n)*.35s)}
-@keyframes jrpulse{0%{box-shadow:0 0 0 0 #ff5b2eaa,0 4px 14px #0006}60%,100%{box-shadow:0 0 0 11px #ff5b2e00,0 4px 14px #0006}}
+@keyframes jrpulse{0%{box-shadow:0 0 0 0 #e8ff3aaa,0 4px 14px #0006}60%,100%{box-shadow:0 0 0 11px #e8ff3a00,0 4px 14px #0006}}
 .jr-spot span{position:absolute;left:32px;top:50%;translate:0 -50%;white-space:nowrap;padding:5px 10px;border-radius:99px;background:var(--bg);color:var(--bone);border:1px solid #8885;font-size:11.5px;font-weight:600}
 .jr-spot.flip span{left:auto;right:32px}
 .jr-spot[aria-pressed=true] i{background:var(--hot);color:#0b0b0c}
@@ -64,7 +64,7 @@
 .jr-note[hidden]{display:none}
 .jr-note b{font-size:15px}
 .jr-note p{font-size:13px;line-height:1.5;margin-top:6px;color:var(--mute)}
-.jr-note a{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--hot);text-decoration:underline}
+.jr-note a{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--hot-ink);text-decoration:underline}
 .jr-x{position:absolute;top:8px;right:8px;width:30px;height:30px;font-size:20px;border-radius:50%}
 @media (min-width:1001px) and (max-height:760px){
   .jr-head{top:24px}.jr-head h2{font-size:42px}.jr-head p{font-size:12px}
@@ -92,7 +92,7 @@
 .jr-proof .jr-facts div{max-width:170px;border-top:2px solid var(--hot);padding-top:10px}
 .jr-proof .jr-facts dt{font:900 clamp(46px,4.8vw,86px)/.9 L,Impact,sans-serif;color:var(--bone)}
 .jr-proof .jr-facts dd{font-size:12.5px;margin-top:8px}
-.jr-gave{max-width:11.5em;margin:0;text-align:right;text-wrap:balance;font:400 clamp(21px,1.9vw,31px)/1.2 M,cursive;color:var(--hot)}
+.jr-gave{max-width:11.5em;margin:0;text-align:right;text-wrap:balance;font:400 clamp(21px,1.9vw,31px)/1.2 M,cursive;color:var(--hot-ink)}
 .jr-proof .jr-work{margin:0}
 .jr-proof .jr-end{margin:0;text-shadow:none}
 .jr-burst{position:absolute;z-index:0;left:63%;top:44%;width:60vmin;height:60vmin;margin:-30vmin 0 0 -30vmin;border-radius:50%;border:2px solid var(--hot);opacity:0;pointer-events:none}
@@ -107,7 +107,7 @@
 .jr-nav ol i::before{content:"";position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid #8888;z-index:1;box-sizing:border-box;transition:background .3s,border-color .3s,box-shadow .3s}
 .jr-nav ol .done i::before{border-color:var(--hot)}
 .jr-nav ol [aria-current=step] i::before{background:var(--hot);border-color:var(--hot);box-shadow:0 0 0 6px color-mix(in srgb,var(--hot) 25%,transparent)}
-.jr-nav ol [aria-current=step] strong{color:var(--hot)}
+.jr-nav ol [aria-current=step] strong{color:var(--hot-ink)}
 .jr-nav ol button{padding-top:6px}
 @media (min-width:1001px) and (max-height:760px){
   .jr-card{top:96px;bottom:118px}.jr-card h3{font-size:36px;margin:4px 0 6px}.jr-when em{display:inline;margin-right:10px}
@@ -172,7 +172,7 @@
 .jr-work a.star,.jr-work a.star img{width:184px}
 .jr-work a.star img{height:116px;border:2px solid var(--hot);box-shadow:0 18px 34px -20px var(--hot)}
 .jr-work a.star span{color:var(--bone);font-size:13px;font-weight:700}
-.jr-work a.star em{font-style:normal;color:var(--hot)}
+.jr-work a.star em{font-style:normal;color:var(--hot-ink)}
 @media (min-width:1001px) and (max-height:760px){.jr-work a.star,.jr-work a.star img{width:140px}.jr-work a.star img{height:78px}}
 @media (max-width:1000px){.jr-work a.star,.jr-work a.star img{width:clamp(96px,24svh,150px)}.jr-work a.star img{height:clamp(60px,15svh,92px)}.jr-work a.star span{display:block}}
 

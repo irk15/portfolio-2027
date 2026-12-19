@@ -20,7 +20,7 @@ function sizeField() {
   for (let y = gap / 2; y < H; y += gap) for (let x = gap / 2; x < W; x += gap) dots.push({x, y, ox: 0, oy: 0});
 }
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-let bone = '#f2f2f0', hot = '#ff5b2e';
+let bone = '#f2f2f0', hot = '#e8ff3a';
 const theme = () => { bone = css('--bone') || bone; hot = css('--hot') || hot; };
 new MutationObserver(theme).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 

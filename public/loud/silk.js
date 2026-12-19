@@ -29,10 +29,10 @@ void main(){
   float shine=pow(max(dot(reflect(-lamp,n),vec3(0,0,1)),0.),18.);
   float rim=pow(max(dot(n,normalize(vec3(-.8,-.5,.4))),0.),6.);
   float near=exp(-dot(p-m,p-m)*2.4);
-  vec3 hot=vec3(1.,.357,.18);
-  vec3 dark=vec3(.043,.043,.047)+vec3(.095)*lit*lit+vec3(.28)*shine*(.25+.75*near)+hot*rim*.17;
+  vec3 hot=vec3(.91,1.,.23);
+  vec3 dark=vec3(.043,.043,.047)+vec3(.095)*lit*lit+vec3(.28)*shine*(.25+.75*near)+hot*rim*.1;
   vec3 pale=mix(vec3(.855,.855,.85),vec3(.965,.965,.957),smoothstep(.05,.85,lit))+vec3(.05)*shine*(.4+near);
-  pale=mix(pale,vec3(1.,.66,.52),rim*.16);
+  pale=mix(pale,vec3(.95,.97,.7),rim*.16);
   vec3 col=mix(dark,pale,light);
   col+=(hash(gl_FragCoord.xy+fract(time)*61.)-.5)*mix(.014,.008,light);
   gl_FragColor=vec4(col,1.);

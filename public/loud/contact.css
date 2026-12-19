@@ -8,12 +8,12 @@
 .shout{font-size:clamp(54px,6.2vw,124px);line-height:.86;cursor:default;user-select:none}
 .shout .ln{display:block;white-space:nowrap}
 .shout .ln+.ln{margin-top:.08em}
-.shout em{color:var(--hot)!important;background:none!important;-webkit-text-fill-color:currentColor}
+.shout em{color:var(--hot-ink)!important;background:none!important;-webkit-text-fill-color:currentColor}
 .shout .l{display:inline-block;will-change:transform}
-.shout .l.hit{color:var(--hot)}
+.shout .l.hit{color:var(--hot-ink)}
 .now{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--bone);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 18px 9px 14px}
-.now i{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 #3ddc8466;animation:live 2s infinite}
-.now.late i{background:#ffd23f;box-shadow:0 0 0 0 #ffd23f66}
+.now i{width:9px;height:9px;border-radius:50%;background:#e8ff3a;box-shadow:0 0 0 0 #e8ff3a66;animation:live 2s infinite}
+.now.late i{background:#8f8f92;box-shadow:0 0 0 0 #8f8f9266}
 @keyframes live{70%{box-shadow:0 0 0 10px #0000}100%{box-shadow:0 0 0 0 #0000}}
 .ways{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .mail.big{display:grid;gap:3px;text-align:left;padding:16px 22px;border-radius:16px;font-size:clamp(15px,1.3vw,19px);background:var(--card);border:1px solid var(--line);white-space:nowrap;transition:border-color .3s,translate .5s cubic-bezier(.34,1.9,.5,1)}
@@ -33,7 +33,7 @@
 .ticket header span{font:600 11px ui-monospace,monospace;color:var(--mute);letter-spacing:.06em}
 .ticket fieldset{border:0;display:grid;gap:10px;min-width:0}
 .ticket legend{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.ticket legend i{font-style:normal;font-family:ui-monospace,monospace;color:var(--hot)}
+.ticket legend i{font-style:normal;font-family:ui-monospace,monospace;color:var(--hot-ink)}
 .ticket legend output{margin-left:auto;color:var(--bone);font-size:14px;letter-spacing:0;text-transform:none;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{position:relative;padding:10px 15px;border-radius:99px;border:1px solid var(--line);font-size:13.5px;line-height:1;color:var(--bone);background:transparent;
@@ -80,10 +80,10 @@
 .send svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:translate .4s cubic-bezier(.34,2,.5,1)}
 .send:hover svg{translate:3px -3px}
 .send:active{scale:.94}
-.plane{position:fixed;z-index:80;width:34px;height:34px;pointer-events:none;color:var(--hot);filter:drop-shadow(0 8px 10px #0008)}
+.plane{position:fixed;z-index:80;width:34px;height:34px;pointer-events:none;color:var(--hot-ink);filter:drop-shadow(0 8px 10px #0008)}
 .plane svg{width:100%;height:100%;fill:var(--hot);stroke:#0b0b0c;stroke-width:1.2;stroke-linejoin:round}
 
-.stamp{position:absolute;right:22px;top:58px;padding:10px 14px;border:3px solid var(--hot);border-radius:10px;color:var(--hot);font:900 18px/.95 L,Impact,sans-serif;text-transform:uppercase;text-align:center;
+.stamp{position:absolute;right:22px;top:58px;padding:10px 14px;border:3px solid var(--hot);border-radius:10px;color:var(--hot-ink);font:900 18px/.95 L,Impact,sans-serif;text-transform:uppercase;text-align:center;
   rotate:-14deg;opacity:0;scale:2.2;pointer-events:none;transition:opacity .2s,scale .45s cubic-bezier(.3,1.7,.5,1);mix-blend-mode:normal;background:color-mix(in srgb,var(--card) 70%,transparent)}
 .ticket.ready .stamp{opacity:.95;scale:1}
 

@@ -23,7 +23,7 @@
   .beyebrow{margin:0;color:var(--mute);font:600 11px system-ui;letter-spacing:.1em;text-transform:uppercase}
   .hero h1.blead{margin:0;font-size:30px;line-height:1.08;white-space:normal;text-shadow:none}
   .hero h1.blead>*{display:inline}
-  .brole{color:var(--hot)}
+  .brole{color:var(--hot-ink)}
   .breel{display:inline-block;height:1em;overflow:hidden;vertical-align:top;text-align:left}
   .reel-in{display:block;translate:0 0;transition:translate .5s cubic-bezier(.2,.9,.2,1)}
   .breel b{display:block;height:1em;line-height:1;font:inherit;color:inherit}

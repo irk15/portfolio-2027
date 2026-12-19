@@ -69,7 +69,7 @@ dialog::backdrop{background:#05040cb8;backdrop-filter:blur(10px)}
 .case dt{color:var(--mute);font-size:11px;text-transform:uppercase}
 .case .story{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
 .case h3{font-size:22px;margin-bottom:8px;color:var(--c)}
-:root[data-theme=light] .case h3{color:color-mix(in srgb,var(--c) 55%,#14112a)}
+:root[data-theme=light] .case h3{color:color-mix(in srgb,var(--c) 55%,#0e0e0f)}
 .case figure{margin-top:26px}.case figure img{width:100%;border-radius:14px}.case figcaption{color:var(--mute);font-size:12px;margin-top:8px}
 .case .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .case .links a{padding:11px 20px;border-radius:99px;border:1px solid var(--line)}

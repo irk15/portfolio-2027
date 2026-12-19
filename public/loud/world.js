@@ -3,7 +3,7 @@
 const wide = matchMedia('(min-width:1001px)');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const root = document.querySelector('.world');
-const V = '?v=87';
+const V = '?v=100';
 
 const AREAS = [
   {key: 'Brand', name: 'Brand & packaging', cat: 'Branding & Packaging', line: 'Identities, packaging and print that hold together from the shelf to the screen.'},
@@ -36,7 +36,7 @@ if (root) {
     const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     const C = {bone: new T.Color(), bg: new T.Color(), mute: new T.Color(), hot: new T.Color(), face: new T.Color()};
     const pal = () => {
-      C.bone.set(css('--bone') || '#eeeae0'); C.bg.set(css('--bg') || '#101114'); C.mute.set(css('--mute') || '#95969c'); C.hot.set(css('--hot') || '#ff5b2e');
+      C.bone.set(css('--bone') || '#eeeae0'); C.bg.set(css('--bg') || '#101114'); C.mute.set(css('--mute') || '#95969c'); C.hot.set(css('--hot') || '#e8ff3a');
       C.face.copy(C.bg).lerp(C.bone, .018);
     };
     pal();

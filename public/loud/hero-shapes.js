@@ -59,7 +59,7 @@ function codeTag(N) {
   const pts = ink(W, H, g => {
     g.font = '900 128px Menlo, Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = '#fff'; g.fillText('<', 66, 90);
-    g.fillStyle = '#f40'; g.fillText('/', 148, 90);
+    g.fillStyle = '#e8ff3a'; g.fillText('/', 148, 90);
     g.fillStyle = '#fff'; g.fillText('>', 222, 90);
   });
   const s = .0105, place = (x, y) => [(x - W / 2) * s, -(y - H / 2) * s, jit(.06)];
