@@ -20,8 +20,9 @@ function sizeField() {
   for (let y = gap / 2; y < H; y += gap) for (let x = gap / 2; x < W; x += gap) dots.push({x, y, ox: 0, oy: 0});
 }
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-let bone = '#f2f2f0', hot = '#e8ff3a';
-const theme = () => { bone = css('--bone') || bone; hot = css('--hot') || hot; };
+let bone = '#f2f2f0', hot = '#6f8cff';
+const theme = () => { bone = css('--bone') || bone; hot = document.documentElement.dataset.hot || css('--hot') || hot; };
+addEventListener('hue', theme);
 new MutationObserver(theme).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 
 function drawField(now) {

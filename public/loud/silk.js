@@ -6,7 +6,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const small = matchMedia('(max-width:1000px),(pointer:coarse)').matches;
 
 const FRAG = `precision highp float;
-uniform vec2 res,at;uniform float time,light;
+uniform vec2 res,at;uniform float time,light;uniform vec3 uhot;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
 float folds(vec2 p,vec2 m){
@@ -29,10 +29,10 @@ void main(){
   float shine=pow(max(dot(reflect(-lamp,n),vec3(0,0,1)),0.),18.);
   float rim=pow(max(dot(n,normalize(vec3(-.8,-.5,.4))),0.),6.);
   float near=exp(-dot(p-m,p-m)*2.4);
-  vec3 hot=vec3(.91,1.,.23);
-  vec3 dark=vec3(.043,.043,.047)+vec3(.095)*lit*lit+vec3(.28)*shine*(.25+.75*near)+hot*rim*.1;
+  vec3 hot=uhot;
+  vec3 dark=vec3(.043,.043,.047)+vec3(.095)*lit*lit+vec3(.28)*shine*(.25+.75*near)+hot*rim*.3+hot*(.018+.06*lit);
   vec3 pale=mix(vec3(.855,.855,.85),vec3(.965,.965,.957),smoothstep(.05,.85,lit))+vec3(.05)*shine*(.4+near);
-  pale=mix(pale,vec3(.95,.97,.7),rim*.16);
+  pale=mix(pale,mix(vec3(1.),uhot,.5),rim*.16);
   vec3 col=mix(dark,pale,light);
   col+=(hash(gl_FragCoord.xy+fract(time)*61.)-.5)*mix(.014,.008,light);
   gl_FragColor=vec4(col,1.);
@@ -56,7 +56,7 @@ function start() {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const p = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
-  const u = Object.fromEntries(['res', 'at', 'time', 'light'].map(n => [n, gl.getUniformLocation(prog, n)]));
+  const u = Object.fromEntries(['res', 'at', 'time', 'light', 'uhot'].map(n => [n, gl.getUniformLocation(prog, n)]));
 
   // satin is soft, so it is painted below screen resolution and scaled up
   let width = 0, height = 0;
@@ -76,11 +76,16 @@ function start() {
   addEventListener('touchmove', e => aim(e.touches[0]), {passive: true});
   document.documentElement.addEventListener('pointerleave', () => target = null);
 
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  let goal = hex('#6f8cff'), cur = goal.slice();
+  addEventListener('hue', () => { goal = hex(root.dataset.hot || '#6f8cff'); if (calm) { cur = goal.slice(); paint(); } });
   function paint() {
     gl.uniform2f(u.res, canvas.width, canvas.height);
     gl.uniform2f(u.at, x, y);
     gl.uniform1f(u.time, clock);
     gl.uniform1f(u.light, light);
+    for (let i = 0; i < 3; i++) cur[i] += (goal[i] - cur[i]) * .06;
+    gl.uniform3f(u.uhot, cur[0], cur[1], cur[2]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
