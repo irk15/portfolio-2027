@@ -1,7 +1,7 @@
-// One accent: Pantone 2027 Aqua Splash (#85CED1). Kept as a table so a section can get its own hue later. from section to section. The skills cards keep their own palette.
+// One accent: neon red. Kept as a table so a section can get its own hue later. from section to section. The skills cards keep their own palette.
 const root = document.documentElement;
 // id: [dark fill, dark text, light fill, light text]
-const ONE = ['#85ced1', '#85ced1', '#85ced1', '#1f7f84']; // Aqua Splash, the single accent
+const ONE = ['#ff2d4a', '#ff2d4a', '#ff4a60', '#d1001f']; // neon red, the single accent
 const HUES = {hello: ONE, work: ONE, skills: ONE, journey: ONE, words: ONE, contact: ONE};
 const ids = Object.keys(HUES);
 let here = '';
