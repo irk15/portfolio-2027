@@ -1,14 +1,8 @@
-// Accent built on Pantone 2027 Aqua Splash (#85CED1), shifting through its harmonies from section to section. The skills cards keep their own palette.
+// One accent: Pantone 2027 Aqua Splash (#85CED1). Kept as a table so a section can get its own hue later. from section to section. The skills cards keep their own palette.
 const root = document.documentElement;
 // id: [dark fill, dark text, light fill, light text]
-const HUES = {
-  hello:   ['#85ced1', '#85ced1', '#85ced1', '#1f7f84'], // Aqua Splash
-  work:    ['#f09a86', '#f09a86', '#f4b9ab', '#b5472f'], // its complement, soft coral
-  skills:  ['#e8c878', '#e8c878', '#efd9a0', '#8a6a12'], // sand
-  journey: ['#5cc1c4', '#5cc1c4', '#85ced1', '#13696e'], // deep sea
-  words:   ['#b4e0cf', '#b4e0cf', '#c9ebdd', '#2f7a5e'], // sea foam
-  contact: ['#85ced1', '#85ced1', '#85ced1', '#1f7f84'], // Aqua Splash
-};
+const ONE = ['#85ced1', '#85ced1', '#85ced1', '#1f7f84']; // Aqua Splash, the single accent
+const HUES = {hello: ONE, work: ONE, skills: ONE, journey: ONE, words: ONE, contact: ONE};
 const ids = Object.keys(HUES);
 let here = '';
 const apply = () => {
