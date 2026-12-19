@@ -1,5 +1,5 @@
 // Colour, living background, category explorer, case studies, quick menu.
-import {projects} from './projects.js?v=107';
+import {projects} from './projects.js?v=108';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -126,7 +126,7 @@ function draw() {
 const run = i => { const a = hits[i]; if (!a) return; pal.close(); a[2](); };
 const openPal = () => { if (box.open || pal.open) return; input.value = ''; pick = 0; draw(); pal.showModal(); };
 addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.open ? pal.close() : openPal(); } });
-$('.cmd').addEventListener('click', openPal);
+$('.cmd')?.addEventListener('click', openPal);
 input.addEventListener('input', () => { pick = 0; draw(); });
 input.addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pick = (pick + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % (hits.length || 1); draw(); }

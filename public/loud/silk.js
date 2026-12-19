@@ -77,8 +77,8 @@ function start() {
   document.documentElement.addEventListener('pointerleave', () => target = null);
 
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-  let goal = hex(root.dataset.hot || '#3d7bff'), cur = goal.slice();
-  addEventListener('hue', () => { goal = hex(root.dataset.hot || '#3d7bff'); if (calm) { cur = goal.slice(); paint(); } });
+  let goal = hex(root.dataset.hot || '#4aa3ff'), cur = goal.slice();
+  addEventListener('hue', () => { goal = hex(root.dataset.hot || '#4aa3ff'); if (calm) { cur = goal.slice(); paint(); } });
   function paint() {
     gl.uniform2f(u.res, canvas.width, canvas.height);
     gl.uniform2f(u.at, x, y);
