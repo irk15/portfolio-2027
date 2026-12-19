@@ -1,6 +1,6 @@
 // The side panel above his head: a halo around him, and one figure that rolls to
 // suit whichever section is on screen.
-import {projects} from './projects.js?v=100';
+import {projects} from './projects.js?v=101';
 
 export function createSide(host, slot) {
   const facts = {
