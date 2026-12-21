@@ -1,10 +1,10 @@
 /* Black and white, with one electric accent that shifts hue per section kept for the things that guide the eye:
    your surname, where you are in the menu, the active control and the main link. */
-:root{--bg:#0a1110;--bone:#fff6e8;--mute:#9fb0a8;--acid:#fff6e8;--sky:#a9c6ea;--on-hot:#06120e;--hot:#2fd39a;--hot-ink:#3fe0a8;--line:#fff6e826;--card:#111b19;--fade:#0c1311f0;
+:root{--bg:#0a1110;--bone:#fff6e8;--mute:#9fb0a8;--acid:#fff6e8;--sky:#a9c6ea;--on-hot:#03140c;--hot:#19ff9c;--hot-ink:#4dffb2;--line:#fff6e826;--card:#111b19;--fade:#0c1311f0;
   --grad:linear-gradient(var(--hot),var(--hot));
-  --m-accent:#2fd39a;--m-shell:#fff6e8;--m-dark:#111113;--m-card:#18181a;--m-lap:#303033;--m-body:#8b8b8f;--m-warm:#c4c4c6;--m-line:#ffffff40}
-:root[data-theme=light]{--bg:#fff6e8;--bone:#0f1a17;--mute:#5d6f68;--acid:#0f1a17;--sky:#6b8fc4;--on-hot:#fff6e8;--hot:#0f6b50;--hot-ink:#0f6b50;--line:#0f1a1729;--card:#fffdf8;--fade:#fff6e8f0;
-  --m-accent:#0f6b50;--m-shell:#fffdf8;--m-dark:#161618;--m-card:#ffffff;--m-lap:#3a3a3d;--m-body:#a2a2a6;--m-warm:#55555a;--m-line:#0e0e0f48}
+  --m-accent:#19ff9c;--m-shell:#fff6e8;--m-dark:#111113;--m-card:#18181a;--m-lap:#303033;--m-body:#8b8b8f;--m-warm:#c4c4c6;--m-line:#ffffff40}
+:root[data-theme=light]{--bg:#fff6e8;--bone:#0f1a17;--mute:#5d6f68;--acid:#0f1a17;--sky:#6b8fc4;--on-hot:#03140c;--hot:#14e68a;--hot-ink:#00875a;--line:#0f1a1729;--card:#fffdf8;--fade:#fff6e8f0;
+  --m-accent:#00875a;--m-shell:#fffdf8;--m-dark:#161618;--m-card:#ffffff;--m-lap:#3a3a3d;--m-body:#a2a2a6;--m-warm:#55555a;--m-line:#0e0e0f48}
 
 /* headings: white for the statement, grey for its second half */
 em{color:var(--sky)}
@@ -89,8 +89,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(
 .bar .pill{height:38px;box-sizing:border-box;display:inline-flex;align-items:center;margin-top:0;margin-bottom:0;align-self:center}
 @media (max-width:1000px){.bar{align-items:start}.bar .pill{height:auto;align-self:start}}
 
-@property --hot{syntax:"<color>";inherits:true;initial-value:#2fd39a}
-@property --hot-ink{syntax:"<color>";inherits:true;initial-value:#2fd39a}
+@property --hot{syntax:"<color>";inherits:true;initial-value:#19ff9c}
+@property --hot-ink{syntax:"<color>";inherits:true;initial-value:#19ff9c}
 :root{transition:--hot .7s ease,--hot-ink .7s ease}
 
 /* header: the time and the two pills stay together on the left, the section links on the right */
@@ -99,3 +99,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(
   .bar .theme.pill{margin-left:10px}
   .bar nav{margin-left:auto}
 }
+
+/* neon: filled accents glow, and the accent word hums */
+:root{--glow:0 0 20px color-mix(in srgb,var(--hot) 62%,transparent),0 0 3px color-mix(in srgb,var(--hot) 90%,transparent)}
+.acts a.go,.send,.filters button[aria-pressed=true],.music[aria-pressed=true],.music.fab[aria-pressed=true],.jr-end a.go,.jr-spot[aria-pressed=true] i,
+.chips button[aria-pressed=true],.kdots button.on,.menu-btn,.w-tip,.cursor.label,.circled:hover,#toast,.jr-drag,.w-card .acts button.go,.w-nav button[aria-pressed=true]{box-shadow:var(--glow)}
+.progress{box-shadow:0 0 14px var(--hot),0 0 4px var(--hot)}
+.shout em{text-shadow:0 0 28px color-mix(in srgb,var(--hot) 55%,transparent),0 0 3px color-mix(in srgb,var(--hot) 60%,transparent)}
+:root[data-theme=light] .shout em{text-shadow:0 0 22px color-mix(in srgb,var(--hot) 70%,transparent)}
