@@ -1,10 +1,10 @@
 /* Black and white, with one electric accent that shifts hue per section kept for the things that guide the eye:
    your surname, where you are in the menu, the active control and the main link. */
-:root{--bg:#110c08;--bone:#fff6e8;--mute:#b0a49a;--acid:#fff6e8;--sky:#a9c6ea;--on-hot:#1a0b00;--hot:#ff7a1a;--hot-ink:#ff9a4d;--line:#fff6e826;--card:#1b130d;--fade:#120d09f0;
+:root{--bg:#110c08;--bone:#fff6e8;--mute:#b0a49a;--acid:#fff6e8;--sky:#a9c6ea;--on-hot:#1a0b00;--hot:#ff5b2e;--hot-ink:#ff5b2e;--line:#fff6e826;--card:#1b130d;--fade:#120d09f0;
   --grad:linear-gradient(var(--hot),var(--hot));
-  --m-accent:#ff7a1a;--m-shell:#fff6e8;--m-dark:#111113;--m-card:#18181a;--m-lap:#303033;--m-body:#8b8b8f;--m-warm:#c4c4c6;--m-line:#ffffff40}
-:root[data-theme=light]{--bg:#fff6e8;--bone:#1a110a;--mute:#6e6154;--acid:#1a110a;--sky:#6b8fc4;--on-hot:#1a0b00;--hot:#ff7a1a;--hot-ink:#c24a00;--line:#1a110a29;--card:#fffdf8;--fade:#fff6e8f0;
-  --m-accent:#c24a00;--m-shell:#fffdf8;--m-dark:#161618;--m-card:#ffffff;--m-lap:#3a3a3d;--m-body:#a2a2a6;--m-warm:#55555a;--m-line:#0e0e0f48}
+  --m-accent:#ff5b2e;--m-shell:#fff6e8;--m-dark:#111113;--m-card:#18181a;--m-lap:#303033;--m-body:#8b8b8f;--m-warm:#c4c4c6;--m-line:#ffffff40}
+:root[data-theme=light]{--bg:#fff6e8;--bone:#1a110a;--mute:#6e6154;--acid:#1a110a;--sky:#6b8fc4;--on-hot:#fff6e8;--hot:#e2460f;--hot-ink:#e2460f;--line:#1a110a29;--card:#fffdf8;--fade:#fff6e8f0;
+  --m-accent:#e2460f;--m-shell:#fffdf8;--m-dark:#161618;--m-card:#ffffff;--m-lap:#3a3a3d;--m-body:#a2a2a6;--m-warm:#55555a;--m-line:#0e0e0f48}
 
 /* headings: white for the statement, grey for its second half */
 em{color:var(--sky)}
@@ -89,8 +89,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-color:var(
 .bar .pill{height:38px;box-sizing:border-box;display:inline-flex;align-items:center;margin-top:0;margin-bottom:0;align-self:center}
 @media (max-width:1000px){.bar{align-items:start}.bar .pill{height:auto;align-self:start}}
 
-@property --hot{syntax:"<color>";inherits:true;initial-value:#ff7a1a}
-@property --hot-ink{syntax:"<color>";inherits:true;initial-value:#ff7a1a}
+@property --hot{syntax:"<color>";inherits:true;initial-value:#ff5b2e}
+@property --hot-ink{syntax:"<color>";inherits:true;initial-value:#ff5b2e}
 :root{transition:--hot .7s ease,--hot-ink .7s ease}
 
 /* header: the time and the two pills stay together on the left, the section links on the right */
