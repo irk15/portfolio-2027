@@ -1,8 +1,8 @@
 // "How I got here": one cloud of pixels that rearranges itself into each place on Rohit's journey.
 // Facts come from his résumé and project pages. three.js and the map load only when the section is near.
-import {projects} from './projects.js?v=116';
+import {projects} from './projects.js?v=117';
 
-const V = '?v=116';
+const V = '?v=117';
 // `shape` picks the pixel scene built for that milestone
 const stops = [
   {shape: 0, tab: 'Design school', year: '2015', when: '2015 – 2019', where: 'Ahmedabad, India', title: 'Learning to see', big: '2015',

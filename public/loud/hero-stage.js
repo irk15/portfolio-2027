@@ -69,7 +69,7 @@ export async function createStage(THREE, sets, canvas, {calm, onShow} = {}) {
     const light = document.documentElement.dataset.theme === 'light';
     u.quiet.value.set(light ? '#8d8d90' : '#6d6e75');
     u.bright.value.set(light ? '#111113' : '#e9e9e6');
-    u.accent.value.set(document.documentElement.dataset.hot || (light ? '#00875a' : '#19ff9c'));
+    u.accent.value.set(document.documentElement.dataset.hot || (light ? '#826700' : '#ffe600'));
     material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
     material.needsUpdate = true;
   }
