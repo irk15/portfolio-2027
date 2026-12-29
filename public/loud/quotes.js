@@ -5,14 +5,14 @@ const mouse = matchMedia('(hover:hover) and (pointer:fine) and (min-width:1001px
 
 // `key` is a phrase lifted word for word from the quote
 const people = [
-  {img: 'jayashree', name: 'Jayashree Dhamija', role: 'Senior Product Designer, Matter', url: 'https://www.linkedin.com/in/jayashree-dhamija-aa5a88153',
-    key: 'exceptional attention to detail', quote: "I've worked with Rohit, whose exceptional attention to detail and UX skills are outstanding. He's adept at problem-solving and understanding stakeholders, making him a valuable team member."},
   {img: 'lijo', name: 'Lijo Joseph', role: 'Associate Vice President Design, Air India', url: 'https://www.linkedin.com/in/lijostevejoseph',
     key: 'quick to learn and adapt', quote: "Rohit is an outstanding designer, quick to learn and adapt to new tech. He excels in problem-solving and collaborates seamlessly. With a passion for innovation, he's a valuable asset to any project."},
+  {img: 'jessica', name: 'Jessica Bredschneider', role: 'Program Coordinator, St. Lawrence College', url: 'https://www.linkedin.com/in/jessicabredschneider',
+    key: 'passion for effective design', quote: "Rohit's passion for effective design is undeniable. His creativity shines through in projects, and his dedication to improving his skills is admirable."},
+  {img: 'jayashree', name: 'Jayashree Dhamija', role: 'Senior Product Designer, Matter', url: 'https://www.linkedin.com/in/jayashree-dhamija-aa5a88153',
+    key: 'exceptional attention to detail', quote: "I've worked with Rohit, whose exceptional attention to detail and UX skills are outstanding. He's adept at problem-solving and understanding stakeholders, making him a valuable team member."},
   {img: 'gopi', name: 'Gopi Krishna', role: 'Associate Consultant, Tata Consultancy Services', url: 'https://www.linkedin.com/in/gopikrishr',
     key: 'exceeding user expectations', quote: 'Highly skilled UX designer, providing excellent design solutions and exceeding user expectations. I had always appreciated him for the commitment and dedication in delivering designs to stakeholders.'},
-  {img: 'jessica', name: 'Jessica Bredschneider', role: 'Program Coordinator, St. Lawrence College', url: 'https://www.linkedin.com/in/jessicabredschneider',
-    key: 'passion for effective design', quote: "Rohit's passion for effective design is undeniable. His creativity shines through in projects, and his dedication to improving his skills is admirable."}
 ];
 
 const section = $('#words'), deck = $('.kwall', section), tidy = $('.tidy', section), hint = $('.hint', section);
